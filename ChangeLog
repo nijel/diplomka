@@ -2,6 +2,20 @@
 # arch-tag: automatic-ChangeLog--michal@cihar.com--2003-main/diplomka--main--1.0
 #
 
+2004-01-10 13:28:42 GMT	Michal Cihar <michal@cihar.com>	patch-21
+
+    Summary:
+      rewritten some parts about toolkit
+    Revision:
+      diplomka--main--1.0--patch-21
+
+    rewritten some parts about toolkit
+    
+
+    modified files:
+     ChangeLog text/40-gui.tex text/41-toolkit.tex
+
+
 2004-01-10 13:16:55 GMT	Michal Cihar <michal@cihar.com>	patch-20
 
     Summary:
