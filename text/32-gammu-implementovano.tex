@@ -4,9 +4,13 @@
 \section{Implementované funkce}
 
 V~tomto projektu jsem v~rámci diplomové práce implementoval pøedev¹ím modul
-pro telefony Alcatel, vylep¹il modul pro AT telefony a podílel jsem se na
-vylep¹ení vnitøní struktury projektu, aby bylo sna¾¹í pøidávat podporu pro
-dal¹í telefony.
+pro telefony Alcatel, vylep¹il modul pro AT telefony (pøedev¹ím se jednalo
+o~roz¹íøení kompatibility s~rùznými telefony a pøidání nìkterých nových
+funkcí) a podílel jsem se na vylep¹ení vnitøní struktury projektu, aby bylo
+sna¾¹í pøidávat podporu pro dal¹í telefony a aby bylo rozhraní pokud mo¾no
+podobné pro podobné typy akcí. Nebudu zde popisovat v¹echny zmìny, podrobnìj¹í
+informace mohou být získány z~changelogu projektu na
+\urllink{http://www.cihar.com/gammu/zips/gammu/changelog}.
 
 \subsection{Modul pro telefony Alcatel}
 
@@ -25,14 +29,14 @@ jsou zabezpeèeny kontrolním souètem (XOR v¹ech bytù paketu). Ka¾dý paket
 zaèíná bytem $126$ ($0x7e$). Pro zaèátek a konec pøenosu jsou vyhrazeny
 speciální pakety.
 
-\subsection{Funkce protokolu}
+\subsubsection{Funkce protokolu}
 
 Funkce protokolu se starají o~obalení posílaných dat do protokolu, èíslování
 paketù, generování kontrolního souètu, skládání pøijatých dat do paketù a
 ovìøování jejich kontrolního souètu. Vy¹¹í vrstva tedy jen posílá a pøijímá
 data a nestará se o~ni¾¹í èást komunikace.
 
-\subsection{Funkce telefonu}
+\subsubsection{Funkce telefonu}
 
 Vlastní komunikace ji¾ pak spoèívá jen v~sestavení dat a následné dekódování.
 Proto¾e tyto telefony umo¾òují jak komunikaci pomocí AT pøíkazù i pomocí
