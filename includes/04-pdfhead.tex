@@ -1,0 +1,21 @@
+% PDF output settings
+% $Id $
+
+\ifpdf
+   \input pdfcolor.tex 
+   \pdfinfo{ 
+     /Author (\authorname) 
+     /CreationDate (D:20030915) 
+     /ModDate (D:20030915) 
+     /Creator (TeX) 
+     /Producer (pdfTeX) 
+     /Title (\worktitle) 
+     /Subject (\worksubject) 
+     /Keywords (\workkeywords) } 
+   \pdfcatalog{
+     /PageMode /UseOutlines
+     /URI (\authorurl)
+   }
+   \pdfcompresslevel=9
+   \usepackage[pdftex,bookmarks,bookmarksopen,pdfborder=0 0 0,pdfview=fith]{hyperref}
+\fi

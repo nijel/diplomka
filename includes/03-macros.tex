@@ -1,0 +1,31 @@
+% Some useful macros
+% $Id $
+
+\newif\ifpdf
+\ifx\pdfoutput\undefined
+   \pdffalse
+\else
+   \pdfoutput=1
+   \pdftrue
+\fi
+
+\ifdraft
+    \def \draft #1{Draft: #1}
+\else
+    \def \draft #1{}
+\fi
+
+\ifpdf
+    \def \urllink #1 {\pdfstartlink attr{ /Border [0 0 0]} user{/Subtype /Link /A << /Type /Action /S /URI /URI (#2) >>}\Blue#1\Black\pdfendlink}
+\else
+    \def \urllink #1 {{\tt #1}}
+\fi
+
+%\def \uv #1{,,#1''}
+%\def \eng #1{{\sl #1\/}}
+%\def \termdef #1{{\it\bf #1\/}}
+\def \term #1{{\em #1\/}}
+\def \abbrev #1{{\bf #1\/}}
+%\def \code #1{{\tt #1}}
+\def \name #1{#1}
+%\def \url #1{{\tt #1}}

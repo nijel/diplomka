@@ -1,0 +1,44 @@
+% Diploma Thesis
+% Michal Èihaø
+% $Id $
+
+\input settings/01-draft.tex
+\input settings/02-info.tex
+
+\input includes/01-packages.tex
+\input includes/02-pagesetup.tex
+\input includes/03-macros.tex
+\input includes/04-pdfhead.tex
+
+\makeindex
+
+\begin{document}
+
+\input text/01-title.tex
+\input text/02-begin.tex
+
+\pagestyle{fancy}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\ #1}}
+\lhead[\fancyplain{}{\bfseries\thepage}]{\fancyplain{}{\bfseries\rightmark}}
+\rhead[\fancyplain{}{\bfseries\leftmark}]{\fancyplain{}{\bfseries\thepage}}
+\cfoot{}
+
+\frontmatter
+\tableofcontents
+\listoffigures
+\listoftables
+
+\mainmatter
+\input misc/see.tex
+\input text/10-intro.tex
+
+\backmatter
+\bibliographystyle{alpha}
+\nocite{*}
+\bibliography{main}
+
+\input index.tex
+
+\end{document}
+
