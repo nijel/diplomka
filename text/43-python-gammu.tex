@@ -7,6 +7,9 @@ Projekt python-gammu umo¾òuje pou¾ívat Gammu z~Pythonu. Jeho snahou není
 pøidávat jakoukoliv novou funkcionalitu, ale jen pøevádìt datové struktury
 Gammu na objekty v~Pythonu a naopak a zpøístupnit funkce Gammu.
 
+Aktuální verze projektu \name{python-gammu} je v¾dy dostupná na internetové
+stránce \urllink{\pythongammuurl}.
+
 \subsection{Reprezentace dat}
 
 Pro struktury Gammu bylo nutné zvolit nìjaký objekt v~Pythonu. V~úvahu
@@ -34,9 +37,34 @@ globálních parametrù Gammu.
     
 \subsection{Funkce Gammu}
 
-V~python-gammu nejsou pøístupné v¹echny funkce Gammu. Implementovány jsou
-pouze funkce, které jsou potøebné pro práci s~kontakty, úkoly, kalendáøem a
-zprávami, dále získávání informací o~telefonu a nìkolik dal¹ích. Implementace
-dal¹ích funkcí je v¹ak velmi snadná, proto¾e zdrojový kód ji¾ pro nì obsahuje
-¹ablony.
+V~python-gammu zatím nejsou pøístupné v¹echny funkce Gammu. Implementovány
+jsou pouze nìkteré funkce, implementace dal¹ích funkcí je v¹ak velmi snadná,
+proto¾e zdrojový kód ji¾ pro nì obsahuje ¹ablony.
 
+Funkce, které vy¾adují pøipojení k~telefonu nebo ho ovlivòují, jsou obsa¾eny
+v~tøídì \code{StateMachine}. Tyto funkce lze rozdìlit do nìkolika hlavních
+oblastí:
+
+\begin{itemize}
+\item zmìna nastavení
+\item inicializace a ukonèení pøipojení
+\item zji¹tìní informací o~telefonu, síti a podobnì
+\item pøeètìní a nastavení data a budíku
+\item manipulace s~kategoriemi úkolù a kontaktù
+\item manipulace s~kontakty
+\item manipulace se~slo¾kami textových zpráv
+\item manipulace s~textovými zprávami
+\item manipulace s~úkoly
+\item manipulace s~událostmi v~kalendáøi
+\item nastavování ladicích informací pøipojení
+\end{itemize}
+
+Funkce, které pøipojení nevy¾adují ani ho pøímo neovlivòují, jsou pøístupné
+pøímo z~modulu \code{gammu}, jsou to následující druhy funkcí:
+
+\begin{itemize}
+\item spojování textových zpráv
+\item dekódování textových zpráv do èitelného formátu
+\item kódování textových zpráv do PDU dat
+\item nastavování globálních ladicích informací
+\end{itemize}
