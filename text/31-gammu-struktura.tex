@@ -4,9 +4,9 @@
 \section{Struktura projektu}
 \index{Gammu!struktura}
 
-Hlaví èást projektu tvoøí automat, který definuje rozhraní pro ostatní moduly.
-Tyto moduly se dají rozdìlit do tøí èástí -- funkce zaøízení, protokolu a
-telefonu. Jak ji¾ bylo uvedeno, komunikace probíhá pøes definované rozhraní,
+Hlavní èást projektu tvoøí automat, který definuje rozhraní pro ostatní
+moduly.Tyto moduly se dají rozdìlit do tøí èástí -- funkce zaøízení, protokolu
+a telefonu. Jak ji¾ bylo uvedeno, komunikace probíhá pøes definované rozhraní,
 tak¾e vy¹¹í vrstvy se nemusejí zajímat o~ni¾¹í, pokud to není vynuceno jejich
 provázaností ve skuteènosti. Viz obrázek \ref{gammustruct}.
 
@@ -17,11 +17,14 @@ provázaností ve skuteènosti. Viz obrázek \ref{gammustruct}.
 \label{gammustruct}
 \end{figure}
 
-Tìmto èástem se je¹tì budu vìnovat podrobnìji, kromì u¾ivatelských funkncí,
-které definují u¾ivatelské akce provádìné pøi událostech pøicházejících od
-zaøízení, napøíklad pøi pøíchozím hovoru. Kromì zde uvedených èástí je¹tì
-projekt obsahuje èást zvanou slu¾by, která obsahuje struktury a funkce pro
-práci s~vlastními daty (kontakty, SMS zprávy, kalendáø, \dots).
+Tìmto èástem se je¹tì budu vìnovat podrobnìji. Dále je¹tì do komunikace mohou
+zasahovat u¾ivatelem (resp. aplikací) definované funkce, které umo¾òují jednak
+reagovat na asynchronní události zpùsebené napøíklad pøijetím zprávy, hovorem
+atp. a také pøípadnì v~aplikaèní vrstvì pøímo komunikovat s~telefonem,
+napøíklad prostøednictvím AT pøíkazù.
+
+Dal¹í èástí Gammu jsou tzv. slu¾by, které zaji¹»ují práci s~rùznými typy dat
+(napø. dekódování SMS zpráv a zálohování).
 
 Informace o~implementovaných modulech mohou být zastaralé, proto¾e program se
 stále vyvíjí, popisována je verze \gammuchecked.
@@ -29,34 +32,50 @@ stále vyvíjí, popisována je verze \gammuchecked.
 \subsection{Modul zaøízení}
 \index{Gammu!modul zaøízení}
 
-Modul zaøízení umo¾òuje nízkourovòovou komunikaci prostøednictvím nìjakého
+Modul zaøízení umo¾òuje nízkoúrovòovou komunikaci prostøednictvím nìjakého
 zaøízení. Umí jen zapsat a pøeèíst posloupnost znakù a nastavit parametry
 zaøízení. V~souèasné dobì jsou implementovány moduly pro sériový port, IrDA a
-Bluetooh.
-
+Bluetooth, v¹echny jak pro Windows tak pro Linux.
 
 \subsection{Modul protokolu}
 \index{Gammu!modul protokolu}
 
 Tento modul má na starosti pøijímání a odesílání zpráv. Odesílání se obvykle
 sestává z~doplnìní hlavièek a kontrolních souètù, pøijímání pak v~kontrole
-tìchto dodateèných dat a jejich odstranìní. Implementované jsou tyto
-protokoly: AT, OBEX, FBUS2 (Nokia), MBUS2 (Nokia), Phonet (Nokia) a Alcatel.
+tìchto dodateèných dat a jejich odstranìní pro vy¹¹í vrstvu.
+
+Implementované jsou tyto protokoly: 
+
+\begin{itemize}
+\item AT -- standardní komunikace s~telefony a modemy definovaná ETSI a ITU-T
+\item OBEX -- object exchange -- standardizovaná komunikace pro pøenos
+      souborù, pou¾ívá se pøedev¹ím ve spojení s~IrDA nebo Bluetooth, ale
+      nìkteøí výrobci její modifikaci pou¾ívají i na sériovém pøipojení
+\item mrouter -- je pou¾íván zaøízeními pou¾ívajícími operaèní systém Symbian
+\item FBUS2 -- proprietární protokol spoleènosti Nokia
+\item MBUS2 -- proprietární protokol spoleènosti Nokia
+\item Phonet -- proprietární protokol spoleènosti Nokia, pou¾ívaný pro IrDA
+      pøipojení
+\item alcabus -- proprietární protokol spoleènosti Alcatel
+\end{itemize}
 
 \subsection{Modul telefonu}
 \index{Gammu!modul telefonu}
 
 Na této úrovni jsou ji¾ nadefinovány funkce zajímavé pro u¾ivatele, tedy
 vlastní práce s~telefonem. Ka¾dý modul implementuje pouze tu èást funkcí,
-které daný telefon podporuje. Telefonù je podporováno mnoho: vìt¹ina telefonù
-Nokia, nìkteré typy Alcetelù a telefony podporující AT pøíkazy nebo pøenos
-pomocí protokolu OBEX. Popis jednotlivých modulù je uveden dále.
+které daný telefon podporuje, proto¾e vìt¹ina telefonù nepodporuje v¹echny
+funkce, které Gammu umo¾òuje pou¾ívat.
+
+Telefonù je podporováno mnoho: vìt¹ina telefonù Nokia, nìkteré typy Alcatelù a
+telefony podporující AT pøíkazy nebo pøenos pomocí protokolu OBEX. Popis
+jednotlivých modulù je uveden dále.
 
 \subsubsection{Alcatel}
 \index{Gammu!modul telefonu!Alcatel}
 
 Tento modul implementuje komunikaci s~novìj¹ími telfony Alcatel (konkrétnì se
-jedná o~modely BE5 a BF5). Tyto telefony komunikují pomocí AT pøíkazù a
+jedná o~modely BE5, BF5 a BH4). Tyto telefony komunikují pomocí AT pøíkazù a
 speciálním AT pøíkazem se dají pøepnout do jiného komunikaèního re¾imu, ve
 kterém je mo¾né pøistupovat k~datùm (telefonní seznam, kalendáø a úkoly)
 ulo¾eným v~telefonu. Modul proto pro mnoho funkcí pou¾ívá funkce definované
@@ -68,7 +87,11 @@ pro AT telefony (modul je popsán dále).
 
 Komunikaci pomocí standardních AT pøíkazù zaji¹»uje tento modul. Kromì pøíkazù
 definovaných v~normách ETSI, podporuje i roz¹íøení nìkterých výrobcù,
-pøedev¹ím Siemens.
+pøedev¹ím Siemens. Proto¾e mnoho výrobcù nedodr¾uje normy pøesnì a normy jsou
+v~nìkterých pøípadech nejednoznaèné, je potøeba zde o¹etøovat mnoho
+nestandardních situací. V~souèasné dobì by se Gammu mìlo vypoøádat s~vìt¹inou
+tìchto situací a tudí¾ naprostá vìt¹ina telefonù umìjících AT pøíkazy je
+podporována.
 
 \subsubsection{Nokia}
 \index{Gammu!modul telefonu!Nokia}
@@ -83,9 +106,18 @@ Umo¾òuje pracovat s~telefony, které obsah pamìti zpøístupòují pomocí protokolu
 OBEX. Pomocí tohoto modulu je tedy mo¾né jen pracovat se soubory a slo¾kami
 v~telefonu.
 
+\subsubsection{Symbian}
+\index{Gammu!modul telefonu!Symbian}
+
+Tento modul v~souèasné dobì neobdahuje je¹tì ¾ádnou funkcionalitu, ale
+v~budoucnosti by mìl podporovat zaøízení postavená na operaèním systému
+Symbian.
+
 \subsection{Podporované funkce}
 
 Základní funkce se dají rozdìlit do nìkolika èástí:
+
+%FIXME: aktualizovat na souèasné API a doplnit popisky
 
 \subsubsection{Informace o~telefonu}
 
@@ -214,3 +246,56 @@ které je pøihlá¹en.
 \item   [SetIncomingCall]  {}
 \item   [SetIncomingUSSD]  {}
 \end{description}
+
+\subsection{Dal¹í poskytované funkce}
+
+Kromì vlastní komunikace s~telefony Gammu je¹tì nabízí dal¹í funkce pro práci
+s~daty pøeètenými z~telefonu. Nejvýraznéj¹í je práce s~textovými zprávami a
+zálohování, které budou posány samostatnì. Kromì nich je zde je¹tì:
+
+\begin{itemize}
+\item podpora pro konfiguraèní soubory
+\item úpravy bitmap (napøíkla loga)
+\item úpravy melodií 
+\item zji¹tìní názvu sítì a zemì ve které se nachází
+\item konverze iterních dat pro jednotlivé polo¾ky (kontakty, kalendáø a
+      úkoly) na standardní formáty pou¾ívané napøíklad v~PIM aplikacích -
+      vCard, vCalendar a vTodo
+\end{itemize}
+
+\subsubsection{Textové zprávy}
+
+Textové zprávy jsou èástí, která si zaslou¾í nejvíce pozornosti. Umo¾òuje
+toti¾ pracovat s~mnoha typy textových zpráv i na telefonech, které s~nimi samy
+pracovat neumí. To je umo¾nìno jednak podporou spojování dlouhých zpráv a také
+podporou mnoha dryhù zpráv:
+
+\begin{itemize}
+\item EMS (Enhanced Messaging Service) -- zprávy mohou obsahovat obrázky,
+      melodie a formátování textu
+\item Smart Messaging (roz¹íøení telefonù Nokia) -- profily, obrázky a melodie
+\item nastavení MMS a WAP (pro telefony Sony Ericsson a Nokia)
+\item vCard a vCalendar -- standard pro posílání událostí a kontaktù
+\item MMS indikátor
+\item ¹ablony zpráv pro telefony Alcatel
+\end{itemize}
+
+Podporováno je jak dekódování tìchto zpráv tak jejich vytváøení.
+
+\subsubsection{Zálohování}
+
+Dal¹í dùle¾itou èástí je zálohování. Zálohovat lze jednak do vlastního formátu
+Gammu (stejná struktura jako ini soubory), nebo do nìkolika formátù
+pou¾ívaných v~jiných aplikacích:
+
+\begin{itemize}
+\item vcs -- vCalendar -- formát pou¾ívající mnoho PIM (personal information
+      manager -- zpráva osobních údajù) aplikací pro import/export událostí
+      z~kalendáøe
+\item vcf -- vCard -- formát pou¾ívající mnoho PIM (personal information
+      manager -- zpráva osobních údajù) aplikací pro import/export kontaktù
+\item lmb -- formát pou¾ívající aplikace firmy Nokia
+\item ldif -- formát pou¾ívaný pro kontakty
+\end{itemize}
+
+Do tìchto souborù je mo¾né ukládat i z~nich naèítat údaje.

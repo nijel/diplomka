@@ -2,6 +2,22 @@
 # arch-tag: automatic-ChangeLog--michal@cihar.com--2003-main/diplomka--main--1.0
 #
 
+2004-01-07 21:38:43 GMT	Michal Cihar <michal@cihar.com>	patch-8
+
+    Summary:
+      extended gammu description
+    Revision:
+      diplomka--main--1.0--patch-8
+
+    extended gammu description
+    
+
+    modified files:
+     ChangeLog settings/02-info.tex text/10-intro.tex
+     text/20-existing.tex text/30-gammu.tex
+     text/31-gammu-struktura.tex
+
+
 2004-01-04 13:24:21 GMT	Michal Cihar <michal@cihar.com>	patch-7
 
     Summary:
