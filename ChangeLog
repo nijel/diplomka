@@ -2,6 +2,20 @@
 # arch-tag: automatic-ChangeLog--michal@cihar.com--2003-main/diplomka--main--1.0
 #
 
+2004-01-10 21:40:07 GMT	Michal Cihar <michal@cihar.com>	patch-25
+
+    Summary:
+      desctibed AT commands, extended intro, more manuals
+    Revision:
+      diplomka--main--1.0--patch-25
+
+    desctibed AT commands, extended intro, more manuals
+    
+
+    modified files:
+     ChangeLog literatura.bib text/10-intro.tex
+
+
 2004-01-10 21:22:02 GMT	Michal Cihar <michal@cihar.com>	patch-24
 
     Summary:

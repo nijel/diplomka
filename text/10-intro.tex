@@ -9,15 +9,28 @@ více informací, pro operaèní systém \name{Linux}. Vzniklá aplikace by mìla být
 schopná komunikovat s~co mo¾ná nejvìt¹ím mno¾stvím telefonù a umo¾òovat
 snadnou editaci ulo¾ených dat.
 
+Kromì operaèního systému \name{Linux}, by aplikace rovnì¾ mìla fungovat na
+Microsoft Windows a pøípadnì i dal¹ích systémech, za maximálního vyu¾ití
+platformovì nezávislých prvkù.
+
 Pøi vývoji jsem jednak èerpal z~norem ETSI, týkajících se AT pøíkazù
 \cite{gsm0230,gsm0282,gsm0338,gsm0340,gsm0341,gsm0408,gsm0411,gsm0705,gsm0707},
-dokumentací nìkterých výrobcù \cite{ot701,s35} a v~neposlední øadì také
-z~vlastních zku¹eností získaných pøi vývoji programu pro telefony Alcatel --
-KAlcatel.
+dokumentací nìkterých výrobcù \cite{ot701,ot535,s35,s45} a v~neposlední øadì
+také z~vlastních zku¹eností získaných pøi vývoji programu pro telefony Alcatel
+-- KAlcatel.
 
-\section{Vysvìtlení nìkterých pojmù}
+    \section{Vysvìtlení nìkterých zkratek}
+
+V~textu se èasto vyskytují nìkteré zkratky, které nejsou v¹eobecnì známy,
+proto zde vysvìtlím jejich význam.
 
 \begin{description}
+\item   [AT pøíkazy]  {
+    \index{AT pøíkazy}
+    AT pøíkazy jsou standardní zpùsob komunikace s~modemy. Pro potøeby
+    mobilních telefonù byl jejich rozsah znaènì roz¹íøen dal¹ími normami
+    GTS vydanými ETSI.
+    }
 \item   [GSM]  {
     \index{Global System for Mobile Communications} 
     \eng{Global System for Mobile Communications} --
@@ -56,3 +69,6 @@ Nedílnou souèástí celé práce je té¾ pøilo¾ené CD-ROM obsahující
 kompletní zdrojový text programù, jejich spustitelnou verzi a vygenerovanou
 dokumentaci k~API Gammu.
 
+Z~technických dùvodù není obsa¾ena spustitelná verze pro Microsoft Windows,
+proto¾e nemám pøístup k~poèítaèi, na kterém by bylo mo¾né v¹e potøebné
+zkompilovat.
