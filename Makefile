@@ -45,9 +45,6 @@ src-dist:
 	@cd tmp; tar cjf ../../diplomka-src.tar.bz2 diplomka
 	@rm -rf tmp/diplomka
 
-$(EPSPDFFILES): $(EPSFILES)
-	@for file in $(EPSFILES); do echo "Running epdtopdf $$file"; $(EPSPDF) $$file; done
-
 tmp/diplomka.dvi.aux tmp/diplomka.dvi.idx: $(TEXFILES)
 	@test -f tmp/index.dvi.tex || touch tmp/index.dvi.tex
 	@echo "Running LaTeX, init pass"
@@ -81,7 +78,7 @@ tmp/index.dvi.tex: tmp/diplomka.dvi.idx misc/index.sty
 diplomka.dvi: tmp/diplomka.dvi
 	@cp tmp/diplomka.dvi diplomka.dvi
 
-tmp/diplomka.dvi: $(TEXFILES) tmp/index.dvi.tex tmp/diplomka.dvi.bbl
+tmp/diplomka.dvi: $(TEXFILES) $(EPSFILES) tmp/index.dvi.tex tmp/diplomka.dvi.bbl
 	@cp -f tmp/diplomka.dvi.bbl tmp/diplomka.bbl
 	@echo "Running LaTeX step 1"
 	@$(LATEX) --jobname=tmp/diplomka diplomka.tex > /dev/null 2>&1 < /dev/null || ( cat tmp/diplomka.log; exit 10)
@@ -105,6 +102,11 @@ diplomka.ps: diplomka.dvi
 diplomka2.ps: diplomka.ps
 	@echo "Running pstops"
 	@pstops "2:0L@.7(21cm,0)+1L@.7(21cm,14.85cm)" -pa4 "diplomka.ps" "diplomka2.ps" > tmp/diplomka.pstops 2>&1 || ( cat tmp/diplomka.pstops; exit 40)
+
+%.pdf: %.eps
+	@echo "Running epdtopdf $<"
+	@$(EPSPDF) $<
+
 
 clean:
 	@echo "Cleaning..."
