@@ -2,6 +2,20 @@
 # arch-tag: automatic-ChangeLog--michal@cihar.com--2003-main/diplomka--main--1.0
 #
 
+2004-01-14 16:56:26 GMT	Michal Cihar <michal@cihar.com>	patch-47
+
+    Summary:
+      updated search result image
+    Revision:
+      diplomka--main--1.0--patch-47
+
+    updated search result image
+    
+
+    modified files:
+     ChangeLog images/wammu-search.png
+
+
 2004-01-14 16:50:40 GMT	Michal Cihar <michal@cihar.com>	patch-46
 
     Summary:
