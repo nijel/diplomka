@@ -24,3 +24,17 @@ jsou v¾dy po pøijetí potvrzovány. Pakety jsou èíslovány modulo $61$ ($0x3d$) a
 jsou zabezpeèeny kontrolním souètem (XOR v¹ech bytù paketu). Ka¾dý paket
 zaèíná bytem $126$ ($0x7e$). Pro zaèátek a konec pøenosu jsou vyhrazeny
 speciální pakety.
+
+\subsection{Funkce protokolu}
+
+Funkce protokolu se starají o~obalení posílaných dat do protokolu, èíslování
+paketù, generování kontrolního souètu, skládání pøijatých dat do paketù a
+ovìøování jejich kontrolního souètu. Vy¹¹í vrstva tedy jen posílá a pøijímá
+data a nestará se o~ni¾¹í èást komunikace.
+
+\subsection{Funkce telefonu}
+
+Vlastní komunikace ji¾ pak spoèívá jen v~sestavení dat a následné dekódování.
+Proto¾e tyto telefony umo¾òují jak komunikaci pomocí AT pøíkazù i pomocí
+vlastního protokolu, je nutné automaticky øe¹it pøepínání tìchto re¾imù a
+pøípadnì pou¾ít funkce AT modulu, pokud je to mo¾né.

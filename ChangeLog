@@ -2,6 +2,20 @@
 # arch-tag: automatic-ChangeLog--michal@cihar.com--2003-main/diplomka--main--1.0
 #
 
+2004-01-04 12:49:12 GMT	Michal Cihar <michal@cihar.com>	patch-4
+
+    Summary:
+      gammu implemented section updated
+    Revision:
+      diplomka--main--1.0--patch-4
+
+    gammu implemented section updated
+    
+
+    modified files:
+     ChangeLog text/32-gammu-implementovano.tex text/42-jazyk.tex
+
+
 2004-01-04 12:20:04 GMT	Michal Cihar <michal@cihar.com>	patch-3
 
     Summary:
