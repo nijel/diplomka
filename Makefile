@@ -55,7 +55,7 @@ tmp/diplomka.dvi.aux tmp/diplomka.dvi.idx: $(TEXFILES)
 tmp/diplomka.pdf.aux tmp/diplomka.pdf.idx: $(TEXFILES) $(EPSPDFFILES)
 	@test -f tmp/index.pdf.tex || touch tmp/index.pdf.tex
 	@echo "Running pdfLaTeX, init pass"
-	@$(PDFLATEX) --jobname=tmp/diplomka diplomka.tex > /dev/null 2>&1 < /dev/null || ( cat tmp/diplomka.log; exit 1)
+	@$(PDFLATEX) --jobname=tmp/diplomka diplomka.tex > /dev/null 2>&1 < /dev/null || $(PDFLATEX) --jobname=tmp/diplomka diplomka.tex > /dev/null 2>&1 < /dev/null || ( cat tmp/diplomka.log; exit 1)
 	@mv -f tmp/diplomka.aux tmp/diplomka.pdf.aux
 	@mv -f tmp/diplomka.idx tmp/diplomka.pdf.idx
 
