@@ -2,6 +2,20 @@
 # arch-tag: automatic-ChangeLog--michal@cihar.com--2003-main/diplomka--main--1.0
 #
 
+2004-01-11 13:31:10 GMT	Michal Cihar <michal@cihar.com>	patch-32
+
+    Summary:
+      multisync
+    Revision:
+      diplomka--main--1.0--patch-32
+
+    multisync
+    
+
+    modified files:
+     ChangeLog text/50-syncho.tex
+
+
 2004-01-11 13:11:42 GMT	Michal Cihar <michal@cihar.com>	patch-31
 
     Summary:

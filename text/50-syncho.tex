@@ -34,10 +34,28 @@ telefony existují v~podstatì jenom dva projekty v~rùzném stádii vývoje.
 
 \subsection{Knokiisync}
 
-Jedná se o~projekt pro synchronizaci mezi Gnokii a PIM aplikacemi v~KDE.
+Jedná se o~projekt pro synchronizaci mezi Gnokii a KAddressbookem v~KDE.
 Bohu¾el projekt není napsán modulárnì, tak¾e není snadné ho roz¹íøit o~dal¹í
-aplikace.
+aplikace. Stránky o~tomto projektu naleznete na
+\urllink{http://knokiisync.sourceforge.net}.
 
 \subsection{Multisync}
 
-\urllink{http://multisync.sourceforge.net}
+\name{Multisync} (\urllink{http://multisync.sourceforge.net}) je urèen pro
+obecnou synchronizaci, je navr¾en modulárnì, tak¾e je mo¾né snadno napsat
+pluginy pro dal¹í aplikace. V~souèasné dobì obsahuje následující moduly:
+
+\begin{description}
+\item [Zálohování]          {Zálohování do textového souboru}
+\item [Ximian Evolution]    {Synchronizace s~Ximian Evolution}
+\item [IrMc]                {Synchronizace s~telefony podporujícími OBEX, komuninakce probíhá pøes kabel, IrDA nebo Bluetooth}
+\item [Opie]                {Synchronizace s~poèítaèi pou¾ivajícími systém Opie}
+\item [Palm]                {Synchronizace s~poèítaèi Palm}
+\item [SyncML]              {Synchronizace se servery a klienty SyncML}
+\end{description}
+
+\section{Shrnutí}
+
+Z~pohledu na existující projekty se jako nejlep¹í jeví roz¹íøit schopnosti
+\name{Multisyncu} o~dal¹í telefony. Bohu¾el tento projekt má nepøíli¹
+dokumentované rozhraní, a proto je psaní modulu pomìrnì èasovì nároèné. 
