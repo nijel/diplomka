@@ -1,5 +1,5 @@
 # Diploma thesis Make file
-# $Id $
+# $Id$
 
 
 LATEX=cslatex
@@ -8,73 +8,84 @@ BIBTEX=bibtex
 MAKEINDEX=makeindex
 DVIPS=dvips
 EPSPDF=epstopdf
-LPR=lp
-SHELL=/bin/sh -x
+SHELL=sh
 
-MAINFILE    = main.tex
-PSFILE      = $(subst .tex,.ps,$(MAINFILE))
-DVIFILE     = $(subst .tex,.dvi,$(MAINFILE))
-PDFFILE     = $(subst .tex,.pdf,$(MAINFILE))
-TEXFILES    = $(shell find . -name \*.tex)
-EPSFILE    = $(shell find . -name \*.eps)
-EPSPDFFILE = $(subst .eps,.pdf,$(EPSFILE))
+TEXFILES    = $(shell find . -name \*.tex | grep -v '^\./tmp')
+EPSFILES    = $(shell find images -name \*.eps)
+EPSPDFFILES = $(subst .eps,.pdf,$(EPSFILES))
 
 
-all: pstwocol pdf
+all: ps ps2 pdf
 
-pstwocol: $(PSFILE)
+ps: diplomka.ps
 
-dvi: $(DVIFILE)
+ps2: diplomka2.ps
 
-ps: *.tex $(PSFILE)
+dvi: diplomka.dvi
 
-pdf: *.tex $(EPSPDFFILE) $(PDFFILE)
+pdf: diplomka.pdf
 
-print: $(PSFILE)
-	$(LPR) $(PSFILE)
+$(EPSPDFFILES): $(EPSFILES)
+	@for file in $(EPSFILES); do echo "Running epdtopdf $$file"; $(EPSPDF) $$file; done
 
-%.dvi: %.tex
-	@set -e; pass=2; echo "Running LaTeX $<"; \
-	while [ `$(LATEX) $< </dev/null 2>&1 | \
-		 grep -c '^\(LaTeX Warning: Label(s) may\|No file \|! Emergency stop\)'` -ge 1 ]; do \
-		if [ $$pass -eq 2 ]; then \
-		  echo "Running BibTeX $(?:.tex=)" ;\
-		  $(BIBTEX) $(<:.tex=);\
-		  echo "Running makeindex $(?:.tex=)" ;\
-		  $(MAKEINDEX) -s misc/index.sty $(<:.tex=) -o index.tex;\
-		fi; \
-		if [ $$pass -gt 3 ]; then \
-			echo "Seems, something is wrong. Try by hands." ; exit 1 ; \
-		fi; \
-		echo "Re-running LaTeX $<, $${pass}d pass"; pass=$$(($$pass + 1)); \
-	done
+tmp/diplomka.dvi.aux tmp/diplomka.dvi.idx: $(TEXFILES)
+	@test -f tmp/index.dvi.tex || touch tmp/index.dvi.tex
+	@echo "Running LaTeX, init pass"
+	@$(LATEX) --jobname=tmp/diplomka diplomka.tex > /dev/null 2>&1 < /dev/null || ( cat tmp/diplomka.log; exit 1)
+	@mv -f tmp/diplomka.aux tmp/diplomka.dvi.aux
+	@mv -f tmp/diplomka.idx tmp/diplomka.dvi.idx
 
-$(PDFFILE): $(TEXFILES)
-	@set -e; pass=2; echo "Running PDFLaTeX $<"; \
-	while [ `$(PDFLATEX) $< </dev/null 2>&1 | \
-		 grep -c '^\(LaTeX Warning: Label(s) may\|No file \|! Emergency stop\)'` -ge 1 ]; do \
-		if [ $$pass -eq 2 ]; then \
-		  echo "Running BibTeX $(?:.tex=)" ;\
-		  $(BIBTEX) $(<:.tex=);\
-		  echo "Running makeindex $(?:.tex=)" ;\
-		  $(MAKEINDEX) -s misc/index.sty $(<:.tex=) -o index.tex;\
-		fi; \
-		if [ $$pass -gt 3 ]; then \
-			echo "Seems, something is wrong. Try by hands." ; exit 1 ; \
-		fi; \
-		echo "Re-running PDFLaTeX $<, $${pass}d pass"; pass=$$(($$pass + 1)); \
-	done
+tmp/diplomka.pdf.aux tmp/diplomka.pdf.idx: $(TEXFILES) $(EPSPDFFILES)
+	@test -f tmp/index.pdf.tex || touch tmp/index.pdf.tex
+	@echo "Running pdfLaTeX, init pass"
+	@$(PDFLATEX) --jobname=tmp/diplomka diplomka.tex > /dev/null 2>&1 < /dev/null || ( cat tmp/diplomka.log; exit 1)
+	@mv -f tmp/diplomka.aux tmp/diplomka.pdf.aux
+	@mv -f tmp/diplomka.idx tmp/diplomka.pdf.idx
 
-%.ps: %.dvi
-	$(DVIPS) $< -o $@
+tmp/diplomka.pdf.bbl: tmp/diplomka.pdf.aux literatura.bib
+	@echo "Running bibtex (pdf)"
+	@$(BIBTEX) tmp/diplomka.pdf.aux > /dev/null 2>&1 < /dev/null || ( cat tmp/diplomka.blg; exit 2)
 
-%.pdf: %.eps
-	$(EPSPDF) $<
+tmp/diplomka.dvi.bbl: tmp/diplomka.dvi.aux literatura.bib
+	@echo "Running bibtex (dvi)"
+	@$(BIBTEX) tmp/diplomka.dvi.aux > /dev/null 2>&1 < /dev/null || ( cat tmp/diplomka.blg; exit 2)
 
-publish: ps pdf
-	cvs2cl *.tex
-	scp main.ps main.pdf ChangeLog krala@isp1.viapraga.cz:/var/www/www.bobek.cz/skola/thesis/
+tmp/index.pdf.tex: tmp/diplomka.pdf.idx
+	@echo "Running makeindex (pdf)"
+	@$(MAKEINDEX) -s misc/index.sty tmp/diplomka.pdf.idx -o tmp/index.pdf.tex > /dev/null 2>&1 < /dev/null || ( cat tmp/diplomka.ilg; exit 3)
 
+tmp/index.dvi.tex: tmp/diplomka.dvi.idx
+	@echo "Running makeindex (dvi)"
+	@$(MAKEINDEX) -s misc/index.sty tmp/diplomka.dvi.idx -o tmp/index.dvi.tex > /dev/null 2>&1 < /dev/null || ( cat tmp/diplomka.ilg; exit 3)
+
+diplomka.dvi: tmp/diplomka.dvi
+	@cp tmp/diplomka.dvi diplomka.dvi
+
+tmp/diplomka.dvi: $(TEXFILES) tmp/index.dvi.tex tmp/diplomka.dvi.bbl
+	@cp -f tmp/diplomka.dvi.bbl tmp/diplomka.bbl
+	@echo "Running LaTeX step 1"
+	@$(LATEX) --jobname=tmp/diplomka diplomka.tex > /dev/null 2>&1 < /dev/null || ( cat tmp/diplomka.log; exit 10)
+	@echo "Running LaTeX step 2"
+	@$(LATEX) --jobname=tmp/diplomka diplomka.tex > /dev/null 2>&1 < /dev/null || ( cat tmp/diplomka.log; exit 11)
+
+diplomka.pdf: tmp/diplomka.pdf
+	@cp tmp/diplomka.pdf diplomka.pdf
+
+tmp/diplomka.pdf: $(TEXFILES) $(EPSPDFFILES) tmp/index.pdf.tex tmp/diplomka.pdf.bbl
+	@cp -f tmp/diplomka.pdf.bbl tmp/diplomka.bbl
+	@echo "Running pdfLaTeX step 1"
+	@$(PDFLATEX) --jobname=tmp/diplomka diplomka.tex > /dev/null 2>&1 < /dev/null || ( cat tmp/diplomka.log; exit 20)
+	@echo "Running pdfLaTeX step 2"
+	@$(PDFLATEX) --jobname=tmp/diplomka diplomka.tex > /dev/null 2>&1 < /dev/null || ( cat tmp/diplomka.log; exit 21)
+
+diplomka.ps: diplomka.dvi
+	@echo "Running dvips"
+	@dvips diplomka.dvi -o diplomka.ps > tmp/diplomka.dvips 2>&1 || ( cat tmp/diplomka.dvips; exit 30)	
+
+diplomka2.ps: diplomka.ps
+	@echo "Running pstops"
+	@pstops "2:0L@.7(21cm,0)+1L@.7(21cm,14.85cm)" -pa4 "diplomka.ps" "diplomka2.ps" > tmp/diplomka.pstops 2>&1 || ( cat tmp/diplomka.pstops; exit 40)
 
 clean:
-	rm -f *~ *.bak *.aux *.bbl *.blg *.log *.toc *.lof *.lot *.idx $(PSFILE) $(DVIFILE) $(PDFFILE) $(EPSPDFFILE) index.tex *.out
+	@echo "Cleaning..."
+	@rm -f tmp/*.* *.dvi *.pdf *.ps $(EPSPDFFILES)

@@ -36,9 +36,13 @@
 \backmatter
 \bibliographystyle{alpha}
 \nocite{*}
-\bibliography{main}
+\bibliography{literatura}
 
-\input index.tex
+\ifpdf
+    \input tmp/index.pdf.tex
+\else
+    \input tmp/index.dvi.tex
+\fi
 
 \end{document}
 
