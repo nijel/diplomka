@@ -107,6 +107,23 @@ a animace (jak je vidìt na obrázku \ref{wammushot}) a na po¾ádání pøehrát
 melodie.
 
 Pøehrávání melodií je øe¹eno konverzí do \code{midi} a poté spu¹tením
-externího pøehrávaèe. V~souèasné dobì je pou¾ito \code{timidity}, co¾ je
+externího pøehrávaèe. V~souèasné dobì je pou¾ito \name{timidity}, co¾ je
 program pro konverzi \code{midi} na \code{wav} a pøehrávaè (viz
 \urllink{http://www.goice.co.jp/member/mo/timidity/}).
+
+\subsection{Komunikace s~telefonem}
+
+Z dùvodù mo¾né dlouhé doby trvání, je komunikace s~telefonem provádìna ve
+vlastním vláknì. Komunikace mezi vlánky je zaji¹»ována pomocí událostí
+wxPythonu, které je mo¾né posílat mezi jednotlivými vlákny a obèasná
+synchronizace vláken je øe¹ena mutexy. Tímto návrhem je zaji¹tìno, ¾e rozhraní
+bude reagovat, i kdy¾ komunikace s~telefonem z~jakéhokoliv dùvodu bude trvat
+velmi dlouho.
+
+\subsection{Softwarové po¾adavky}
+
+\name{Wammu} pro svùj bìh potøebuje \name{python-gammu}, které zaji¹»uje
+komunikaci s~telefonem, \name{wxPython} (minimálnì verze 2.4.1.2) pou¾itý pro
+rozhraní a v~pøípadì, ¾e chce u¾ivatel pøehrávat melodie, tak je¹tì
+\name{timidity}.
+

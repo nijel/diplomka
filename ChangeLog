@@ -2,6 +2,20 @@
 # arch-tag: automatic-ChangeLog--michal@cihar.com--2003-main/diplomka--main--1.0
 #
 
+2004-01-10 23:36:08 GMT	Michal Cihar <michal@cihar.com>	patch-30
+
+    Summary:
+      few more info about wammu, improved index
+    Revision:
+      diplomka--main--1.0--patch-30
+
+    few more info about wammu, improved index
+    
+
+    modified files:
+     ChangeLog misc/see.tex text/20-existing.tex text/44-wammu.tex
+
+
 2004-01-10 23:20:46 GMT	Michal Cihar <michal@cihar.com>	patch-29
 
     Summary:
