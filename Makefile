@@ -77,4 +77,4 @@ publish: ps pdf
 
 
 clean:
-	rm -f *~ *.bak *.aux *.bbl *.blg *.log *.toc *.lof *.lot *.idx $(PSFILES) $(DVIFILES) $(PDFFILES) $(EPSPDFFILES) index.tex
+	rm -f *~ *.dvi *.bak *.aux *.bbl *.blg *.log *.toc *.lof *.lot *.idx $(PSFILES) $(DVIFILES) $(PDFFILES) $(EPSPDFFILES) index.tex
