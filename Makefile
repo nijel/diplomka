@@ -23,25 +23,19 @@ dvi: diplomka.dvi
 
 pdf: diplomka.pdf
 
-dist: src-dist out-dist
+dist: out-dist src-dist 
 
-cvs-dist: clean
-	@echo "Compress (cvs)"
-	@tar cjf ../diplomka-cvs.tar.bz2 *
+src-dist:
+	@echo "Compress (sources)"
+	@tar cjf ../diplomka--`tla logs | tail -n 1`--src.tar.bz2 $(shell tla inventory -s)
 
 out-dist: diplomka.ps diplomka2.ps diplomka.dvi diplomka.pdf
 	@echo "Compress (out)"
-	@tar cjf ../diplomka-out.tar.bz2 diplomka.ps diplomka2.ps diplomka.dvi diplomka.pdf
+	@tar cjf ../diplomka--`tla logs | tail -n 1`--out.tar.bz2 diplomka.ps diplomka2.ps diplomka.dvi diplomka.pdf
 
-src-dist:
-	@rm -rf tmp/diplomka
-	@echo "Checkout (src)"
-	@cvs co -d tmp/diplomka diplomka > /dev/null 2>&1
-	@find tmp/diplomka -depth -name CVS -exec rm -rf {} \;
-	@find tmp/diplomka -name .cvsignore -exec rm -rf {} \;
-	@echo "Compress"
-	@cd tmp; tar cjf ../../diplomka-src.tar.bz2 diplomka
-	@rm -rf tmp/diplomka
+arch-dist: clean
+	@echo "Compress (arch)"
+	@tar cjf ../diplomka--`tla logs | tail -n 1`--arch.tar.bz2 *
 
 tmp/diplomka.dvi.aux tmp/diplomka.dvi.idx: $(TEXFILES)
 	@test -f tmp/index.dvi.tex || touch tmp/index.dvi.tex

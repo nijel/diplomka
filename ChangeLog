@@ -2,6 +2,20 @@
 # arch-tag: automatic-ChangeLog--michal@cihar.com--2003-main/diplomka--main--1.0
 #
 
+2004-01-04 12:10:50 GMT	Michal Cihar <michal@cihar.com>	patch-2
+
+    Summary:
+      Makefile improved for arch
+    Revision:
+      diplomka--main--1.0--patch-2
+
+    Makefile improved for arch
+    
+
+    modified files:
+     ChangeLog Makefile
+
+
 2004-01-04 12:00:00 GMT	Michal Cihar <michal@cihar.com>	patch-1
 
     Summary:
