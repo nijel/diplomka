@@ -41,7 +41,7 @@ data a nestará se o~ni¾¹í èást komunikace.
 
 \subsubsection{Funkce telefonu}
 
-Vlastní komunikace ji¾ pak spoèívá jen v~sestavení dat a následné dekódování.
+Vlastní komunikace ji¾ pak spoèívá jen v~sestavení dat a následném dekódování.
 Proto¾e tyto telefony umo¾òují jak komunikaci pomocí AT pøíkazù i pomocí
 vlastního protokolu, je nutné automaticky øe¹it pøepínání tìchto re¾imù a
 pøípadnì pou¾ít funkce AT modulu, pokud je to mo¾né.
@@ -62,7 +62,7 @@ polí. Komunikace se mù¾e nacházet v~nìkolika stavech:
 Ètení probíhá v~nìkolika fázích -- nejdøíve se naète seznam po¾adovaných
 záznamù, poté jaké polo¾ky konkrétní záznam obsahuje a pak jsou pøeèteny
 jednotlivé polo¾ky. Ve¹keré seznamy jsou po pøeètení uchovávány v~pamìtí, èím¾
-dochází k~znaèné urychlení práce.
+dochází k~znaènému urychlení práce.
 
 Úkoly a kontakty se je¹tì dìlí do kategorií. Jejich ètení mù¾e probíhat bìhem 
 práce s~jednotlivými záznamy, a proto jsou po pøeètení ulo¾eny v~pamìti, aby
@@ -89,11 +89,11 @@ pøíchozí hovor) od telefonu.
 \subsubsection{Funkce telefonu}
 
 Na této úrovni dochází ke zpracování textových odpovìdí a jejich pøípadné
-ulo¾ení do odpovídajích struktur a pokud nastala chyba, její o¹etøení. Chyby
+ulo¾ení do odpovídajících struktur a pokud nastala chyba, její o¹etøení. Chyby
 pøi komunikaci pomocí AT pøíkazù mohou nastat rùzné: jednak nespecifikovaná
 chyba -- \code{ERROR} a dále pak \code{CME ERROR} a \code{CMS ERROR}. Obì tyto
 chyby popisují i co je její pøíèinou a to buïto v~numerické nebo textové
 podobì, v~závislosti na nastavení telefonu a jeho vlastnostech. Jak textové
-tak i numerické chyby jsou správnì rozpoznány a nahlá¹eny u¾ivateli. \code{CMS}
-chyby se týkají práce z~textovými zprávami, \code{CME} obecnì telefonu nebo
-komunikace se sítí.
+tak i numerické chyby jsou správnì rozpoznány a nahlá¹eny u¾ivateli.
+\code{CMS} chyby se týkají práce z~textovými zprávami, \code{CME} obecnì
+telefonu nebo komunikace se sítí.

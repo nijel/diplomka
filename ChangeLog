@@ -2,6 +2,23 @@
 # arch-tag: automatic-ChangeLog--michal@cihar.com--2003-main/diplomka--main--1.0
 #
 
+2004-01-17 16:02:23 GMT	Michal Cihar <michal@cihar.com>	patch-51
+
+    Summary:
+      fixed typos, thaks to MrPaja
+    Revision:
+      diplomka--main--1.0--patch-51
+
+    fixed typos, thaks to MrPaja
+    
+
+    modified files:
+     ChangeLog text/20-existing.tex text/30-gammu.tex
+     text/32-gammu-funkce.tex text/33-gammu-implementovano.tex
+     text/40-gui.tex text/41-toolkit.tex text/50-python-gammu.tex
+     text/60-wammu.tex text/70-syncho.tex text/80-zhodnoceni.tex
+
+
 2004-01-15 21:47:49 GMT	Michal Cihar <michal@cihar.com>	patch-50
 
     Summary:

@@ -69,11 +69,12 @@ kopírování bylo je¹tì komplikovanìj¹í.
 \label{wammu-edit}
 \end{figure}
 
-Proto¾e v¹echny tyto objekty jsou reprezentovány podobnými strukturami, tak¾e
-i~jejich editace je postavena na jediné tøídì. Ka¾dý z~tìchto objektù mù¾e mít
-promìnlivá poèet hodnot rùzného typu, co¾ musí editaèní tøída o¹etøit. Toto
-jsem vyøe¹il seznamem editaèních komponent, která ka¾dá obstarává jednu
-hodnotu. Jak editor ve výsledku vypadá je vidìt na obrázku \ref{wammu-edit}.
+Proto¾e v¹echny tyto objekty jsou reprezentovány podobnými strukturami,
+rozhodl jsem se i i~jejich editaci postavit na jediné tøídì. Ka¾dý z~tìchto
+objektù mù¾e mít promìnlivý poèet hodnot rùzného typu, co¾ musí editaèní tøída
+o¹etøit. Toto jsem vyøe¹il seznamem editaèních komponent, která ka¾dá
+obstarává jednu hodnotu. Jak editor ve výsledku vypadá je vidìt na obrázku
+\ref{wammu-edit}.
 
 \subsection{Editace zpráv}
 
@@ -85,7 +86,7 @@ hodnotu. Jak editor ve výsledku vypadá je vidìt na obrázku \ref{wammu-edit}.
 \label{wammu-sms}
 \end{figure}
 
-Editor zpráv, musí umo¾òovat skládání zpráv z~rùzných èástí, tak aby výsledkem
+Editor zpráv musí umo¾òovat skládání zpráv z~rùzných èástí tak, aby výsledkem
 mohly být napøíklad \abbrev{EMS} zprávy. Kromì základních ovládacích prvkù
 obsahuje okno editoru tøi èásti - nalevo seznam aktuálních èástí zprávy,
 napravo seznam v¹ech dostupných èástí (respektive tìch, pro které je
@@ -108,7 +109,7 @@ a animace (jak je vidìt na obrázku \ref{wammushot}) a po kliknutí umo¾òuje
 pøehrát melodie.
 
 Pro pøehrávání melodií jsem pomìrnì dlouho vybíral vhodný zpùsob. V~úvahu
-pøicházela pøímá konverze na audio data a ty pøehrát, co¾ je pøi po¾adavky
+pøicházela pøímá konverze na audio data a ty pøehrát, co¾ je pøi po¾adavku
 kvalitního zvuku pomìrnì nároèný úkol, nebo vytvoøení nìjakého formátu, který
 bude schopný pøehrát jiný program. Nakonec zvítìzila konverze do formátu
 \code{midi} (ji¾ døíve implementovaná v~\name{Gammu}) a poté jeho pøehrání
