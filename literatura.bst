@@ -11,8 +11,6 @@
 %			corrected the abbreviations to "Mar." and "Sept.";
 %			THIS `acm' VERSION DOES NOT WORK WITH BIBTEX 0.98i.
 
-% $Id$
-
 % Moje zmeny:
 %  - edition je pro manualy zobrazeno jako verze
 %  - prida literaturu do obsahu

@@ -1,6 +1,4 @@
 # Diploma thesis Make file
-# $Id$
-
 
 LATEX=cslatex
 PDFLATEX=pdfcslatex
