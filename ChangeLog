@@ -2,6 +2,24 @@
 # arch-tag: automatic-ChangeLog--michal@cihar.com--2003-main/diplomka--main--1.0
 #
 
+2004-01-20 22:20:12 GMT	Michal Cihar <michal@cihar.com>	patch-56
+
+    Summary:
+      big correctures
+    Revision:
+      diplomka--main--1.0--patch-56
+
+    big correctures
+    
+
+    modified files:
+     ChangeLog Makefile images/kalcatel.png includes/03-macros.tex
+     text/01-title.tex text/02-begin.tex text/10-intro.tex
+     text/31-gammu-struktura.tex text/32-gammu-funkce.tex
+     text/33-gammu-implementovano.tex text/50-python-gammu.tex
+     text/60-wammu.tex text/80-zhodnoceni.tex
+
+
 2004-01-19 23:22:28 GMT	Michal Cihar <michal@cihar.com>	patch-55
 
     Summary:

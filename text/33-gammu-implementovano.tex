@@ -3,14 +3,24 @@
 
 \section{Moje práce na projektu}
 
-V~tomto projektu jsem v~rámci diplomové práce implementoval pøedev¹ím modul
-pro telefony Alcatel, vylep¹il modul pro AT telefony (pøedev¹ím se jednalo
+Kromì dále uvedeného \name{python-gammu} a \name{Wammu}, které \name{Gammu}
+pou¾ívají a které jsem kompletnì napsal, jsem i do projektu Gammu v~rámci
+diplomové práce pøispìl nìkolika èástmi:
+
+\begin{itemize}
+\item kompletní modul pro telefony Alcatel
+\item vylep¹ení modulu pro AT telefony (pøedev¹ím se jednalo
 o~roz¹íøení kompatibility s~rùznými telefony a pøidání nìkterých nových
-funkcí) a podílel jsem se na vylep¹ení vnitøní struktury projektu, aby bylo
-sna¾¹í pøidávat podporu pro dal¹í telefony a aby bylo rozhraní pokud mo¾no
-podobné pro podobné typy akcí. Nebudu zde popisovat v¹echny zmìny, podrobnìj¹í
-informace mohou být získány z~changelogu projektu na
-\urllink{\changelogurl}.
+funkcí
+\item vylep¹ení vnitøní struktury projektu (sjednocení sémantiky funkci pro
+pøístup k~rùzným datùm, zavedení felxibilnìj¹ího formátu pro interní
+reprezentaci dat)
+\end{itemize}
+
+Kromì tìchto podstatnìj¹ích zmìn jsem provedl i mnoho men¹ích, které jsou
+podrobnìji popsány v~changelogu projektu, který je vyti¹tìn jako pøíloha nebo
+je vystaven na internetových stránkách \name{Gammu} -
+\urllink{http://www.mwiacek.com/zips/gsm/gammu/changelog}.
 
 \subsection{Modul pro telefony Alcatel}
 
@@ -25,6 +35,15 @@ dùkladné oddìlení tìchto èástí, èím¾ se zdrojový kód také znaènì zpøehlednil.
 Do protokolu umo¾òujícím práci s~daty v telefonu je mo¾né se pøepnout pomocí
 AT pøíkazu \atcmd{AT+CPROT}. Poté ji¾ probíhá komunikace pomocí paketù, které
 jsou v¾dy po pøijetí potvrzovány. 
+
+Tento protokol není dokumentován a výrobce na ¾ádost o~dokumentaci reagoval
+negativnì, tak¾e bylo nutné informace o~protokolu získat ze stávájící aplikace
+pro \name{Microsoft Windows}. Tato aplikace na¹tìstí ve¹kerou komunikaci
+ukládá do logovacího souboru, tak¾e získat alespoò nìkteré informace bylo
+celkem snadné. Z~tìchto údajù ji¾ bylo mo¾né vytvoøit první implementaci
+protokolu, která umo¾òovala komunikovat s~telefonem. Bìhem dal¹ího vývoje byly
+pøidány i dal¹í funkce, tak¾e nyní ji¾ je mo¾né pou¾ívat v¹e co z~tohoto
+protokolu pou¾ívá aplikace \name{Alcatelu}.
 
 Pakety jsou èíslovány modulo $61$ (\code{0x3d}) a jsou zabezpeèeny kontrolním
 souètem (XOR v¹ech bytù paketu). Ka¾dý paket zaèíná bytem $126$ (\code{0x7e}).
@@ -78,6 +97,13 @@ i~nìkolik vìt¹ích zmìn v~tomto modulu:
 \item podpora pro pøidávání nových kontaktù
 \item práce s~rùznými pamì»mi pro textové zprávy
 \end{itemize}
+
+Pøi vývoji jsem jednak èerpal z~norem \abbrev{ETSI}, týkajících se \name{AT}
+pøíkazù
+\cite{gsm0230,gsm0282,gsm0338,gsm0340,gsm0341,gsm0408,gsm0411,gsm0705,gsm0707},
+dokumentací nìkterých výrobcù \cite{ot701,ot535,s35,s45} a v~neposlední øadì
+také z~vlastních zku¹eností získaných pøi vývoji programu pro telefony
+\name{Alcatel} -- \name{KAlcatel}.
 
 \subsubsection{Funkce protokolu}
 

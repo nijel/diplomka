@@ -32,13 +32,16 @@ které je pøihlá¹en.
 
 \subsection{Nastavení telefonu}
 
+Zmìna a pøeètení rùzných nastavení telefonu. Kromì základních vìcí jako datum
+a èas, je u~nìkterých telefonù pøístupné mnoho dal¹ích voleb.
+
 \begin{description}
 \item   [GetDateTime]           {Pøeète hodiny}
 \item   [SetDateTime]           {Nastaví hodiny}
 \item   [GetAlarm]              {Pøeète budík}
 \item   [SetAlarm]              {Nastaví budík}
 \item   [GetSMSC]               {Pøeète støedisko SMS zpráv}
-\item   [GetSMSC]               {Nastaví støedisko SMS zpráv}
+\item   [SetSMSC]               {Nastaví støedisko SMS zpráv}
 \item   [GetWAPSettings]        {Pøeète nastavení WAPu}
 \item   [SetWAPSettings]        {Zmìní nastavení WAPu}
 \item   [GetProfile]            {Pøeète profil voleb}
@@ -101,6 +104,10 @@ dal¹ího obsahu, který mù¾e být ve zprávách posílán -- napøíklad \abbrev{EMS} a
 
 \subsection{Úkoly}
 
+Práce s~úkoly, jejich ètení, mazaní a vytváøení. Úkoly lze rozdìlit
+u~nìkterých telefonù do kategorií, tak¾e sem patøí i funkce pro práci
+s~nimi.
+
 \begin{description}
 \item   [AddToDo]               {Pøidání úkolu}
 \item   [SetToDo]               {Zmìna úkolu}
@@ -117,6 +124,8 @@ dal¹ího obsahu, který mù¾e být ve zprávách posílán -- napøíklad \abbrev{EMS} a
 
 \subsection{Kalendáø}
 
+Práce s~úkoly, jejich ètení, mazaní a vytváøení.
+
 \begin{description}
 \item   [AddCalendar]           {Pøidání události}
 \item   [SetCalendar]           {Zmìna události}
@@ -128,6 +137,9 @@ dal¹ího obsahu, který mù¾e být ve zprávách posílán -- napøíklad \abbrev{EMS} a
 \end{description}
 
 \subsection{Dal¹í data v~telefonu}
+
+Mnoho telefonù zpøístupòuje i dal¹í data -- napøíklad melodie, zálo¾ky pro
+\abbrev{WAP}, obrázky (loga) a pøedvolby rádia.
 
 \begin{description}
 
@@ -148,6 +160,9 @@ dal¹ího obsahu, který mù¾e být ve zprávách posílán -- napøíklad \abbrev{EMS} a
 
 \subsection{Soubory v~telefonu}
 
+Do nìkterých telefonù se dají ukládat soubory a pro práci s~nimi se dají
+pou¾ít následující funkce:
+
 \begin{description}
 \item   [GetFileSystemStatus]   {Stav souborového systému}
 \item   [GetNextFileFolder]     {Výpis slo¾ky}
@@ -158,6 +173,9 @@ dal¹ího obsahu, který mù¾e být ve zprávách posílán -- napøíklad \abbrev{EMS} a
 \end{description}
 
 \subsection{Funkce telefonu}
+
+V~této èásti je pøedev¹ím práce s~hovory, ale i nìkteré obecnìj¹í funkce
+pracující s~telefonem.
 
 \begin{description}
 \item   [DialVoice]             {Vytoèí èíslo a zahájí hlasový hovor}
@@ -178,12 +196,23 @@ dal¹ího obsahu, který mù¾e být ve zprávách posílán -- napøíklad \abbrev{EMS} a
 
 \subsection{Notifikace událostí}
 
+Pokud chce být aplikace informována o~událostech, které mù¾e vyvolat sí», jako
+napøíklad pøíchozí hovor, SMS zpráva a podobnì, musí tyto notifikace
+aktivovat.
+
 \begin{description}
 \item   [SetIncomingSMS]        {Nastaví notifikaci pøíchozích zpráv}
 \item   [SetIncomingCB]         {Nastaví notifikaci cell broadcast informací}
 \item   [SetIncomingCall]       {Nastaví notifikaci pøíchozích hovorù}
 \item   [SetIncomingUSSD]       {Nastaví notifikaci dal¹ích pøíchozích slu¾eb}
 \end{description}
+
+\subsection{Formát dat}
+
+V¹echna data, která mohou obsahovat promìnný poèet polo¾ek (kontakty, kalendáø
+a úkoly) jsou ukládána v~poli, kde je urèen pro ka¾dou polo¾ku její typ a také
+ulo¾ena její hodnota. Tím je umo¾nìno pracovat s~rùznými daty od rùzných
+telefonù a pøevádìt je mezi sebou.
 
 \subsection{Dal¹í poskytované funkce}
 
@@ -257,12 +286,14 @@ telefonu.
 
 Vlastní formát \name{Gammu} je navr¾en pøímo pro úèely zálohování, umo¾òuje
 tedy ulo¾it ve¹kerá data z~telefonu do jediného souboru. Struktura souboru
-odpovídá bì¾nému konfiguraènímu souboru, a tudí¾ s~ním lze snadno pracovat i
-z~pøípadných dal¹ích aplikací. Proto¾e by pøípadné unicode znaky mohly
-pùsobit problémy, existují dvì mo¾nosti jak tyto soubory ukládat -- buïto jsou
-textové polo¾ky obsa¾eny dvakrát, jednou pøevedené do aktuální znakové sady
-podle \code{locales} a podruhé ve formì ¹estnáctkového výpisu unicode, nebo je
-kompletnì celý soubor ulo¾en v~unicode.
+odpovídá bì¾nému konfiguraènímu souboru \code{.ini}, a tudí¾ s~ním lze snadno
+pracovat i z~pøípadných dal¹ích aplikací. Vícepolo¾ková data jsou ulo¾eny ve
+dvou polo¾kách -- jedna urèuje její typ (pro kontakty to napøíklad mù¾e být
+èíslo mobilu) a druhá pak její hodnotu. Proto¾e by pøípadné unicode znaky
+mohly pùsobit problémy, existují dvì mo¾nosti jak tyto soubory ukládat --
+buïto jsou textové polo¾ky obsa¾eny dvakrát, jednou pøevedené do aktuální
+znakové sady podle \code{locales} a podruhé ve formì ¹estnáctkového výpisu
+unicode, nebo je kompletnì celý soubor ulo¾en v~unicode.
 
 \subsection{O¹etøování chyb}
 

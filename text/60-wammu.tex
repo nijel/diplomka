@@ -70,7 +70,7 @@ kopírování bylo je¹tì komplikovanìj¹í.
 \end{figure}
 
 Proto¾e v¹echny tyto objekty jsou reprezentovány podobnými strukturami,
-rozhodl jsem se i i~jejich editaci postavit na jediné tøídì. Ka¾dý z~tìchto
+rozhodl jsem se i~jejich editaci postavit na jediné tøídì. Ka¾dý z~tìchto
 objektù mù¾e mít promìnlivý poèet hodnot rùzného typu, co¾ musí editaèní tøída
 o¹etøit. Toto jsem vyøe¹il seznamem editaèních komponent, která ka¾dá
 obstarává jednu hodnotu. Jak editor ve výsledku vypadá je vidìt na obrázku
@@ -173,3 +173,10 @@ komunikaci s~telefonem, \name{wxPython} (minimálnì verze 2.4.1.2) pou¾itý pro
 rozhraní a v~pøípadì, ¾e chce u¾ivatel pøehrávat melodie, tak je¹tì program
 \name{timidity}.
 
+
+\section{Lokalizace}
+
+Program je mo¾né lokalizovat pomocí standardních nástrojù pou¾ívaných pro
+lokalizaci (\name{gettext} apod.). Já jsem provedl pøeklad rozhraní do
+èe¹tiny, tak¾e program s~u¾ivatelem komunikuje èesky, pokud má nastevené èeské
+locales.

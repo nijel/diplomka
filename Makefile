@@ -15,7 +15,14 @@ PNGEPSFILES = $(subst .png,.eps,$(PNGFILES))
 EPSPDFFILES = $(subst .eps,.pdf,$(EPSFILES))
 
 
-all: ps ps2 pdf
+all: ps ps2 pdf changelog/changelog.ps
+
+changelog/changelog.ps: changelog/changelog
+	@echo 'Generating changelog.ps...'
+	@a2ps -M A4 --right-footer='%s.' --left-footer --header="Pøíloha k diplomové práci - ChangeLog projektu Gammu" \
+	--margin=30 \
+	--left-title --center-title --right-title  -R -l 80 \
+	-o changelog/changelog.ps changelog/changelog
 
 ps: diplomka.ps
 
