@@ -3,6 +3,7 @@
 
 \chapter{Wammu}
 
+\index{Wammu}
 \name{Wammu} je grafické u¾ivatelské rozhraní postavené na
 \name{python-gammu}. Je napsané za pou¾ítí grafické knihovny \name{wxPython},
 která zaji¹»uje pøenostitelnost na mnoho platforem.
@@ -18,6 +19,7 @@ uveøejnìn pod licencí \abbrev{GNU} \abbrev{GPL}.
 \includegraphics[width=\textwidth]{images/kalcatel}
 \caption{Vzhled programu KAlcatel}
 \label{kalcatelshot}
+\index{KAlcatel}
 \end{figure}
 
 Vzhled aplikace je z~velké èásti inspirovám projektem \name{KAlcatel}, který
@@ -166,17 +168,24 @@ je mo¾né jak v¹echna data naètená z~telefonu, tak i jednotlivé polo¾ky. Pøi
 importu si u¾ivatel zvolí, který typ polo¾ek chce importovat (viz obrázek
 \ref{wammu-import}) a tyto jsou pak pøidány do telefonu.
 
-\section{Softwarové po¾adavky}
-
-\name{Wammu} pro svùj bìh potøebuje \name{python-gammu}, které zaji¹»uje
-komunikaci s~telefonem, \name{wxPython} (minimálnì verze 2.4.1.2) pou¾itý pro
-rozhraní a v~pøípadì, ¾e chce u¾ivatel pøehrávat melodie, tak je¹tì program
-\name{timidity}.
-
-
 \section{Lokalizace}
 
 Program je mo¾né lokalizovat pomocí standardních nástrojù pou¾ívaných pro
 lokalizaci (\name{gettext} apod.). Já jsem provedl pøeklad rozhraní do
-èe¹tiny, tak¾e program s~u¾ivatelem komunikuje èesky, pokud má nastevené èeské
+èe¹tiny, tak¾e program s~u¾ivatelem komunikuje èesky, pokud má nastavené èeské
 locales.
+
+\section{Po¾adavky}
+
+\name{Wammu} pro svùj bìh potøebuje \name{python-gammu}, které zaji¹»uje
+komunikaci s~telefonem prostøednictvím \name{Gammu}, \name{wxPython}
+(minimálnì verze 2.4.1.2) pou¾itý pro rozhraní a v~pøípadì, ¾e chce u¾ivatel
+pøehrávat melodie, tak je¹tì program \name{timidity}.
+
+Skuteènost, ¾e je program napsán v~\name{Pythonu} neznamená pro dnes pou¾ívané
+poèítaèe ¾ádné znatelné zpomalení. To je zpùsobeno pøedev¹ím tím, ¾e naprostá
+vìt¹ina funkcí je implementována v~C (vlastní komunikace s~telefonem i
+komponenty u¾ivatelského rozhraní) a tyto èásti jsou vlastnì v~\name{Pythonu}
+\uv{jen} pospojovány. Kromì toho jsou v¹echny èásti napsané v~\name{Pythonu}
+na u¾ivatelovì systému pøedkompilované do byte kódu, èím¾ se zrychlí pøedev¹ím
+start aplikace.
