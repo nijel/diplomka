@@ -1,0 +1,219 @@
+% Gammu
+% $Id$
+% vim: tw=78:
+
+\draft{$Id$}
+
+\section{Struktura projektu}
+\index{Gammu!struktura}
+
+Hlaví èást projektu tvoøí automat, který definuje rozhraní pro ostatní moduly.
+Tyto moduly se dají rozdìlit do tøí èástí -- funkce zaøízení, protokolu a
+telefonu. Jak ji¾ bylo uvedeno, komunikace probíhá pøes definované rozhraní,
+tak¾e vy¹¹í vrstvy se nemusejí zajímat o~ni¾¹í, pokud to není vynuceno jejich
+provázaností ve skuteènosti. Viz obrázek \ref{gammustruct}.
+
+\begin{figure}[h]
+% Obrázek na ¹íøku stránky
+\includegraphics[width=\textwidth]{images/gammu-struktura}
+\caption{Struktura Gammu}
+\label{gammustruct}
+\end{figure}
+
+Tìmto èástem se je¹tì budu vìnovat podrobnìji, kromì u¾ivatelských funkncí,
+které definují u¾ivatelské akce provádìné pøi událostech pøicházejících od
+zaøízení, napøíklad pøi pøíchozím hovoru. Kromì zde uvedených èástí je¹tì
+projekt obsahuje èást zvanou slu¾by, která obsahuje struktury a funkce pro
+práci s~vlastními daty (kontakty, SMS zprávy, kalendáø, \dots).
+
+Informace o~implementovaných modulech mohou být zastaralé, proto¾e program se
+stále vyvíjí, popisována je verze \gammuchecked.
+
+\subsection{Modul zaøízení}
+\index{Gammu!modul zaøízení}
+
+Modul zaøízení umo¾òuje nízkourovòovou komunikaci prostøednictvím nìjakého
+zaøízení. Umí jen zapsat a pøeèíst posloupnost znakù a nastavit parametry
+zaøízení. V~souèasné dobì jsou implementovány moduly pro sériový port, IrDA a
+Bluetooh.
+
+
+\subsection{Modul protokolu}
+\index{Gammu!modul protokolu}
+
+Tento modul má na starosti pøijímání a odesílání zpráv. Odesílání se obvykle
+sestává z~doplnìní hlavièek a kontrolních souètù, pøijímání pak v~kontrole
+tìchto dodateèných dat a jejich odstranìní. Implementované jsou tyto
+protokoly: AT, OBEX, FBUS2 (Nokia), MBUS2 (Nokia), Phonet (Nokia) a Alcatel.
+
+\subsection{Modul telefonu}
+\index{Gammu!modul telefonu}
+
+Na této úrovni jsou ji¾ nadefinovány funkce zajímavé pro u¾ivatele, tedy
+vlastní práce s~telefonem. Ka¾dý modul implementuje pouze tu èást funkcí,
+které daný telefon podporuje. Telefonù je podporováno mnoho: vìt¹ina telefonù
+Nokia, nìkteré typy Alcetelù a telefony podporující AT pøíkazy nebo pøenos
+pomocí protokolu OBEX. Popis jednotlivých modulù je uveden dále.
+
+\subsubsection{Alcatel}
+\index{Gammu!modul telefonu!Alcatel}
+
+Tento modul implementuje komunikaci s~novìj¹ími telfony Alcatel (konkrétnì se
+jedná o~modely BE5 a BF5). Tyto telefony komunikují pomocí AT pøíkazù a
+speciálním AT pøíkazem se dají pøepnout do jiného komunikaèního re¾imu, ve
+kterém je mo¾né pøistupovat k~datùm (telefonní seznam, kalendáø a úkoly)
+ulo¾eným v~telefonu. Modul proto pro mnoho funkcí pou¾ívá funkce definované
+pro AT telefony (modul je popsán dále).
+
+\subsubsection{AT}
+\index{Gammu!modul telefonu!AT}
+\label{ATmodul}
+
+Komunikaci pomocí standardních AT pøíkazù zaji¹»uje tento modul. Kromì pøíkazù
+definovaných v~normách ETSI, podporuje i roz¹íøení nìkterých výrobcù,
+pøedev¹ím Siemens.
+
+\subsubsection{Nokia}
+\index{Gammu!modul telefonu!Nokia}
+
+Toto je nejstar¹í modul a také obsahuje nevíce funkcí. Podporována je celá
+øada telefonù (seznam je uveden v~souboru \filename{readme.txt}).
+
+\subsubsection{OBEX}
+\index{Gammu!modul telefonu!OBEX}
+
+Umo¾òuje pracovat s~telefony, které obsah pamìti zpøístupòují pomocí protokolu
+OBEX. Pomocí tohoto modulu je tedy mo¾né jen pracovat se soubory a slo¾kami
+v~telefonu.
+
+\subsection{Podporované funkce}
+
+Základní funkce se dají rozdìlit do nìkolika èástí:
+
+\subsubsection{Informace o~telefonu}
+
+Umo¾òují získat informace o~telefonu, jeho stavu a o síti, do
+které je pøihlá¹en.
+
+\begin{description}
+\item   [GetManufacturer]   {Výrobce telefonu}
+\item   [GetModel]          {Model telefonu}
+\item   [GetFirmware]       {Firware telefonu}
+\item   [GetIMEI]           {IMEI pøípadnì sériové èislo telefonu}
+\item   [GetOriginalIMEI]   {Pùvodní IMEI telefonu}
+\item   [GetNetworkInfo]    {Informace o~síti}
+\item   [GetManufactureMonth]  {Mìsíc výroby}
+\item   [GetProductCode]    {Kód produktu}
+\item   [GetHardware]       {Informace o~hardware}
+\item   [GetPPM]            {Informace o~Post Programmable Memory}
+\item   [GetSecurityStatus] {Zjistí jestli telefon oèekává zadání PIN/PUK/\dots kódu}
+\item   [GetDisplayStatus]  {Stav displeje}
+\item   [GetSIMIMSI]        {IMSI SIM karty}
+\item   [GetBatteryCharge]  {Nabití baterie}
+\item   [GetSignalQuality]  {Kvalita signálu}
+\end{description}
+
+\subsubsection{Nastavení telefonu}
+
+\begin{description}
+\item   [GetDateTime]       {Pøeète hodiny}
+\item   [SetDateTime]       {Nastaví hodiny}
+\item   [GetAlarm]          {Pøeète budík}
+\item   [SetAlarm]          {Nastaví budík}
+\item   [GetSMSC]           {Pøeète støedisko SMS zpráv}
+\item   [GetSMSC]           {Nastaví støedisko SMS zpráv}
+\item   [GetWAPSettings]    {Pøeète Nastavení WAPu}
+\item   [SetWAPSettings]    {Zmìní nastavení WAPu}
+\item   [GetProfile]        {Pøeète profil voleb}
+\item   [SetProfile]        {Nastaví profil voleb}
+\item   [GetSpeedDial]      {Pøeète rychlé vytáèení}
+\item   [SetSpeedDial]      {Nastaví rychlé vytáèení}
+\item   [ResetPhoneSettings]  {Obnoví pùvodní nastavení telefonu}
+\item   [SetAutoNetworkLogin] {Zapne automatické pøihla¹ování do sítì}
+\item   [GetMMSSettings]    {Pøeète nastavení MMS}
+\item   [SetMMSSettings]    {Zmìní nastavení MMS}
+\item   [GetCallDivert]     {Pøeète pøesmìrování hovorù}
+\item   [SetCallDivert]     {Nastaví pøesmìrování hovorù}
+\item   [CancelAllDiverts]  {Zru¹í v¹echna pøesmìrování}
+\item   [GetGPRSAccessPoint]{Zjistí pøístupový bod GPRS}
+\item   [SetGPRSAccessPoint]{Nastaví pøístupový bod GPRS}
+\item   [GetLocale]         {Pøeète nastavení jazyku}
+\item   [SetLocale]         {Zmìní nastavení jazyku}
+\item   [GetCalendarSettings] {Pøeète nastavení kalendáøe}
+\item   [SetCalendarSettings] {Zmìní nastavení kalendáøe}
+\end{description}
+
+\subsubsection{Data v~telefonu}
+
+\begin{description}
+\item   [GetMemory]  {}
+\item   [GetMemoryStatus]  {}
+\item   [GetSMS]  {}
+\item   [GetSMSFolders]  {}
+\item   [GetNextSMS]  {}
+\item   [GetSMSStatus]  {}
+\item   [GetWAPBookmark]  {}
+\item   [GetRingtone]  {}
+\item   [GetBitmap]  {}
+\item   [SetSMS]  {}
+\item   [SetBitmap]  {}
+\item   [SetMemory]  {}
+\item   [DeleteSMS]  {}
+\item   [SetWAPBookmark]  {}
+\item   [GetCategoryStatus]  {}
+\item   [GetToDo]  {}
+\item   [DeleteAllToDo]  {}
+\item   [SetToDo]  {}
+\item   [GetToDoStatus]  {}
+\item   [GetRingtonesInfo]  {}
+\item   [GetNextCalendar]  {}
+\item   [DeleteCalendar]  {}
+\item   [AddCalendar]  {}
+\item   [GetCategory]  {}
+\item   [GetCategoryStatus]  {}
+\item   [DeleteUserRingtones]  {}
+\item   [AddSMSFolder]  {}
+\item   [DeleteSMSFolder]  {}
+\item   [GetFMStation]  {}
+\item   [SetFMStation]  {}
+\item   [ClearFMStations]  {}
+\end{description}
+
+\subsubsection{Soubory v~telefonu}
+
+\begin{description}
+\item   [GetFileSystemStatus]   {Stav souborového systému}
+\item   [GetNextFileFolder]     {Výpis slo¾ky}
+\item   [GetFilePart]           {Získání (èásti) souboru}
+\item   [AddFilePart]           {Zapsání (èásti) souboru}
+\item   [DeleteFile]            {Smazání souboru}
+\item   [AddFolder]             {Vytvoøení slo¾ky}
+\end{description}
+
+\subsubsection{Funkce telefonu}
+
+\begin{description}
+\item   [DialVoice]             {Vytoèí èíslo a zahájí hlasový hovor}
+\item   [AnswerCall]            {Zvedne pøíchozí hovor}
+\item   [CancelCall]            {Zru¹í pøíchozí hovor}
+\item   [PressKey]              {Simuluje stisk klávesy}
+\item   [PlayTone]              {Zahraje tón}
+\item   [EnterSecurityCode]     {Zadání bezpeènostního kódu PIN/PUK/\dots}
+\item   [SendDTMF]              {}
+\item   [HoldCall]  {}
+\item   [UnholdCall]  {}
+\item   [ConferenceCall]  {}
+\item   [SplitCall]  {}
+\item   [TransferCall]  {}
+\item   [SwitchCall]  {}
+\item   [Reset]  {}
+\end{description}
+
+\subsubsection{Notifikace o~událostech}
+
+\begin{description}
+\item   [SetIncomingSMS]  {}
+\item   [SetIncomingCB]  {}
+\item   [SetIncomingCall]  {}
+\item   [SetIncomingUSSD]  {}
+\end{description}
