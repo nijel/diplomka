@@ -70,7 +70,7 @@ kopírování bylo je¹tì komplikovanìj¹í.
 \end{figure}
 
 Proto¾e v¹echny tyto objekty jsou reprezentovány podobnými strukturami, tak¾e
-i jejich editace je postavena na jediné tøídì. Ka¾dý z~tìchto objektù mù¾e mít
+i~jejich editace je postavena na jediné tøídì. Ka¾dý z~tìchto objektù mù¾e mít
 promìnlivá poèet hodnot rùzného typu, co¾ musí editaèní tøída o¹etøít. Toto
 jsem vyøe¹il seznamem editaèních komponent, která ka¾dá obstarává jednu
 hodnotu. Jak editor ve výsledku vypadá je vidìt na obrázku \ref{wammu-edit}.
@@ -101,8 +101,8 @@ lze bez problémù nezmìnìné pøeposlat.
 
 Velký dùraz jsem kladl na práci se zprávami, proto¾e to je jedna z~nejvíce
 pou¾ívaných slu¾eb na mobilních telefonech. Kromì ji¾ popsaného modulárního
-editoru je dùle¾ité i jejich zobrazení. Díky pou¾ité komponentì \code{wxHTML}
-se velmi snadno mìní formátování textu. Kromì toho je mo¾né zobrazit i obrázky
+editoru je dùle¾ité i~jejich zobrazení. Díky pou¾ité komponentì \code{wxHTML}
+se velmi snadno mìní formátování textu. Kromì toho je mo¾né zobrazit i~obrázky
 a animace (jak je vidìt na obrázku \ref{wammushot}) a na po¾ádání pøehrát
 melodie.
 
@@ -116,9 +116,17 @@ program pro konverzi \code{midi} na \code{wav} a pøehrávaè (viz
 Z dùvodù mo¾né dlouhé doby trvání, je komunikace s~telefonem provádìna ve
 vlastním vláknì. Komunikace mezi vlánky je zaji¹»ována pomocí událostí
 wxPythonu, které je mo¾né posílat mezi jednotlivými vlákny a obèasná
-synchronizace vláken je øe¹ena mutexy. Tímto návrhem je zaji¹tìno, ¾e rozhraní
-bude reagovat, i kdy¾ komunikace s~telefonem z~jakéhokoliv dùvodu bude trvat
-velmi dlouho.
+synchronizace vláken je øe¹ena pou¾itím zámkù. Tímto návrhem je zaji¹tìno, ¾e
+rozhraní bude reagovat, i kdy¾ komunikace s~telefonem z~jakéhokoliv dùvodu
+bude trvat velmi dlouho.
+
+\subsection{Vyhledávání telefonu}
+
+Proto¾e pro mnoho u¾ivatelù mù¾e být problém úvodní nastavení aplikace. Pro
+tyto úèely byla vytvoøena funkce pro vyhledávání telefonu. Ta vytvoøí mnoho
+vláken a v~ka¾dém z~nich zkou¹í rùzná pøipojení na jedno zaøízení. Tímto
+zpùsobem lze pomìrnì rychle projít bì¾nì pou¾ívané sériové a IrDA porty a
+u¾ivatel pak ji¾ jen musí zvolit nìkterý z~nalezených telefonù.
 
 \subsection{Softwarové po¾adavky}
 

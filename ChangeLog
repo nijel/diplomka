@@ -2,6 +2,20 @@
 # arch-tag: automatic-ChangeLog--michal@cihar.com--2003-main/diplomka--main--1.0
 #
 
+2004-01-11 17:54:29 GMT	Michal Cihar <michal@cihar.com>	patch-34
+
+    Summary:
+      added phone searching
+    Revision:
+      diplomka--main--1.0--patch-34
+
+    added phone searching
+    
+
+    modified files:
+     ChangeLog text/44-wammu.tex
+
+
 2004-01-11 16:12:01 GMT	Michal Cihar <michal@cihar.com>	patch-33
 
     Summary:
