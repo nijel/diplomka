@@ -2,6 +2,20 @@
 # arch-tag: automatic-ChangeLog--michal@cihar.com--2003-main/diplomka--main--1.0
 #
 
+2004-01-15 21:47:49 GMT	Michal Cihar <michal@cihar.com>	patch-50
+
+    Summary:
+      mam zadani :-)
+    Revision:
+      diplomka--main--1.0--patch-50
+
+    mam zadani :-)
+    
+
+    modified files:
+     ChangeLog Makefile text/02-begin.tex
+
+
 2004-01-14 18:51:17 GMT	Michal Cihar <michal@cihar.com>	patch-49
 
     Summary:

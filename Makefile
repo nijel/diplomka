@@ -95,7 +95,7 @@ diplomka.ps: diplomka.dvi
 
 diplomka2.ps: diplomka.ps
 	@echo "Running pstops"
-	@pstops "2:0L@.7(21cm,0)+1L@.7(21cm,14.85cm)" -pa4 "diplomka.ps" "diplomka2.ps" > tmp/diplomka.pstops 2>&1 || ( cat tmp/diplomka.pstops; exit 40)
+	@pstops "2:0L@.7(19cm,0cm)+1L@.7(19cm,13cm)" -pa4 "diplomka.ps" "diplomka2.ps" > tmp/diplomka.pstops 2>&1 || ( cat tmp/diplomka.pstops; exit 40)
 
 %.pdf: %.eps
 	@echo "Running epdtopdf $<"
