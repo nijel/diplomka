@@ -1,0 +1,62 @@
+% Synchronizace
+% vim: tw=78:
+
+\chapter{Synchronizace}
+
+Mým úkolem bylo také zjistit mo¾nosti synchronizace telefonu s~PIM software
+v~poèítaèi. PIM je zkratka pro Personal Information Manager, jedná se obvykle
+aplikace obsahující adresáø a kalendáø, i~kdy¾ mnohdy to jsou samostatné
+programy, nebo naopak jsou integrovány je¹tì s~dal¹í funkcí, velmi èasto
+emailový klient.
+
+O~tuto oblast jsem se zajímal pouze na systému Linux, proto¾e pro
+synchronizaci je potøeba mít pøístupné rozhraní programu a to je pro neprostou
+vìt¹inu programù pro Microsoft Windows pøístupné pouze v~rámci placeného
+vývojového kitu (SDK).
+
+\section{Problémy}
+
+Pøi synchronizaci s~vìt¹inou telefonù nastává problém nemo¾nosti pøímého
+zji¹tìní jaké záznamy byly v~telefonu zmìnìny. Toto se dá buïto porovnáváním
+kompletních záznamù se záznamy v~PIM aplikaci, co¾ zbyteènì zatì¾uje
+u¾ivatele, proto¾e musí manuálnì øe¹it konflikty, které ve skuteènosti vùbec
+nenastaly, nebo zálohováním pøedchozího stavu údajù v~telefonu do souboru na
+disku a vygenerování rozdílù mezi tìmito ulo¾enými daty a aktuálními daty
+v~telefonu. Toto øe¹ení má také své nevýhody -- pøedev¹ím v~pøípadì
+synchronizace dat na vzdáleném poèítaèi (pokud jsou napøíklad ulo¾eny v~LDAP
+databázi) je potøeba v¾dy synchronizaci provádìt se stejnými lokálními daty.
+
+\section{Existující projekty}
+
+Projektù sna¾ících se o synchronizaci existuje v~souèasné dobì nìkolik.
+Nìjvìt¹í èást podobných aplikací je psána pro poèítaèe Palm a Psion, pro
+telefony existují v~podstatì jenom dva projekty v~rùzném stádii vývoje.
+
+\subsection{KnokiiSync}
+
+Jedná se o~projekt pro synchronizaci mezi Gnokii a KAddressbookem v~KDE.
+Bohu¾el projekt není napsán modulárnì, tak¾e není snadné ho roz¹íøit o~dal¹í
+aplikace. Stránky o~tomto projektu naleznete na
+\urllink{http://knokiisync.sourceforge.net}.
+
+\subsection{Multisync}
+
+\name{Multisync} (\urllink{http://multisync.sourceforge.net}) je urèen pro
+obecnou synchronizaci, je navr¾en modulárnì, tak¾e je mo¾né snadno napsat
+pluginy pro dal¹í aplikace. V~souèasné dobì obsahuje následující moduly:
+
+\begin{description}
+\item [Zálohování]          {Zálohování do textového souboru}
+\item [Ximian Evolution]    {Synchronizace s~Ximian Evolution}
+\item [IrMc]                {Synchronizace s~telefony podporujícími OBEX, komuninakce probíhá pøes kabel, IrDA nebo Bluetooth}
+\item [Opie]                {Synchronizace s~poèítaèi pou¾ivajícími systém Opie}
+\item [Palm]                {Synchronizace s~poèítaèi Palm}
+\item [SyncML]              {Synchronizace se servery a klienty SyncML}
+\end{description}
+
+\section{Shrnutí}
+
+Z~pohledu na existující projekty se jako nejlep¹í jeví roz¹íøit schopnosti
+\name{Multisyncu} o~dal¹í telefony. Bohu¾el tento projekt má nepøíli¹
+dokumentované rozhraní, a proto je psaní modulu pomìrnì nároèné. Pøedev¹ím
+z~tohoto dùvodu jsem od implementace synchronizace upustil.

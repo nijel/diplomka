@@ -2,6 +2,53 @@
 # arch-tag: automatic-ChangeLog--michal@cihar.com--2003-main/diplomka--main--1.0
 #
 
+2004-01-11 19:04:25 GMT	Michal Cihar <michal@cihar.com>	patch-38
+
+    Summary:
+      few text improvements
+    Revision:
+      diplomka--main--1.0--patch-38
+
+    few text improvements
+    
+
+    modified files:
+     ChangeLog text/50-python-gammu.tex text/60-wammu.tex
+
+
+2004-01-11 18:59:11 GMT	Michal Cihar <michal@cihar.com>	patch-37
+
+    Summary:
+      more chapters, less sections :-)
+    Revision:
+      diplomka--main--1.0--patch-37
+
+    more chapters, less sections :-)
+    
+
+    modified files:
+     ChangeLog diplomka.tex text/50-python-gammu.tex
+     text/60-wammu.tex
+
+    renamed files:
+     text/.arch-ids/43-python-gammu.tex.id
+       ==> text/.arch-ids/50-python-gammu.tex.id
+     text/.arch-ids/44-wammu.tex.id
+       ==> text/.arch-ids/60-wammu.tex.id
+     text/.arch-ids/50-syncho.tex.id
+       ==> text/.arch-ids/70-syncho.tex.id
+     text/.arch-ids/60-zhodnoceni.tex.id
+       ==> text/.arch-ids/80-zhodnoceni.tex.id
+     text/43-python-gammu.tex
+       ==> text/50-python-gammu.tex
+     text/44-wammu.tex
+       ==> text/60-wammu.tex
+     text/50-syncho.tex
+       ==> text/70-syncho.tex
+     text/60-zhodnoceni.tex
+       ==> text/80-zhodnoceni.tex
+
+
 2004-01-11 18:55:08 GMT	Michal Cihar <michal@cihar.com>	patch-36
 
     Summary:

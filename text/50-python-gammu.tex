@@ -1,0 +1,83 @@
+% Wammu - python-gammu
+% vim: tw=78:
+
+\chapter{python-gammu}
+
+Projekt \name{python-gammu} umo¾òuje pou¾ívat Gammu z~Pythonu. Jeho snahou
+není pøidávat jakoukoliv novou funkcionalitu, ale jen pøevádìt datové
+struktury Gammu na objekty v~Pythonu a naopak a zpøístupnit funkce Gammu.
+
+Aktuální verze \name{python-gammu} vèetnì zdrojových kódù a balíèkù pro
+vybrané operaèní systémy bude v¾dy dostupná na \urllink{\pythongammuurl}.
+Program byl uveøejnìm pod licencí \abbrev{GNU} \abbrev{GPL}.
+
+\section{Reprezentace dat}
+
+Pro struktury Gammu bylo nutné zvolit nìjaký objekt v~Pythonu. V~úvahu
+pøicházely v podstatì dvì mo¾nosti -- pro ka¾dou strukturu vytvoøit specifický
+objekt nebo ve¹keré hodnoty ukládat pomocí standardních objektù dostupných
+v~Pythonu -- seznam (list) a slovník (dictionary). Já jsem zvolil druhou
+mo¾nost, pøedev¹ím kvùli snadnosti implementace a práce s~takto ulo¾enými
+hodnotami.
+
+Ve¹keré hodnoty (jak vstupní tak i výstupní) tedy jsou ukládány do slovníkù,
+pøípadnì jejich seznamù. Pro klíèe slovníku jsou pou¾ity stejné názvy jako
+pou¾ívá Gammu ve strukturách. Hodnoty rùzných výètových typù jsou pøevádìny na
+text, jen jejich pøípadná pøedpona je odstranìna - napøíklad místo
+\code{SMS\_FORMAT\_Text} se pou¾ije jen \code{Text}, proto¾e z~kontextu je
+zøejmé, èeho se hodnota týká.
+
+\section{Struktura modulu}
+
+Modul obsahuje jedinou tøídu - \code{StateMachine}, která obaluje strukturu
+\code{GSM\_StateMachine} z~Gammu, jen nenabízí pøímý pøístup k~jejím hodnotám.
+Tato tøída má metody, které odpovídají funkncím modulu telefonu a nìkteré
+inicializaèní a ukoèovací funkce, které jsou v~Gammu samostatné.
+
+Dále modul obsahuje nìkteré funkce. Jedná se pøedev¹ím podporu pro kódování a
+dekódování zpráv, získání informací o~pou¾ívané knihovnì a nastavení
+globálních parametrù Gammu.
+
+\section{Výjimky}
+
+Jednou z~nejvìt¹ích zmìn oproti \name{Gammu} v~C je pou¾ití výjimek, èím¾ se
+zjednodu¹í obsluha chybových stavù. Základní tøídou pro v¹echny výjimky
+související s~komunikací s~telefonem je obecná chyba \code{gammu.GSMError}.
+Potomci této tøídy ji¾ pak pøímo reprezentují chyby \name{Gammu} a to i se
+stejnými názvy, jako jsou pou¾ity v~\name{Gammu}, tak¾e není potøeba toto dále
+rozebírat.
+
+\section{Funkce Gammu}
+
+V~python-gammu zatím nejsou pøístupné v¹echny funkce Gammu. Implementovány
+jsou pouze nìkteré funkce, implementace dal¹ích funkcí je v¹ak velmi snadná,
+proto¾e zdrojový kód ji¾ pro nì obsahuje ¹ablony.
+
+Funkce, které vy¾adují pøipojení k~telefonu nebo ho ovlivòují, jsou obsa¾eny
+v~tøídì \code{StateMachine}. Tyto funkce lze rozdìlit do nìkolika hlavních
+oblastí:
+
+\begin{itemize}
+\item zmìna nastavení
+\item inicializace a ukonèení pøipojení
+\item zji¹tìní informací o~telefonu, síti a podobnì
+\item pøeètìní a nastavení data a budíku
+\item manipulace s~kategoriemi úkolù a kontaktù
+\item manipulace s~kontakty
+\item manipulace se~slo¾kami textových zpráv
+\item manipulace s~textovými zprávami
+\item manipulace s~úkoly
+\item manipulace s~událostmi v~kalendáøi
+\item nastavování ladicích informací pøipojení
+\end{itemize}
+
+Funkce, které pøipojení nevy¾adují ani ho pøímo neovlivòují, jsou pøístupné
+pøímo z~modulu \code{gammu}, jsou to následující druhy funkcí:
+
+\begin{itemize}
+\item spojování textových zpráv
+\item dekódování textových zpráv do èitelného formátu
+\item kódování textových zpráv do PDU dat
+\item nastavování globálních ladicích informací
+\item ukládání melodií
+\end{itemize}
