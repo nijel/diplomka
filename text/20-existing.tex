@@ -1,0 +1,62 @@
+% Existujici projekty
+% $Id$
+
+\chapter{Existující projekty}
+
+\draft{$Id$}
+
+Proto¾e pochopitelnì nejsem první, kdo chce napsat takovouto aplikaci,
+pøedcházelo zapoèetí práce na tomto projektu prozkoumání existujících
+projektù. Vìt¹ina z~nich se zamìøuje jen na jeden model, pøípadnì jednoho
+výrobce telefonù a není mo¾né je snadno roz¹íøit pro podporu dal¹ích modelù.
+To je èasto zpùsobeno tím, ¾e vývojáø pí¹e jen pro svùj vlastní telefon, mimo
+jiné i proto, ¾e nemù¾e testovat program s~více telefony. Proto¾e ani já nemám
+pøístup k~více telefonùm, rozhodl jsem se pøispìt do ji¾ existujícího projektu
+pøidáním podpory pro telefony znaèky \name{Alcatel} a dále vytvoøením dal¹ích
+navazujících aplikací. Dále popí¹i projekty, které pøicházely v~úvahu a jejich
+výhody èi nevýhody.
+
+\section{Gsmlib}
+
+\index{Gsmlib}
+\name{Gsmlib} (\urllink{http://www.pxh.de/fs/gsmlib/}) je knihovna umo¾nující
+komunikovat se telefony pomocí \name{AT} pøíkazù. Je implementována podle ETSI
+specifikací a umo¾òuje vytváøet roz¹íøení pro dal¹í telefony, bohu¾el je
+poèítáno jen s~pøidáváním dal¹ích \name{AT} pøíkazù a nikoliv s~pøidáváním
+jiného zpùsobu komunikace.
+
+\section{Gnokii}
+
+\index{Gnokii}
+\name{Gnokii} (\urllink{http://gnokii.org}) je knihovna a program pro
+komunikaci s~telefony \name{Nokia} a nìkterými dal¹ími telefony pomocí
+\name{AT} pøíkazù. Jedná se bezpochyby o~nejznámìj¹í projekt v~této oblasti,
+ale svým znaèným zamìøením na telefony \name{Nokia}, znesnadòuje roz¹íøení
+o~jiné znaèky.
+
+\section{Gammu}
+
+\index{GNU All Phone Management Utilities (Gammu)}
+Projekt \name{Gammu} (\urllink{http://mwiacek.com/gsm/gammu/gammu.html})
+vznikl odlouèením nìkolika vývojáøù od \name{Gnokii}, kvùli nespokojenosti
+s~rychlostí vývoje a celkovým návrhem kódu. Jedním z~motivù byla také
+kompletní práce s~texty v~unikódu, èím¾ se zredukují problémy s~národními
+znaky.
+
+Poslední uvedená vìc byla jedna z~rozhodujících, proè jsem se nakonec rozhodl
+roz¹íøit mo¾nosti tohoto projektu.
+
+\section{Dal¹í}
+
+\index{KSiemens}\index{Kandy}\index{KAlcatel}
+Dále existuje nìkolik projektù zamìøených na jen konkrétní telefony, bez
+jakékoliv snahy o modulárnost:
+
+KSiemens (\urllink{http://ksiemens.sourceforge.net})
+%TODO: fix url, pridat popis
+ -- zamìøeno ne telefony Siemens.
+ 
+KAlcatel (\urllink{http://cihar.com/alcatel}) -- program pouze pro jeden
+konkrétní model telefonu. Jedná se o~mùj vlastní projekt.
+
+

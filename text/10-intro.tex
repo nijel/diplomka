@@ -1,152 +1,22 @@
-% Introduction
+% Uvod
 % $Id$
 
-\chapter{Introduction to QoS}
+\chapter{Úvod}
 
 \draft{$Id$}
 
+Tato práce byla motivována nedostupností kvalitního softwarového vybavení pro
+správu dat v~mobilních telefonech, které postupnì umo¾òují organizovat stále
+více informací, pro operaèní systém \name{Linux}. Vzniklá aplikace by mìla být
+schopná komunikovat s~co mo¾ná nejvìt¹ím mno¾stvím telefonù a umo¾òovat
+snadnou editaci ulo¾ených dat.
 
-Internet, as we know it at present time, is based on ARPANET project -- an
-experimental data network funded by the \name{U.S. Defence Advanced Research
-Projects Agency} (DARPA). This project has brought idea of \term{datagram
-model} of network. In this approach are data transported by parcels called
-packets. The strength is mainly in the simplicity and in possibility to easily
-implement techniques for automatic adoption to network changes (dynamic
-routing).
+...
 
-For long time was Internet only used for remote access, file transfer and
-sending email. Datagram approach fits for this type of service very well. We
-can see beginning of requirements changes with coming of World Wide Web and above
-all multimedia services, such as Voice over IP, Video streaming, conferencing
-etc. 
+\section{Vysvìtlení nìkterých pojmù}
 
-Internet has spread around the globe and this bring us new challenges. Many of
-today applications have different requirements from those which the Internet
-was originally designed. One issue is \term{performance assurance}. Original
-datagram model has only few mechanisms for resource and thus performance
-management. From network point of view is visiting of a Web page the same
-request as phone call over Internet. Networks typically operate as \term{best
-effort}\index{service!best effort} service, so there is no guarantee that
-somewhere cannot be congested node which will drop all your packets.
+\section{Pøílohy}
 
-Related issue is the \term{service differentiation}. As we mentioned before,
-Internet doesn't make difference between requests. On the other hand there
-exist many applications which need special treatment. As example can serve file
-transfer and phone (voice) call. When you are transmitting file, you are
-typically not concerned in things such as latency of network, on the other
-hand, when you will call to friend of yours the latency greater than 120ms
-makes conversation impossible.
+Nedílnou souèástí celé práce je té¾ pøilo¾ené CD-ROM obsahující
+kompletní zdrojový text programù a jejich spustitelnou verzi.
 
-Ability to provide resource assurance and service differentiation is often
-referred to us as \term{quality of service} (QoS). At this work we will try to
-find some approaches how to provide QoS in the modern service providers'
-networks. We will discuss Integrated Services and Differentiated Services as
-resource allocation architectures. And some network architectures (e.g. MPLS)
-as tools for providing QoS in networks.
-
-\section{Resource Allocation}
-Normally packets get dropped or delayed because the network resources are not
-able to meet all the demands. A network with support for QoS should act more
-active role in resource allocation for some of provided services. In simplest
-form network operates on first-come, first-serve basis without admission
-control either -- users can inject packets as fast as possible.
-
-The only widely deployed traffic control mechanism is the \term{window-based}
-scheme in TCP protocol. The window corresponds to the amount of data which can
-be on the transit between sender and receiver at one time. In case of
-congestion is the transmission rate slowed down by reducing window size.
-Congestion is detected via increase of packet loss ration.
-
-As a response to these problems the Internet community came up with two
-different proposals for resource allocation -- Integrated Services and
-Differentiated Services. Integrated Services provide resource assurance through
-resource allocation (and reservation) on per-flow basis, whereas Differentiated
-Services use a combination of edge policing, provisioning and traffic
-prioritization and handles only few types of traffic (as opposite to each flow
-approach).
-
-\subsection{Integrated Services}
-
-The Integrated Services is based on \term{per-flow} resource reservation. It
-means, that application, which want to have assured transmission, has to make a
-reservation before it can start transmitting data into network. Several steps
-are involved in resource reservation process. First of all application have to
-characterise its traffic source, destination and the requirements for network
-resources. Network finds a path through itself (based on informations from
-routing protocols).  Next a reservation protocol is used for establishing
-reservation along the selected path. At each hop admission control checks
-whether sufficient resources are available. Once the reservation is
-established, the application can start sending data. Resource reservation is
-enforced by packet classification and scheduling algorithms in the network
-elements (especially routers).
-
-The Integrated Services working group of IETF (Internet Engineering Task Force)
-proposed two models that user can select -- the \term{guaranteed rate
-service}\index{service!guaranteed rate} model and the \term{controlled load
-service}\index{service!controlled load} model. The first provides deterministic
-worst-case delay bound. This is accomplished with strict admission control and
-scheduling controlled with fair queueing algorithm. This service mode is
-designed for applications which require absolute delay guarantees. The second
-one -- controlled load service -- provides less firm guarantee, this service
-can be resembled to behaviour of the lightly loaded best-effort network. In
-deeper look if the guaranteed rate service is provided in routers with weighted
-fair queueing (\abbrev{WFQ}) and controlled load service with weighted random
-early detection (\abbrev{WRED}).
-
-As we mentioned before, there is need for some sort of signalling protocol for
-resource reservation. IETF has standardised the Resource Reservation Setup
-Protocol (\abbrev{RSVP}) for this purpose.
-
-
-Integrated Services approach suits well for long-lasting and delay-sensitive
-applications. As example can serve video conferencing. On the other hand is
-pointless for short transactions such as web access, mainly because of high
-setup overhead. Furthermore to support per-flow reservation, each node in the
-network has to implement per-flow classification and scheduling. These
-mechanisms may not be able to cope with a very large number of flows at high
-speeds.
-
-Resource reservation requires the support from service providers on their
-edges. Since those who request reservation possibly have to pay for this
-service, any reservation request has to be authorise, authenticated and
-accounted. Such supporting infrastructure doesn't exist internet-wide.
-
-The Integrated Services can by used as an approach for corporate network or 
-service provider's edge/access to customers network design.
-
-\subsection{Differentiated Services}
-
-Differentiated services was developed as an alternative resource allocation
-approach for service providers' networks. Behind development of differentiated
-services stands other IETF working group. This group proposed architecture
-based on combination of edge policing, provisioning and traffic prioritization.
-
-In the Differentiated Services is users' traffic divided into a small number of
-\term{forwarding classes}. For each forwarding class is the amount of traffic
-that users can send into the network limited at the edge of the network.
-
-The edge of the provider's network is responsible for mapping packets to their
-appropriate forwarding classes. This packet classification is typically done
-based on the \term{service level agreement}\index{Service Level Agreement
-(SLA)} (\abbrev{SLA}) between service provider and the customer. The nodes at
-the network edge also perform traffic policing. Nonconforming traffic may be
-dropped, delayed or marked with a different forwarding class.
-
-
-Each packet is assigned to one forwarding class. Information about selected
-class is encoded directly into packet header. This specification can occur in
-different ways, e.g. using of \term{IP Precedence} field in packet. Mapping is
-done at the edge of the network, the interior nodes of the network can use this
-information to differentiate the treatment of the packets. For example the
-forwarding class can indicate drop priority, in case that link is congested the
-network will drop packets with the highest drop priority first.
-
-As you can see differentiated services do not require resource reservation
-setup. Number and types of forwarding classes are typically specified as part
-of the SLA. Forwarding classes apply to traffic aggregates rather than to
-individual flows.
-
-Because of the classification, policing etc, at the edge of the network is the
-role of interior nodes much simpler -- this is direct opposite to Integrated
-Services. Implementation is much simpler at the edge, where traffic rates are
-typically much lower, than in the core of the network.
