@@ -10,18 +10,19 @@ schopná komunikovat s~co mo¾ná nejvìt¹ím mno¾stvím telefonù a umo¾òovat
 snadnou editaci ulo¾ených dat.
 
 Kromì operaèního systému \name{Linux}, by aplikace rovnì¾ mìla fungovat na
-Microsoft Windows a pøípadnì i dal¹ích systémech, za maximálního vyu¾ití
-platformovì nezávislých prvkù.
+\name{Microsoft Windows} a pøípadnì i dal¹ích systémech, za maximálního
+vyu¾ití platformovì nezávislých prvkù.
 
-Pøi vývoji jsem jednak èerpal z~norem ETSI, týkajících se AT pøíkazù
+Pøi vývoji jsem jednak èerpal z~norem \abbrev{ETSI}, týkajících se \name{AT}
+pøíkazù
 \cite{gsm0230,gsm0282,gsm0338,gsm0340,gsm0341,gsm0408,gsm0411,gsm0705,gsm0707},
 dokumentací nìkterých výrobcù \cite{ot701,ot535,s35,s45} a v~neposlední øadì
-také z~vlastních zku¹eností získaných pøi vývoji programu pro telefony Alcatel
--- KAlcatel.
+také z~vlastních zku¹eností získaných pøi vývoji programu pro telefony
+\name{Alcatel} -- \name{KAlcatel}.
 
-    \section{Vysvìtlení nìkterých zkratek}
+\section{Vysvìtlení nìkterých zkratek}
 
-V~textu se èasto vyskytují nìkteré zkratky, které nejsou v¹eobecnì známy,
+V~textu se èasto vyskytují nìkteré zkratky a pojmy, které nemusí být známy,
 proto zde vysvìtlím jejich význam.
 
 \begin{description}
@@ -29,12 +30,31 @@ proto zde vysvìtlím jejich význam.
     \index{AT pøíkazy}
     AT pøíkazy jsou standardní zpùsob komunikace s~modemy. Pro potøeby
     mobilních telefonù byl jejich rozsah znaènì roz¹íøen dal¹ími normami
-    GTS vydanými ETSI.
+    \abbrev{GTS} vydanými \abbrev{ETSI}.
+    }
+\item   [Bluetooth]  {
+    \index{Bluetooth}
+    Standard pro radiové propojení rùzných periferií (mobilní telefony,
+    digitální fotoaparáty, tiskárny atd.) na krátký dosah
+    --\urllink{http://www.bluetooth.com}.
     }
 \item   [GSM]  {
     \index{Global System for Mobile Communications} 
     \eng{Global System for Mobile Communications} --
-    Globální systém pro mobilní komunikaci.
+    Globální systém pro mobilní komunikaci --
+    \urllink{http://www.gsmworld.com/}.
+    }
+\item   [GTS]  {
+    \index{GSM Technical Specification}
+    \eng{GSM Technical Specification} --
+    Technické specifikace \abbrev{GSM} sítí vydávané \abbrev{ETSI}. Kromì
+    technických parametrù provozu sítì definují i \name{AT} pøíkazy, kterými
+    by zaøízení mìla být schopná komunikovat.
+    }
+\item   [EMS]  {
+    \index{Enhanced Messaging Service}
+    \eng{Enhanced Messaging Service} -- Roz¹íøení mo¾ností \abbrev{SMS}
+    o~formátování textu a o~mo¾nost vlo¾it obrázky a melodie.
     }
 \item   [ETSI]  {
     \index{European Telecommunications Standards Institute}
@@ -42,27 +62,37 @@ proto zde vysvìtlím jejich význam.
     Evropský úøad pro standardy v~telekomunikacích --
     \urllink{http://www.etsi.org}.
     }
-\item   [GTS]  {
-    \index{GSM Technical Specification}
-    \eng{GSM Technical Specification} --
-    Technické specifikace GSM sítí vydávané ETSI. Kromì technických parametrù
-    provozu sítì definují i AT pøíkazy, kterými by zaøízení mìla být schopná
-    komunikovat.
+\item   [IrDA]  {
+    \index{Infrared Data Association}
+    \eng{Infrared Data Association} -- nezisková organizace za¹ti»ující
+    standardy pro infraèervené propojení rùzných zaøízení --
+    \urllink{http://www.irda.org}.
     }
 \item   [OBEX]  {
     \index{Object Exchange}
     \eng{Object Exchange} --
-    Protokol pro výmìnu dat, definovaný ve specifikaci Bluetooth.
+    Protokol pro výmìnu dat, definovaný ve specifikaci Bluetooth --
+    \urllink{http://www.bluetooth.com}.
+    }
+\item   [Smart Messaging]  {
+    \index{Smart Messaging} Podobnì jako \abbrev{EMS} se jedná o~roz¹íøení
+    \abbrev{SMS}, na rozdíl od \abbrev{EMS}, se v¹ak nejedná o~standard
+    akceptovaný v¹emi výrobci, pùvodní návrh vytvoøila \name{Nokia}.
+    }
+\item   [SMS]  {
+    \index{Short Message Service}
+    \eng{Short Message Service} -- Slu¾ba umo¾òující posílat krátké zprávy
+    prostøednictvím sítì \abbrev{GSM}.
     }
 \item   [ITU]  {
     \index{International Telecommunications Union }
     \eng{International Telecommunications Union} --
-    Mezinárodní telekomunikaèní unie.
+    Mezinárodní telekomunikaèní unie -- \urllink{http://www.itu.ch/}.
     }
 \item   [WAP]  {
     \index{Wireless Application Protocol}
     \eng{Wireless Application Protocol} -- Sí»ový protokol pou¾ívaný pro
-    bezdrátovou komunikaci. Je standardizován WAP fórem --
+    bezdrátovou komunikaci. Je standardizován \name{WAP} fórem --
     \urllink{http://wwww.wapforum.org}.
     }
 %\item   []  {
@@ -74,8 +104,8 @@ proto zde vysvìtlím jejich význam.
 
 Nedílnou souèástí celé práce je té¾ pøilo¾ené CD-ROM obsahující
 kompletní zdrojový text programù, jejich spustitelnou verzi a vygenerovanou
-dokumentaci k~API Gammu.
+dokumentaci k~\abbrev{API} \name{Gammu}.
 
-Z~technických dùvodù není obsa¾ena spustitelná verze pro Microsoft Windows,
-proto¾e nemám pøístup k~poèítaèi, na kterém by bylo mo¾né v¹e potøebné
-zkompilovat.
+Z~technických dùvodù není obsa¾ena spustitelná verze pro \name{Microsoft
+Windows}, proto¾e nemám pøístup k~poèítaèi, na kterém by bylo mo¾né v¹e
+potøebné zkompilovat.

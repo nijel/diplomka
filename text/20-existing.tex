@@ -48,10 +48,10 @@ u~popisu \name{Gammu}, jsou oba projekty velmi podobné.
 
 \index{Gsmlib}
 \name{Gsmlib} (\urllink{http://www.pxh.de/fs/gsmlib/}) je knihovna umo¾nující
-komunikovat se telefony pomocí \name{AT} pøíkazù. Je implementována podle ETSI
-specifikací a umo¾òuje vytváøet roz¹íøení pro dal¹í telefony, bohu¾el je
-poèítáno jen s~pøidáváním dal¹ích \name{AT} pøíkazù a nikoliv s~pøidáváním
-jiného zpùsobu komunikace.
+komunikovat se telefony pomocí \name{AT} pøíkazù. Je implementována podle
+\abbrev{ETSI} specifikací a umo¾òuje vytváøet roz¹íøení pro dal¹í telefony,
+bohu¾el je poèítáno jen s~pøidáváním dal¹ích \name{AT} pøíkazù a nikoliv
+s~pøidáváním jiného zpùsobu komunikace.
 
 Velkou výhodou tohoto projektu je znaèné vyu¾ívání C++, napøíklad ¹ablony a
 výjimky.
@@ -61,18 +61,26 @@ které umo¾òuje práci s~kontakty a textovými zprávami.
 
 \section{Dal¹í}
 
-\index{KSiemens}\index{Kandy}\index{KAlcatel}
-Dále existuje nìkolik projektù zamìøených na jen konkrétní telefony, bez
-jakékoliv snahy o modulárnost:
+Kromì vý¹e uvedených existuje je¹tì nekolik projektù, které se buïto ani nikdy
+nesna¾ily o~roz¹iøitelnost, nebo jejich vývoj byl ukonèen po vydání nìkolika
+prvních verzí.
 
+\index{KAlcatel}
+\name{KAlcatel} (\urllink{\kalcatelurl}) -- program pouze pro jeden
+konkrétní model telefonu. Jedná se o~projekt, který jsem vytvoøil, ale po
+nìkolika verzích jsem vývoj zastavil, proto¾e bylo zøejmé, ¾e nemodulární
+návrh je velkou nevýhodou.
+
+\index{Kandy}
+\name{Kandy} (\urllink{http://devel-home.kde.org/~\~kandy}) -- jednoduchý
+program umo¾òující zadávat \name{AT} pøíkazy, je souèástí desktopového
+prostøedí \abbrev{KDE}. Pùvodní snahou bylo vyvinout podstatnì komplexnìj¹í
+aplikaci, bohu¾el zùstalo jen u~návrhu.
+
+\index{KSiemens}
 \name{KSiemens} (\urllink{http://sourceforge.net/projects/ksiemens})
  -- zamìøeno ne telefony Siemens, vývoj zastaven ve velmi ranné fázi.
- 
-\name{KAlcatel} (\urllink{\kalcatelurl}) -- program pouze pro jeden
-konkrétní model telefonu. Jedná se o~mùj vlastní projekt.
 
-\name{Kandy} (\urllink{http://devel-home.kde.org/~kandy}) -- jednoduchý
-program umo¾òující zadávat AT pøíkazy, je souèástí KDE.
 
 \section{Software pro Windows}
 
@@ -99,18 +107,20 @@ pouze s~textovými zprávami a kontakty.
 
 \index{Oxygen Phone Manager}
 \name{Oxygen Phone Manager} (\urllink{http://www.oxygensoftware.com/}) je
-program urèený pro mnoho telefonù firmy Nokia.
+program urèený pro mnoho telefonù firmy Nokia. Umo¾òuje komplexní správu v¹ech
+dat v~mobilním telefonu.
 
 \subsection{Handset Manager}
 
 \index{Handset Manager}
 \name{Handset Manager} (\urllink{http://www.mobileaction.com}) je urèen
 pøedev¹ím pro správu multimediálních dat v~telefonech pøipojujících se pøes
-infraèervený port.
+infraèervený port a pou¾ívající ke komunikaci protokol \abbrev{OBEX}.
 
 \subsection{Alcatel mana¾er}
 
 \index{Alcatel mana¾er}
-\name{Alcatel mana¾er} (\urllink{http://ace.ic.cz}) je program vybudovaný na
-mojich funkcích pro telefony Alcatel a umí tudí¾ spolupracovat jen s~nìkterými
-telefony Alcatel.
+\name{Alcatel mana¾er} (\urllink{http://ace.ic.cz}) je program postavený na
+mojí knihovnì pro komunikaci s~telefony Alcatel (stejná jako je pou¾ita
+v~projektu \name{KAlcatel} a umí tudí¾ spolupracovat jen s~nìkterými telefony
+firmy \name{Alcatel}.

@@ -3,19 +3,19 @@
 
 \section{Grafická knihovna}
 
-S~ohledem na pou¾itelnost na Microsoft Windows a Linuxu (resp. XWindows),
-pøipadalo v~úvahu nìkolik knihoven. Ka¾dá má své výhody a nevýhody, které se
-pokusím shrnout v~následujících odstavcích. Vybíral jsem pouze z~knihoven,
-které jsou v~rozumné míøe pou¾ívané a lze tedy oèekávat, ¾e s~nimi nebude
-pøíli¹ problémù.
+S~ohledem na pou¾itelnost na \name{Microsoft Windows} a \name{Linuxu} (resp.
+\name{XWindows}), pøipadalo v~úvahu nìkolik knihoven. Ka¾dá má své výhody a
+nevýhody, které se pokusím shrnout v~následujících odstavcích. Vybíral jsem
+pouze z~knihoven, které jsou v~rozumné míøe pou¾ívané a lze tedy pøedpokládat,
+¾e s~nimi nebude pøíli¹ mnoho neoèekávaných problémù.
 
 \subsection{GTK}
 
 \name{GTK} (\urllink{http://www.gtk.org}) knihovna dlouhou dobu existuje pro
-prostøedí XWindows, kde pùvodnì vznikla pro grafický editor \name{Gimp}, ale
-pro Microsoft Windows je poøád je¹tì v~ranném stádii vývoje, i kdy¾ nìkteré
-aplikace ji ji¾ pou¾ivají. Právì z~dùvodu nedokonèeného vývoje verze pro
-Windows, jsem se rozhodl tuto knihovnu nepou¾ít.
+prostøedí \name{XWindows}, kde pùvodnì vznikla pro grafický editor
+\name{Gimp}, ale pro Microsoft Windows je poøád je¹tì v~ranném stádii vývoje,
+i kdy¾ nìkteré aplikace ji ji¾ pou¾ivají. Právì z~dùvodu nedokonèeného vývoje
+verze pro \name{Microsoft Windows}, jsem se rozhodl tuto knihovnu nepou¾ít.
 
 Kromì grafické verze \name{GTK}, existuje je¹tì verze fungující v~konzoli, ale
 to je pro tento program nepodstatné.
@@ -24,9 +24,10 @@ to je pro tento program nepodstatné.
 
 Knihovna \name{Qt} (\urllink{http://www.trolltech.com}) funguje na obou
 po¾adovaných platformách, její nevýhodou je potøeba komerèní licence pro
-kompilaci na MS~Windows. V~souèasné dobì se jedná o~jednu z~nejpou¾ívanìj¹ích
-knihoven, pøedev¹ím díky velkému rozvoji desktopu KDE, který je na této
-knihovnì postaven.
+kompilaci na \name{Microsoft Windows}. V~souèasné dobì se jedná o~jednu
+z~nejpou¾ívanìj¹ích knihoven, pøedev¹ím díky velkému rozvoji desktopu
+\abbrev{KDE} (\urllink{http://www.kde.org}, který je na této knihovnì
+postaven.
 
 \subsection{wxWindows}
 
@@ -34,15 +35,16 @@ Knihovna \name{wxWindows} (\urllink{http://www.wxwindows.org}) je volnì
 ¹iøitelná a podporuje obì po¾adované platformy. Oproti obìma pøedchozím
 zobrazuje na ka¾dé platformì rozhraní pou¾itím nativních prvkù na dané
 platformì. Pøedev¹ím z~licenèních dùvodù jsem se rozhodl pro tuto knihovnu
-místo Qt.
+místo \name{Qt}.
 
-Nevýhodou wxWindows v~souèasné dobì je pou¾ívání star¹ího GTK 1.2 (toto se
-týká jen verze pro Linux), které nenabízí tak pìkný vzhled jako GTK 2. Toto je
-v¹ak problém pouze doèasný, proto¾e wxWindows GTK 2 ji¾ podporují a je jen
-otázka èasu, kdy distribuce Linuxu toto aktivují. Samozøejmì se tato zmìna
-nijak nedotkne zdrojových kódù aplikací.
+Nevýhodou \name{wxWindows} v~souèasné dobì je pou¾ívání star¹ího \abbrev{GTK}
+1.2 (toto se týká jen verze pro \name{Linux}), které nenabízí tak pìkný vzhled
+jako \abbrev{GTK} 2. Toto je v¹ak problém pouze doèasný, proto¾e
+\name{wxWindows} \abbrev{GTK} 2 ji¾ podporují a je jen otázka èasu, kdy
+distribuce Linuxu toto aktivují. Samozøejmì se tato zmìna nijak nedotkne
+zdrojových kódù aplikací.
 
 \name{wxWindows} abstrahuje od vlastního toolkitu pou¾itého pro zobrazování a
 tím dosahuje nativní vzhled na v¹ech podporovaných platformách. V~souèasné
-dobì jsou podporovány tyto platformy - Microsoft Windows, MacOS a platformy na
-kterých lze pou¾ívat GTK+ a Motif.
+dobì jsou podporovány tyto platformy - \name{Microsoft Windows}, \name{MacOS}
+a platformy na kterých lze pou¾ívat \abbrev{GTK}+ a \name{Motif}.

@@ -1,14 +1,15 @@
-% Gammu
+% Gammu - struktura
 % vim: tw=78:
 
 \section{Struktura projektu}
 \index{Gammu!struktura}
 
 Hlavní èást projektu tvoøí automat, který definuje rozhraní pro ostatní
-moduly.Tyto moduly se dají rozdìlit do tøí èástí -- funkce zaøízení, protokolu
-a telefonu. Jak ji¾ bylo uvedeno, komunikace probíhá pøes definované rozhraní,
-tak¾e vy¹¹í vrstvy se nemusejí zajímat o~ni¾¹í, pokud to není vynuceno jejich
-provázaností ve skuteènosti. Viz obrázek \ref{gammustruct}.
+moduly. Tyto moduly se dají rozdìlit do tøí èástí -- funkce zaøízení,
+protokolu a telefonu. Komunikace probíhá pøes definované rozhraní, tak¾e vy¹¹í
+vrstvy se nemusejí zajímat o~ni¾¹í, pokud to není vynuceno jejich provázaností
+ve skuteènosti. Vnitøní struktura a její interakce s~aplikací a zaøízením jsou
+naznaèeny na obrázku \ref{gammustruct}.
 
 \begin{figure}[h]
 % Obrázek na ¹íøku stránky
@@ -17,25 +18,27 @@ provázaností ve skuteènosti. Viz obrázek \ref{gammustruct}.
 \label{gammustruct}
 \end{figure}
 
-Tìmto èástem se je¹tì budu vìnovat podrobnìji. Dále je¹tì do komunikace mohou
-zasahovat u¾ivatelem (resp. aplikací) definované funkce, které umo¾òují jednak
-reagovat na asynchronní události zpùsebené napøíklad pøijetím zprávy, hovorem
-atp. a také pøípadnì v~aplikaèní vrstvì pøímo komunikovat s~telefonem,
-napøíklad prostøednictvím AT pøíkazù.
+Jednotlivým èástem se je¹tì budu vìnovat podrobnìji dále. Kromì toho je¹tì do
+komunikace mohou zasahovat u¾ivatelem (respektive aplikací) definované funkce,
+které umo¾òují jednak reagovat na asynchronní události zpùsebené napøíklad
+pøijetím zprávy, hovorem a podobì, ale také pøípadnì v~aplikaèní vrstvì pøímo
+komunikovat s~telefonem, napøíklad prostøednictvím \name{AT} pøíkazù.
 
-Dal¹í èástí Gammu jsou tzv. slu¾by, které zaji¹»ují práci s~rùznými typy dat
-(napø. dekódování SMS zpráv a zálohování).
+Dal¹í èástí \name{Gammu} je èást nazvaná slu¾by. Jedná se o~funkce, které
+zaji¹»ují práci s~rùznými typy dat (napø. dekódování \abbrev{SMS} zpráv,
+konverze melodií a zálohování).
 
-Informace o~implementovaných modulech mohou být zastaralé, proto¾e program se
-stále vyvíjí, popisována je verze \gammuchecked.
+Informace o~implementovaných modulech a funkcích mohou být zastaralé, proto¾e
+program se neustále vyvíjí, popisována je verze \gammuchecked.
 
 \subsection{Modul zaøízení}
 \index{Gammu!modul zaøízení}
 
 Modul zaøízení umo¾òuje nízkoúrovòovou komunikaci prostøednictvím nìjakého
 zaøízení. Umí jen zapsat a pøeèíst posloupnost znakù a nastavit parametry
-zaøízení. V~souèasné dobì jsou implementovány moduly pro sériový port, IrDA a
-Bluetooth, v¹echny jak pro Windows tak pro Linux.
+zaøízení. V~souèasné dobì jsou implementovány moduly pro sériový port,
+\abbrev{IrDA} a \name{Bluetooth}, v¹echny jak pro \name{Microsoft Windows},
+tak pro \name{Linux}.
 
 \subsection{Modul protokolu}
 \index{Gammu!modul protokolu}
@@ -46,18 +49,20 @@ tìchto dodateèných dat a jejich odstranìní pro vy¹¹í vrstvu.
 
 Implementované jsou tyto protokoly: 
 
-\begin{itemize}
-\item AT -- standardní komunikace s~telefony a modemy definovaná ETSI a ITU-T
-\item OBEX -- object exchange -- standardizovaná komunikace pro pøenos
-      souborù, pou¾ívá se pøedev¹ím ve spojení s~IrDA nebo Bluetooth, ale
-      nìkteøí výrobci její modifikaci pou¾ívají i na sériovém pøipojení
-\item mrouter -- je pou¾íván zaøízeními pou¾ívajícími operaèní systém Symbian
-\item FBUS2 -- proprietární protokol spoleènosti Nokia
-\item MBUS2 -- proprietární protokol spoleènosti Nokia
-\item Phonet -- proprietární protokol spoleènosti Nokia, pou¾ívaný pro IrDA
-      pøipojení
-\item alcabus -- proprietární protokol spoleènosti Alcatel
-\end{itemize}
+\begin{description}
+\item [AT] {je standardní komunikace s~telefony a modemy definovaná
+      \abbrev{ETSI} a \abbrev{ITU}}
+\item [OBEX] {je standardizovaný protokol pro pøenos souborù, pou¾ívá se
+      pøedev¹ím ve spojení s~\abbrev{IrDA} nebo \name{Bluetooth}, ale nìkteøí
+      výrobci jeho modifikaci pou¾ívají i na sériovém pøipojení}
+\item [mrouter] {je pou¾íván zaøízeními pou¾ívajícími operaèní systém
+      \name{Symbian}}
+\item [FBUS2] {je proprietární protokol spoleènosti \name{Nokia}}
+\item [MBUS2] {je proprietární protokol spoleènosti \name{Nokia}}
+\item [Phonet] {je proprietární protokol spoleènosti \name{Nokia}, pou¾ívaný
+      pro \abbrev{IrDA} pøipojení}
+\item [alcabus] {je proprietární protokol spoleènosti \name{Alcatel}}
+\end{description}
 
 \subsection{Modul telefonu}
 \index{Gammu!modul telefonu}
@@ -67,304 +72,51 @@ vlastní práce s~telefonem. Ka¾dý modul implementuje pouze tu èást funkcí,
 které daný telefon podporuje, proto¾e vìt¹ina telefonù nepodporuje v¹echny
 funkce, které Gammu umo¾òuje pou¾ívat.
 
-Telefonù je podporováno mnoho: vìt¹ina telefonù Nokia, nìkteré typy Alcatelù a
-telefony podporující AT pøíkazy nebo pøenos pomocí protokolu OBEX. Popis
+Telefonù je podporováno mnoho: vìt¹ina telefonù Nokia, nìkteré typy
+\name{Alcatelù} a telefony podporující \name{AT} pøíkazy nebo pøenos pomocí
+protokolu \abbrev{OBEX}. Popis
 jednotlivých modulù je uveden dále.
 
 \subsubsection{Alcatel}
 \index{Gammu!modul telefonu!Alcatel}
 
-Tento modul implementuje komunikaci s~novìj¹ími telfony Alcatel (konkrétnì se
-jedná o~modely BE5, BF5 a BH4). Tyto telefony komunikují pomocí AT pøíkazù a
-speciálním AT pøíkazem se dají pøepnout do jiného komunikaèního re¾imu, ve
-kterém je mo¾né pøistupovat k~datùm (telefonní seznam, kalendáø a úkoly)
-ulo¾eným v~telefonu. Modul proto pro mnoho funkcí pou¾ívá funkce definované
-pro AT telefony (modul je popsán dále).
+Tento modul implementuje komunikaci s~novìj¹ími telfony \name{Alcatel}
+(konkrétnì se jedná o~modely BE5, BF5 a BH4). Tyto telefony komunikují pomocí
+\name{AT} pøíkazù a speciálním \name{AT} pøíkazem se dají pøepnout do jiného
+komunikaèního re¾imu, ve kterém je mo¾né pøistupovat k~datùm (telefonní
+seznam, kalendáø a úkoly) ulo¾eným v~telefonu. Modul proto pro mnoho funkcí
+pou¾ívá funkce definované pro \name{AT} telefony (modul je popsán dále).
 
 \subsubsection{AT}
 \index{Gammu!modul telefonu!AT}
 \label{ATmodul}
 
-Komunikaci pomocí standardních AT pøíkazù zaji¹»uje tento modul. Kromì pøíkazù
-definovaných v~normách ETSI, podporuje i roz¹íøení nìkterých výrobcù,
-pøedev¹ím Siemens. Proto¾e mnoho výrobcù nedodr¾uje normy pøesnì a normy jsou
-v~nìkterých pøípadech nejednoznaèné, je potøeba zde o¹etøovat mnoho
-nestandardních situací. V~souèasné dobì by se Gammu mìlo vypoøádat s~vìt¹inou
-tìchto situací a tudí¾ naprostá vìt¹ina telefonù umìjících AT pøíkazy je
-podporována.
+Komunikaci pomocí standardních \name{AT} pøíkazù zaji¹»uje tento modul. Kromì
+pøíkazù definovaných v~normách \abbrev{ETSI}, podporuje i roz¹íøení nìkterých
+výrobcù, pøedev¹ím \name{Siemens}. Proto¾e mnoho výrobcù nedodr¾uje normy
+pøesnì a normy jsou v~nìkterých pøípadech nejednoznaèné (napøíklad není
+definováno poøadí bajtù v~pøípadì pou¾ívání unicode nebo zda telefonní èísla
+mají být vypisována v~unicode), je potøeba zde o¹etøovat mnoho nestandardních
+situací. V~souèasné dobì by se Gammu mìlo vypoøádat s~vìt¹inou tìchto situací
+a tudí¾ naprostá vìt¹ina telefonù umìjících \name{AT} pøíkazy je podporována.
 
 \subsubsection{Nokia}
 \index{Gammu!modul telefonu!Nokia}
 
 Toto je nejstar¹í modul a také obsahuje nevíce funkcí. Podporována je celá
-øada telefonù (seznam je uveden v~souboru \filename{readme.txt}).
+øada telefonù (jejich seznam je uveden v~souboru \filename{readme.txt}).
 
 \subsubsection{OBEX}
 \index{Gammu!modul telefonu!OBEX}
 
 Umo¾òuje pracovat s~telefony, které obsah pamìti zpøístupòují pomocí protokolu
-OBEX. Pomocí tohoto modulu je tedy mo¾né jen pracovat se soubory a slo¾kami
-v~telefonu.
+\abbrev{OBEX}. Pomocí tohoto modulu je tedy mo¾né jen pracovat se soubory a
+slo¾kami v~telefonu.
 
 \subsubsection{Symbian}
 \index{Gammu!modul telefonu!Symbian}
 
 Tento modul v~souèasné dobì neobdahuje je¹tì ¾ádnou funkcionalitu, ale
 v~budoucnosti by mìl podporovat zaøízení postavená na operaèním systému
-Symbian.
+\name{Symbian}.
 
-\section{Funkce Gammu}
-
-Základní funkce komunikující s~telefonem se dají rozdìlit do nìkolika èástí,
-dùle¾itìj¹í funkce jsou uvedeny v~následujících kapitolách. Kompletní pøehled,
-vèetnì popisu parametù, je v~dokumentaci projeku.
-
-\subsection{Informace o~telefonu}
-
-Umo¾òují získat informace o~telefonu, jeho stavu a o síti, do
-které je pøihlá¹en.
-
-\begin{description}
-\item   [GetManufacturer]       {Výrobce telefonu}
-\item   [GetModel]              {Model telefonu}
-\item   [GetFirmware]           {Firware telefonu}
-\item   [GetIMEI]               {IMEI pøípadnì sériové èislo telefonu}
-\item   [GetOriginalIMEI]       {Pùvodní IMEI telefonu}
-\item   [GetNetworkInfo]        {Informace o~síti}
-\item   [GetManufactureMonth]   {Mìsíc výroby}
-\item   [GetProductCode]        {Kód produktu}
-\item   [GetHardware]           {Informace o~hardware}
-\item   [GetPPM]                {Informace o~Post Programmable Memory}
-\item   [GetSecurityStatus]     {Zjistí jestli telefon oèekává zadání PIN/PUK/\dots kódu}
-\item   [GetDisplayStatus]      {Stav displeje}
-\item   [GetSIMIMSI]            {IMSI SIM karty}
-\item   [GetBatteryCharge]      {Nabití baterie}
-\item   [GetSignalQuality]      {Kvalita signálu}
-\end{description}
-
-\subsection{Nastavení telefonu}
-
-\begin{description}
-\item   [GetDateTime]           {Pøeète hodiny}
-\item   [SetDateTime]           {Nastaví hodiny}
-\item   [GetAlarm]              {Pøeète budík}
-\item   [SetAlarm]              {Nastaví budík}
-\item   [GetSMSC]               {Pøeète støedisko SMS zpráv}
-\item   [GetSMSC]               {Nastaví støedisko SMS zpráv}
-\item   [GetWAPSettings]        {Pøeète Nastavení WAPu}
-\item   [SetWAPSettings]        {Zmìní nastavení WAPu}
-\item   [GetProfile]            {Pøeète profil voleb}
-\item   [SetProfile]            {Nastaví profil voleb}
-\item   [GetSpeedDial]          {Pøeète rychlé vytáèení}
-\item   [SetSpeedDial]          {Nastaví rychlé vytáèení}
-\item   [ResetPhoneSettings]    {Obnoví pùvodní nastavení telefonu}
-\item   [SetAutoNetworkLogin]   {Zapne automatické pøihla¹ování do sítì}
-\item   [GetMMSSettings]        {Pøeète nastavení MMS}
-\item   [SetMMSSettings]        {Zmìní nastavení MMS}
-\item   [GetCallDivert]         {Pøeète pøesmìrování hovorù}
-\item   [SetCallDivert]         {Nastaví pøesmìrování hovorù}
-\item   [CancelAllDiverts]      {Zru¹í v¹echna pøesmìrování}
-\item   [GetGPRSAccessPoint]    {Zjistí pøístupový bod GPRS}
-\item   [SetGPRSAccessPoint]    {Nastaví pøístupový bod GPRS}
-\item   [GetLocale]             {Pøeète nastavení jazyku}
-\item   [SetLocale]             {Zmìní nastavení jazyku}
-\item   [GetCalendarSettings]   {Pøeète nastavení kalendáøe}
-\item   [SetCalendarSettings]   {Zmìní nastavení kalendáøe}
-\end{description}
-
-\subsection{Kontakty a hovory}
-
-Proto¾e kontakty a hovory jsou z~pohledu telefonu øe¹eny stejnì, tak k~nim
-i~\name{Gammu} pøistupuje stejnì a souhrnì jsou nazývány \code{Memory}.
-Proto¾e èeský pøeklad mi nepøipadá ekvivaletní, mluvím dále o~kontaktech, ale
-myslím tím oba dva druhy polo¾ek.
-
-\begin{description}
-\item   [AddMemory]             {Pøidání kontaktu}
-\item   [SetMemory]             {Zmìna kontaktu}
-\item   [DeleteMemory]          {Vymazání kontaktu}
-\item   [DeleteAllMemory]       {Vymazání v¹ech kontaktù z~dané pamìti}
-\item   [GetMemory]             {Pøeètení jednoho kontaktu}
-\item   [GetNextMemory]         {Pøeètení dal¹ího kontaktu, tako funkce je optimalizována pro ètení celého seznamu}
-\item   [GetMemoryStatus]       {Informace o~stavu pamìti - poèet ulo¾ených kontaktù}
-\item   [AddCategory]           {Pøidání kategorie kontaktù}
-\item   [GetCategory]           {Pøeètení názvu kategorie kontaktù}
-\item   [GetCategoryStatus]     {Zji¹tìní poètu kategorií kontaktù}
-\end{description}
-
-\subsection{Zprávy}
-
-Úmyslnì zde není pou¾it název textové zprávy, proto¾e podporováno je i mnoho
-dal¹ího obsahu, který mù¾e být ve zprávách posílán -- napøíklad EMS a Smart
-Messaging.
-
-\begin{description}
-\item   [AddSMS]                {Pøidání zprávy}
-\item   [SetSMS]                {Zmìna zprávy}
-\item   [DeleteSMS]             {Vymazání zprávy}
-\item   [DeleteAllSMS]          {Vymazání v¹ech zpráv z~dané slo¾ky}
-\item   [GetSMS]                {Pøeètení jedné zprávy}
-\item   [GetNextSMS]            {Pøeètení dal¹í zprávy, tako funkce je optimalizována pro ètení v¹ech zpráv}
-\item   [GetSMSStatus]          {Informace o~poètu zpráv}
-\item   [AddSMSFolder]          {Pøidáni slo¾ky na zprávy}
-\item   [GetSMSFolders]         {Pøeètení slo¾ek na zprávy}
-\item   [DeleteSMSFolder]       {Vymazání slo¾ky na zprávy}
-\end{description}
-
-\subsection{Úkoly}
-
-\begin{description}
-\item   [AddToDo]               {Pøidání úkolu}
-\item   [SetToDo]               {Zmìna úkolu}
-\item   [DeleteToDo]            {Vymazání úkolu}
-\item   [DeleteAllToDo]         {Vymazání v¹ech úkolù}
-\item   [GetToDo]               {Pøeètení jednoho úkolu}
-\item   [GetNextToDo]           {Pøeètení dal¹ího úkolu, tako funkce je optimalizována pro ètení v¹ech úkolù}
-\item   [GetToDoStatus]         {Informace o~poètu úkolù}
-
-\item   [AddCategory]           {Pøidání kategorie úkolù}
-\item   [GetCategory]           {Pøeètení názvu kategorie úkolù}
-\item   [GetCategoryStatus]     {Zji¹tìní poètu kategorií úkolù}
-\end{description}
-
-\subsection{Kalendáø}
-
-\begin{description}
-\item   [AddCalendar]           {Pøidání události}
-\item   [SetCalendar]           {Zmìna události}
-\item   [DeleteCalendar]        {Vymazání události}
-\item   [DeleteAllCalendar]     {Vymazání v¹ech událostí}
-\item   [GetCalendar]           {Pøeètení jednudálosti}
-\item   [GetNextCalendar]       {Pøeètení dal¹ího události, tako funkce je optimalizována pro ètení celého kalendáøe}
-\item   [GetCalendarStatus]     {Informace o~poètu událostí}
-\end{description}
-
-\subsection{Dal¹í data v~telefonu}
-
-\begin{description}
-
-\item   [GetRingtonesInfo]      {Informace o~vyzvánìních}
-\item   [DeleteUserRingtones]   {Vymazání u¾ivatelem definovaných vyzvánìní}
-\item   [GetRingtone]           {Naètení vyzvánení}
-
-\item   [GetWAPBookmark]        {Naètení zálo¾ky pro WAP}
-\item   [SetWAPBookmark]        {Nastavení zálo¾ky pro WAP}
-
-\item   [GetBitmap]             {Naètení obrázku}
-\item   [SetBitmap]             {Nastavení obrázku}
-
-\item   [GetFMStation]          {Pøeètení pøedvolby FM rádia}
-\item   [SetFMStation]          {Nastavení pøedvolby FM rádia}
-\item   [ClearFMStations]       {Vymazání pøedvoleb FM rádia}
-\end{description}
-
-\subsection{Soubory v~telefonu}
-
-\begin{description}
-\item   [GetFileSystemStatus]   {Stav souborového systému}
-\item   [GetNextFileFolder]     {Výpis slo¾ky}
-\item   [GetFilePart]           {Získání (èásti) souboru}
-\item   [AddFilePart]           {Zapsání (èásti) souboru}
-\item   [DeleteFile]            {Smazání souboru}
-\item   [AddFolder]             {Vytvoøení slo¾ky}
-\end{description}
-
-\subsection{Funkce telefonu}
-
-\begin{description}
-\item   [DialVoice]             {Vytoèí èíslo a zahájí hlasový hovor}
-\item   [AnswerCall]            {Zvedne pøíchozí hovor}
-\item   [CancelCall]            {Zru¹í pøíchozí hovor}
-\item   [PressKey]              {Simuluje stisk klávesy}
-\item   [PlayTone]              {Zahraje tón}
-\item   [EnterSecurityCode]     {Zadání bezpeènostního kódu PIN/PUK/\dots}
-\item   [SendDTMF]              {Tónová volba}
-\item   [HoldCall]              {Pøidr¾ení hovoru}
-\item   [UnholdCall]            {Zvednutí pøidr¾eného hovoru}
-\item   [ConferenceCall]        {Konferenèní hovor}
-\item   [SplitCall]             {Rozdìlení hovoru}
-\item   [TransferCall]          {Pøenésení hovoru}
-\item   [SwitchCall]            {Pøepnutí jiného aktivního hovoru}
-\item   [Reset]                 {Reset telefonu}
-\end{description}
-
-\subsection{Notifikace o~událostech}
-
-\begin{description}
-\item   [SetIncomingSMS]        {Nastaví notifikaci pøíchozích zpráv}
-\item   [SetIncomingCB]         {Nastaví notifikaci cell broadcast informací}
-\item   [SetIncomingCall]       {Nastaví notifikaci pøíchozích hovorù}
-\item   [SetIncomingUSSD]       {Nastaví notifikaci dal¹ích pøíchozích slu¾bách}
-\end{description}
-
-\subsection{Dal¹í poskytované funkce}
-
-Kromì vlastní komunikace s~telefony Gammu je¹tì nabízí dal¹í funkce pro práci
-s~daty pøeètenými z~telefonu. Nejvýraznéj¹í je práce s~textovými zprávami a
-zálohování, které budou posány samostatnì. Kromì nich je zde je¹tì:
-
-\begin{itemize}
-\item podpora pro konfiguraèní soubory
-\item úpravy bitmap (napøíkla loga)
-\item úpravy melodií 
-\item zji¹tìní názvu sítì a zemì ve které se nachází
-\item konverze iterních dat pro jednotlivé polo¾ky (kontakty, kalendáø a
-      úkoly) na standardní formáty pou¾ívané napøíklad v~PIM aplikacích -
-      vCard, vCalendar a vTodo
-\end{itemize}
-
-\subsubsection{Textové zprávy}
-
-Textové zprávy jsou èástí, která si zaslou¾í nejvíce pozornosti. Umo¾òuje
-toti¾ pracovat s~mnoha typy textových zpráv i na telefonech, které s~nimi samy
-pracovat neumí. To je umo¾nìno jednak podporou spojování dlouhých zpráv a také
-podporou mnoha dryhù zpráv:
-
-\begin{itemize}
-\item EMS (Enhanced Messaging Service) -- zprávy mohou obsahovat obrázky,
-      melodie a formátování textu
-\item Smart Messaging (roz¹íøení telefonù Nokia) -- profily, obrázky a melodie
-\item nastavení MMS a WAP (pro telefony Sony Ericsson a Nokia)
-\item vCard a vCalendar -- standard pro posílání událostí a kontaktù
-\item MMS indikátor
-\item ¹ablony zpráv pro telefony Alcatel
-\end{itemize}
-
-Podporováno je jak dekódování tìchto zpráv tak jejich vytváøení.
-
-\subsubsection{Melodie}
-
-Melodie je mo¾né pøevádìt mezi mnoha formáty podporovanými rùznými telefony,
-ale i exportovat je do souborù pou¾itelných v~poèítaèi - \code{wav} a
-\code{midi}. Dále je mo¾né melodii pøehrát na telefonu, pokud to podporuje.
-
-\subsubsection{Loga}
-
-Loga lze naèíst i ulo¾it do mnoha formátù obrázkù, mimo jiné i do be¾nì
-pou¾ívaného formátu \code{bmp}.
-
-\subsubsection{Zálohování}
-
-Dal¹í dùle¾itou èástí je zálohování. Zálohovat lze jednak do vlastního formátu
-Gammu (stejná struktura jako ini soubory), nebo do nìkolika formátù
-pou¾ívaných v~jiných aplikacích:
-
-\begin{itemize}
-\item vcs -- vCalendar -- formát pou¾ívající mnoho PIM (personal information
-      manager -- zpráva osobních údajù) aplikací pro import/export událostí
-      z~kalendáøe
-\item vcf -- vCard -- formát pou¾ívající mnoho PIM (personal information
-      manager -- zpráva osobních údajù) aplikací pro import/export kontaktù
-\item lmb -- formát pou¾ívající aplikace firmy Nokia
-\item ldif -- formát pou¾ívaný pro kontakty
-\end{itemize}
-
-Do tìchto souborù je mo¾né ukládat i z~nich naèítat údaje a ty pak nahrát do
-telefonu.
-
-\subsection{O¹etøování chyb}
-
-V¹echny funkce komunikující s~telefonem vrací hodnotu \code{GSM\_Error}, která
-urèuje jestli operace probìhla v~poøádku, nebo skonèila s~nìjakou chybou.
-Chyby jsou èlenìny velmi podrobnì (v~souèasné dobì kolem 45 rùzných chyb),
-tak¾e je z~chyby vìt¹inou na první pohled zøejmé, kde nastal problém.

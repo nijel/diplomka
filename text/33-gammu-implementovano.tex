@@ -1,0 +1,99 @@
+% Gammu
+% vim: tw=78:
+
+\section{Moje práce na projektu}
+
+V~tomto projektu jsem v~rámci diplomové práce implementoval pøedev¹ím modul
+pro telefony Alcatel, vylep¹il modul pro AT telefony (pøedev¹ím se jednalo
+o~roz¹íøení kompatibility s~rùznými telefony a pøidání nìkterých nových
+funkcí) a podílel jsem se na vylep¹ení vnitøní struktury projektu, aby bylo
+sna¾¹í pøidávat podporu pro dal¹í telefony a aby bylo rozhraní pokud mo¾no
+podobné pro podobné typy akcí. Nebudu zde popisovat v¹echny zmìny, podrobnìj¹í
+informace mohou být získány z~changelogu projektu na
+\urllink{\changelogurl}.
+
+\subsection{Modul pro telefony Alcatel}
+
+Tento modul vychází z~mého pøedchozího projektu pro komunikaci s~telefony --
+KAlcatel (viz. \urllink{\kalcatelurl}), respektive knihovna alcasync (dostupná
+na stejné adrese). Z~dùvodu mo¾nosti oddìlení vrstvy protokolu od vlastních
+zpráv zaji¹»ujících komunikaci, bylo nutné zajistit dùkladné oddìlení tìchto
+èástí, èím¾ se zdrojový kód také znaènì zpøehlednil.
+
+\subsubsection{Protokol}
+
+Do protokolu umo¾òujícím práci s~daty v telefonu je mo¾né se pøepnout pomocí
+AT pøíkazu \atcmd{AT+CPROT}. Poté ji¾ probíhá komunikace pomocí paketù, které
+jsou v¾dy po pøijetí potvrzovány. 
+
+Pakety jsou èíslovány modulo $61$ (\code{0x3d}) a jsou zabezpeèeny kontrolním
+souètem (XOR v¹ech bytù paketu). Ka¾dý paket zaèíná bytem $126$ (\code{0x7e}).
+Po odeslání paketu jak telefon tak poèítaè èeká na potrvzení a teprve potom
+komunikace pokraèuje. Potvrzení je zvlá¹tní typ paketu, stejnì tak jsou
+speciální typy pro signalizaci zaèátku a konce pøenosu.
+
+\subsubsection{Funkce protokolu}
+
+Funkce protokolu se starají o~obalení posílaných dat do protokolu, èíslování
+paketù, generování kontrolního souètu, skládání pøijatých dat do paketù a
+ovìøování jejich kontrolního souètu. Vy¹¹í vrstva tedy jen posílá a pøijímá
+data a nestará se o~ni¾¹í èást komunikace.
+
+\subsubsection{Funkce telefonu}
+
+Vlastní komunikace ji¾ pak spoèívá jen v~sestavení dat a následné dekódování.
+Proto¾e tyto telefony umo¾òují jak komunikaci pomocí AT pøíkazù i pomocí
+vlastního protokolu, je nutné automaticky øe¹it pøepínání tìchto re¾imù a
+pøípadnì pou¾ít funkce AT modulu, pokud je to mo¾né.
+
+Telefon v~binárním re¾imu zpøístupòuje kontakty, kalendáø a úkoly. Práce se
+v¹emi tìmito daty je identická, li¹í se jen v~mapování údajù do interních
+polí. Komunikace se mù¾e nacházet v~nìkolika stavech:
+
+\begin{itemize}
+\item attached (pøipojeno) -- je navázáno spojení, ale je¹tì nebyl vybrán typ
+      dat, se kterými chceme pracovat
+\item session (sezení) -- ji¾ je vybrán typ dat (kontakty/kalendáø/úkoly), se
+      kterými chceme pracovat
+\item edit (upravování) -- je upravován nìjaký záznam. po editaci je potøeba
+      zaznamenat (commit) data do telefonu, jinak nejsou ulo¾ena
+\end{itemize}
+
+Ètení probíhá v~nìkolika fázích -- nejdøíve se naète seznam po¾adovaných
+záznamù, poté jaké polo¾ky konkrétní záznam obsahuje a pak jsou pøeèteny
+jednotlivé polo¾ky. Ve¹keré seznamy jsou po pøeètení uchovávány v~pamìtí, èím¾
+dochází k~znaèné urychlení práce.
+
+Úkoly a kontakty se je¹tì dìlí do kategorií. Jejich ètení mù¾e probíhat bìhem 
+práce s~jednotlivými záznamy, a proto jsou po pøeètení ulo¾eny v~pamìti, aby
+nebylo nutné poka¾dé komunikovat s~telefonem.
+
+\subsection{Modul pro AT pøíkazy}
+
+Kromì mnoha drobných oprav nutných pro funkci rùzných telefonù, jsem napsal
+i~nìkolik vìt¹ích zmìn v~tomto modulu:
+
+\begin{itemize}
+\item zpracovávání roz¹íøených chybových hlá¹ek od telefonu (CMS a CME chyby)
+\item podpora pro pøidávání nových kontaktù
+\item práce s~rùznými pamì»mi pro textové zprávy
+\end{itemize}
+
+\subsubsection{Funkce protokolu}
+
+Vrstva protokolu je v tomto pøípadì velmi jednoduchá, jediné co zaji¹»uje je
+rozsekání dat pøicházejících z~telefonu na zprávy -- ka¾dá zpráva obsahuje
+odpovìï na jeden AT pøíkaz, nebo jednu nevy¾ádanou informaci (napøíklad
+pøíchozí hovor) od telefonu.
+
+\subsubsection{Funkce telefonu}
+
+Na této úrovni dochází ke zpracování textových odpovìdí a jejich pøípadné
+ulo¾ení do odpovídajích struktur a pokud nastala chyba, její o¹etøení. Chyby
+pøi komunikaci pomocí AT pøíkazù mohou nastat rùzné: jednak nespecifikovaná
+chyba -- \code{ERROR} a dále pak \code{CME ERROR} a \code{CMS ERROR}. Obì tyto
+chyby popisují i co je její pøíèinou a to buïto v~numerické nebo textové
+podobì, v~závislosti na nastavení telefonu a jeho vlastnostech. Jak textové
+tak numerické chyby jsou správnì rozpoznány a nahlá¹eny u¾ivateli. \code{CMS}
+chyby se týkají práce z~textovými zprávami, \code{CME} obecnì telefonu nebo
+komunikace se sítí.
