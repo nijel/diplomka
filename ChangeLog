@@ -2,6 +2,21 @@
 # arch-tag: automatic-ChangeLog--michal@cihar.com--2003-main/diplomka--main--1.0
 #
 
+2004-01-13 21:26:25 GMT	Michal Cihar <michal@cihar.com>	patch-45
+
+    Summary:
+      update images to GTK 2 version
+    Revision:
+      diplomka--main--1.0--patch-45
+
+    update images to GTK 2 version
+    
+
+    modified files:
+     ChangeLog images/wammu-edit.png images/wammu-search.png
+     images/wammu-sms.png images/wammu.png
+
+
 2004-01-12 21:18:59 GMT	Michal Cihar <michal@cihar.com>	patch-44
 
     Summary:
