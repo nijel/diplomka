@@ -59,13 +59,41 @@ polí. Komunikace se mù¾e nacházet v~nìkolika stavech:
       zaznamenat (commit) data do telefonu, jinak nejsou ulo¾ena
 \end{itemize}
 
+Ètení probíhá v~nìkolika fázích -- nejdøíve se naète seznam po¾adovaných
+záznamù, poté jaké polo¾ky konkrétní záznam obsahuje a pak jsou pøeèteny
+jednotlivé polo¾ky. Ve¹keré seznamy jsou po pøeètení uchovávány v~pamìtí, èím¾
+dochází k~znaèné urychlení práce.
+
+Úkoly a kontakty se je¹tì dìlí do kategorií. Jejich ètení mù¾e probíhat pøi
+práci s~jednotlivými záznamy, a proto jsou po pøeètení ulo¾eny v~pamìti, aby
+nebylo nutné poka¾dé komunikovat s~telefonem.
+
 \subsection{Modul pro AT pøíkazy}
 
-Kromì mnoha drobných oprav nutných pro funkci jednotlivých telefonù, jsem
-napsal i nìkolik vìt¹ích zmìn v~tomto modulu:
+Kromì mnoha drobných oprav nutných pro funkci rùzných telefonù, jsem napsal
+i~nìkolik vìt¹ích zmìn v~tomto modulu:
 
 \begin{itemize}
 \item zpracovávání roz¹íøených chybových hlá¹ek od telefonu (CMS a CME chyby)
 \item podpora pro pøidávání nových kontaktù
 \item práce s~rùznými pamì»mi pro textové zprávy
 \end{itemize}
+
+\subsubsection{Funkce protokolu}
+
+Vrstva protokolu je v tomto pøípadì velmi jednoduchá, jediné co zaji¹»uje je
+rozsekání dat pøicházejících z~telefonu na zprávy -- ka¾dá zpráva obsahuje
+odpovìï na jeden AT pøíkaz, nebo jednu nevy¾ádanou informaci (napøíklad
+pøíchozí hovor) od telefonu.
+
+\subsubsection{Funkce telefonu}
+
+Na této úrovni dochází ke zpracování textových odpovìdí a jejich pøípadné
+ulo¾ení do odpovídajích struktur a pokud nastala chyba, její o¹etøení. Chyby
+pøi komunikaci pomocí AT pøíkazù mohou nastat rùzné: jednak nespecifikovaná
+chyba -- \code{ERROR} a dále pak \code{CME ERROR} a \code{CMS ERROR}. Obì tyto
+chyby popisují i co je její pøíèinou a to buïto v~numerické nebo textové
+podobì, v~závislosti na nastavení telefonu a jeho vlastnostech. Jak textové
+tak numerické chyby jsou správnì rozpoznány a nahlá¹eny u¾ivateli. \code{CMS}
+chyby se týkají práce z~textovými zprávami, \code{CME} obecnì telefonu nebo
+komunikace se sítí.

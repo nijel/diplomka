@@ -2,6 +2,56 @@
 # arch-tag: automatic-ChangeLog--michal@cihar.com--2003-main/diplomka--main--1.0
 #
 
+2004-01-10 13:16:55 GMT	Michal Cihar <michal@cihar.com>	patch-20
+
+    Summary:
+      AT and alcatel module description extended
+    Revision:
+      diplomka--main--1.0--patch-20
+
+    AT and alcatel module description extended
+    
+
+    modified files:
+     ChangeLog text/32-gammu-implementovano.tex
+
+
+2004-01-09 00:37:06 GMT	Michal Cihar <michal@cihar.com>	patch-19
+
+    Summary:
+      added synchro chapter
+    Revision:
+      diplomka--main--1.0--patch-19
+
+    added synchro chapter
+    
+
+    new files:
+     text/.arch-ids/50-syncho.tex.id text/50-syncho.tex
+
+    modified files:
+     ChangeLog diplomka.tex
+
+
+2004-01-09 00:32:58 GMT	Michal Cihar <michal@cihar.com>	patch-18
+
+    Summary:
+      missing images
+    Revision:
+      diplomka--main--1.0--patch-18
+
+    missing images
+    
+
+    new files:
+     images/.arch-ids/wammu-edit.png.id
+     images/.arch-ids/wammu-sms.png.id images/wammu-edit.png
+     images/wammu-sms.png
+
+    modified files:
+     ChangeLog {arch}/=tagging-method
+
+
 2004-01-09 00:31:58 GMT	Michal Cihar <michal@cihar.com>	patch-17
 
     Summary:
