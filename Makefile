@@ -25,6 +25,26 @@ dvi: diplomka.dvi
 
 pdf: diplomka.pdf
 
+dist: src-dist out-dist
+
+cvs-dist: clean
+	@echo "Compress (cvs)"
+	@tar cjf ../diplomka-cvs.tar.bz2 *
+
+out-dist: diplomka.ps diplomka2.ps diplomka.dvi diplomka.pdf
+	@echo "Compress (out)"
+	@tar cjf ../diplomka-out.tar.bz2 diplomka.ps diplomka2.ps diplomka.dvi diplomka.pdf
+
+src-dist:
+	@rm -rf tmp/diplomka
+	@echo "Checkout (src)"
+	@cvs co -d tmp/diplomka diplomka > /dev/null 2>&1
+	@find tmp/diplomka -depth -name CVS -exec rm -rf {} \;
+	@find tmp/diplomka -name .cvsignore -exec rm -rf {} \;
+	@echo "Compress"
+	@cd tmp; tar cjf ../../diplomka-src.tar.bz2 diplomka
+	@rm -rf tmp/diplomka
+
 $(EPSPDFFILES): $(EPSFILES)
 	@for file in $(EPSFILES); do echo "Running epdtopdf $$file"; $(EPSPDF) $$file; done
 
