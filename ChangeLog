@@ -2,6 +2,38 @@
 # arch-tag: automatic-ChangeLog--michal@cihar.com--2003-main/diplomka--main--1.0
 #
 
+2004-01-12 21:18:59 GMT	Michal Cihar <michal@cihar.com>	patch-44
+
+    Summary:
+      more fixes, removed list of figures
+    Revision:
+      diplomka--main--1.0--patch-44
+
+    more fixes, removed list of figures
+    
+
+    modified files:
+     ChangeLog diplomka.tex text/70-syncho.tex
+     text/80-zhodnoceni.tex
+
+
+2004-01-12 21:12:44 GMT	Michal Cihar <michal@cihar.com>	patch-43
+
+    Summary:
+      missing screenshot
+    Revision:
+      diplomka--main--1.0--patch-43
+
+    missing screenshot
+    
+
+    new files:
+     images/.arch-ids/wammu-search.png.id images/wammu-search.png
+
+    modified files:
+     ChangeLog
+
+
 2004-01-12 21:12:27 GMT	Michal Cihar <michal@cihar.com>	patch-42
 
     Summary:

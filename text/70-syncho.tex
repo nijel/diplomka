@@ -3,41 +3,43 @@
 
 \chapter{Synchronizace}
 
-Mým úkolem bylo také zjistit mo¾nosti synchronizace telefonu s~PIM software
-v~poèítaèi. PIM je zkratka pro Personal Information Manager, jedná se obvykle
-aplikace obsahující adresáø a kalendáø, i~kdy¾ mnohdy to jsou samostatné
-programy, nebo naopak jsou integrovány je¹tì s~dal¹í funkcí, velmi èasto
-emailový klient.
+Mým úkolem bylo také zjistit mo¾nosti synchronizace telefonu s~\abbrev{PIM}
+software v~poèítaèi. \abbrev{PIM} je zkratka pro \name{Personal Information
+Manager}, jedná se obvykle aplikace obsahující adresáø a kalendáø, i~kdy¾
+mnohdy to jsou samostatné programy, nebo naopak jsou integrovány je¹tì
+s~dal¹ími funkcemi, velmi èasto s~emailovým a news klientem.
 
-O~tuto oblast jsem se zajímal pouze na systému Linux, proto¾e pro
+O~tuto oblast jsem se zajímal pouze na systému \name{Linux}, proto¾e pro
 synchronizaci je potøeba mít pøístupné rozhraní programu a to je pro neprostou
-vìt¹inu programù pro Microsoft Windows pøístupné pouze v~rámci placeného
-vývojového kitu (SDK).
+vìt¹inu programù pro \name{Microsoft Windows} pøístupné pouze v~rámci
+placeného vývojového kitu (\abbrev{SDK}).
 
 \section{Problémy}
 
 Pøi synchronizaci s~vìt¹inou telefonù nastává problém nemo¾nosti pøímého
 zji¹tìní jaké záznamy byly v~telefonu zmìnìny. Toto se dá buïto porovnáváním
-kompletních záznamù se záznamy v~PIM aplikaci, co¾ zbyteènì zatì¾uje
+kompletních záznamù se záznamy v~\abbrev{PIM} aplikaci, co¾ zbyteènì zatì¾uje
 u¾ivatele, proto¾e musí manuálnì øe¹it konflikty, které ve skuteènosti vùbec
 nenastaly, nebo zálohováním pøedchozího stavu údajù v~telefonu do souboru na
 disku a vygenerování rozdílù mezi tìmito ulo¾enými daty a aktuálními daty
 v~telefonu. Toto øe¹ení má také své nevýhody -- pøedev¹ím v~pøípadì
-synchronizace dat na vzdáleném poèítaèi (pokud jsou napøíklad ulo¾eny v~LDAP
-databázi) je potøeba v¾dy synchronizaci provádìt se stejnými lokálními daty.
+synchronizace dat na vzdáleném poèítaèi (pokud jsou napøíklad ulo¾eny
+v~\abbrev{LDAP} databázi) je potøeba v¾dy synchronizaci provádìt se stejnými
+lokálními daty.
 
 \section{Existující projekty}
 
 Projektù sna¾ících se o synchronizaci existuje v~souèasné dobì nìkolik.
-Nìjvìt¹í èást podobných aplikací je psána pro poèítaèe Palm a Psion, pro
-telefony existují v~podstatì jenom dva projekty v~rùzném stádii vývoje.
+Nìjvìt¹í èást podobných aplikací je psána pro poèítaèe \name{Palm} a
+\name{Psion}, pro telefony existují v~podstatì jenom dva projekty v~rùzném
+stádii vývoje.
 
 \subsection{KnokiiSync}
 
-Jedná se o~projekt pro synchronizaci mezi Gnokii a KAddressbookem v~KDE.
-Bohu¾el projekt není napsán modulárnì, tak¾e není snadné ho roz¹íøit o~dal¹í
-aplikace. Stránky o~tomto projektu naleznete na
-\urllink{http://knokiisync.sourceforge.net}.
+Jedná se o~projekt pro synchronizaci mezi \name{Gnokii} a
+\name{KAddressbookem} napsaný pro prostøedí \abbrev{KDE}.  Bohu¾el projekt
+není napsán modulárnì, tak¾e není snadné ho roz¹íøit o~dal¹í aplikace. Stránky
+o~tomto projektu naleznete na \urllink{http://knokiisync.sourceforge.net}.
 
 \subsection{Multisync}
 
@@ -47,11 +49,11 @@ pluginy pro dal¹í aplikace. V~souèasné dobì obsahuje následující moduly:
 
 \begin{description}
 \item [Zálohování]          {Zálohování do textového souboru}
-\item [Ximian Evolution]    {Synchronizace s~Ximian Evolution}
-\item [IrMc]                {Synchronizace s~telefony podporujícími OBEX, komuninakce probíhá pøes kabel, IrDA nebo Bluetooth}
-\item [Opie]                {Synchronizace s~poèítaèi pou¾ivajícími systém Opie}
-\item [Palm]                {Synchronizace s~poèítaèi Palm}
-\item [SyncML]              {Synchronizace se servery a klienty SyncML}
+\item [Ximian Evolution]    {Synchronizace s~\abbrev{PIM} \name{Ximian Evolution}}
+\item [IrMc]                {Synchronizace s~telefony podporujícími \abbrev{OBEX}, komuninakce probíhá pøes kabel, \abbrev{IrDA} nebo \name{Bluetooth}}
+\item [Opie]                {Synchronizace s~poèítaèi pou¾ivajícími systém \name{Opie}}
+\item [Palm]                {Synchronizace s~poèítaèi \name{Palm}}
+\item [SyncML]              {Synchronizace se servery a klienty \name{SyncML}}
 \end{description}
 
 \section{Shrnutí}
