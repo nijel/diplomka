@@ -2,6 +2,20 @@
 # arch-tag: automatic-ChangeLog--michal@cihar.com--2003-main/diplomka--main--1.0
 #
 
+2004-01-10 22:30:38 GMT	Michal Cihar <michal@cihar.com>	patch-27
+
+    Summary:
+      added some windows programs
+    Revision:
+      diplomka--main--1.0--patch-27
+
+    added some windows programs
+    
+
+    modified files:
+     ChangeLog text/20-existing.tex
+
+
 2004-01-10 21:58:49 GMT	Michal Cihar <michal@cihar.com>	patch-26
 
     Summary:
