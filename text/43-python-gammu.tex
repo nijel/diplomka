@@ -7,7 +7,7 @@ Projekt python-gammu umo¾òuje pou¾ívat Gammu z~Pythonu. Jeho snahou není
 pøidávat jakoukoliv novou funkcionalitu, ale jen pøevádìt datové struktury
 Gammu na objekty v~Pythonu a naopak a zpøístupnit funkce Gammu.
 
-\subsection{Reprezentace objektù}
+\subsection{Reprezentace dat}
 
 Pro struktury Gammu bylo nutné zvolit nìjaký objekt v~Pythonu. V~úvahu
 pøicházely v podstatì dvì mo¾nosti -- pro ka¾dou strukturu vytvoøit specifický
@@ -16,6 +16,22 @@ v~Pythonu -- seznam (list) a slovník (dictionary). Já jsem zvolil druhou
 mo¾nost, pøedev¹ím kvùli snadnosti implementace a práce s~takto ulo¾enými
 hodnotami.
 
+Ve¹keré hodnoty (jak vstupní tak i výstupní) tedy jsou ukládány do slovníkù,
+pøípadnì jejich seznamù. Pro klíèe slovníku jsou pou¾ity stejné názvy jako
+pou¾ívá Gammu ve strukturách. Hodnoty rùzných výètových typù jsou pøevádìny na
+text, jen jejich pøedpona je odstranìna.
+
+\subsection{Struktura modulu}
+
+Modul obsahuje jedinou tøídu - \code{StateMachine}, která obaluje strukturu
+\code{GSM\_StateMachine} z~Gammu, jen nenabízí pøímý pøístup k~jejím hodnotám.
+Tato tøída má metody, které odpovídají funkncím modulu telefonu a nìkteré
+inicializaèní a ukoèovací funkce, které jsou v~Gammu samostatné.
+
+Dále modul obsahuje nìkteré funkce. Jedná se pøedev¹ím podporu pro kódování a
+dekódování zpráv, získání informací o~pou¾ívané knihovnì a nastavení
+globálních parametrù Gammu.
+    
 \subsection{Funkce Gammu}
 
 V~python-gammu nejsou pøístupné v¹echny funkce Gammu. Implementovány jsou
@@ -23,3 +39,4 @@ pouze funkce, které jsou potøebné pro práci s~kontakty, úkoly, kalendáøem a
 zprávami, dále získávání informací o~telefonu a nìkolik dal¹ích. Implementace
 dal¹ích funkcí je v¹ak velmi snadná, proto¾e zdrojový kód ji¾ pro nì obsahuje
 ¹ablony.
+

@@ -11,13 +11,15 @@ shrnout v~následujících odstavcích.
 
 \name{GTK} (\urllink{http://www.gtk.org}) knihovna dlouhou dobu existuje pro
 prostøedí XWindows, ale pro MS~Windows je poøád je¹tì v~ranném stádii vývoje.
-Z~tohoto dùvodu jsem se rozhodl ji nepou¾ít.
+Z~tohoto dùvodu jsem se rozhodl ji nepou¾ít. Oproti obìma dal¹ím uva¾ovaným
+variantám je v¹ak mo¾né aplikaci beze zmìn provozovat i v~textovém prostøedí.
 
 \subsection{Qt}
 
 Knihovna \name{Qt} (\urllink{http://www.trolltech.com}) funguje na obou
 po¾adovaných platformách, její nevýhodou je potøeba komerèní licence pro
-kompilaci na MS~Windows.
+kompilaci na MS~Windows. V~souèasné dobì se jedná o~jednu z~nejpou¾ívanìj¹ích
+knihoven.
 
 \subsection{wxWindows}
 
@@ -26,3 +28,9 @@ Knihovna \name{wxWindows} (\urllink{http://www.wxwindows.org}) je volnì
 zobrazuje na ka¾dé platformì rozhraní pou¾itím nativních prvkù na dané
 platformì. Pøedev¹ím z~licenèních dùvodù jsem se rozhodl pro tuto knihovnu
 místo Qt.
+
+Nevýhodou wxWindows v~souèasné dobì je pou¾ívání star¹ího GTK 1.2 (toto se
+týká jen verze pro Linux), které nenabízí tak pìkný vzhled jako GTK 2. Toto je
+v¹ak problém pouze doèasný, proto¾e wxWindows GTK 2 ji¾ podporují a je jen
+otázka èasu, kdy distribuce Linuxu toto aktivují. Samozøejmì se tato zmìna
+nijak nedotkne zdrojových kódù aplikací.

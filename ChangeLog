@@ -2,6 +2,21 @@
 # arch-tag: automatic-ChangeLog--michal@cihar.com--2003-main/diplomka--main--1.0
 #
 
+2004-01-07 22:24:58 GMT	Michal Cihar <michal@cihar.com>	patch-10
+
+    Summary:
+      more description of toolkits, something more about python-gammu
+    Revision:
+      diplomka--main--1.0--patch-10
+
+    more description of toolkits, something more about python-gammu
+    
+
+    modified files:
+     ChangeLog includes/03-macros.tex text/41-toolkit.tex
+     text/43-python-gammu.tex
+
+
 2004-01-07 22:04:20 GMT	Michal Cihar <michal@cihar.com>	patch-9
 
     Summary:
