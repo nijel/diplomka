@@ -2,6 +2,38 @@
 # arch-tag: automatic-ChangeLog--michal@cihar.com--2003-main/diplomka--main--1.0
 #
 
+2004-01-17 16:40:33 GMT	Michal Cihar <michal@cihar.com>	patch-53
+
+    Summary:
+      more info about backups
+    Revision:
+      diplomka--main--1.0--patch-53
+
+    more info about backups
+    
+
+    modified files:
+     ChangeLog text/32-gammu-funkce.tex text/50-python-gammu.tex
+
+
+2004-01-17 16:21:49 GMT	Michal Cihar <michal@cihar.com>	patch-52
+
+    Summary:
+      import and export
+    Revision:
+      diplomka--main--1.0--patch-52
+
+    import and export
+    
+
+    new files:
+     images/.arch-ids/wammu-import.png.id images/wammu-import.png
+
+    modified files:
+     ChangeLog Makefile images/wammu.png text/32-gammu-funkce.tex
+     text/60-wammu.tex text/70-syncho.tex
+
+
 2004-01-17 16:02:23 GMT	Michal Cihar <michal@cihar.com>	patch-51
 
     Summary:

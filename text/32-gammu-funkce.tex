@@ -233,22 +233,36 @@ pou¾ívaného formátu \code{bmp}.
 
 \subsubsection{Zálohování}
 
+\label{gammuexportimport}
+
 Dal¹í dùle¾itou èástí je zálohování. Zálohovat lze jednak do vlastního formátu
-Gammu (stejná struktura jako ini soubory), nebo do nìkolika formátù
-pou¾ívaných v~jiných aplikacích:
+\name{Gammu}, nebo do nìkolika formátù pou¾ívaných v~jiných aplikacích,
+pøedev¹ím PIM (personal information manager -- správa osobních údajù):
 
 \begin{itemize}
-\item vcs -- vCalendar -- formát pou¾ívající mnoho PIM (personal information
-      manager -- zpráva osobních údajù) aplikací pro import/export událostí
-      z~kalendáøe
-\item vcf -- vCard -- formát pou¾ívající mnoho PIM (personal information
-      manager -- zpráva osobních údajù) aplikací pro import/export kontaktù
-\item lmb -- formát pou¾ívající aplikace firmy Nokia
-\item ldif -- formát pou¾ívaný pro kontakty
+\item \code{vcs} -- vCalendar -- výmìna událostí z~kalendáøe a úkolù
+      
+\item \code{ics} -- iCalendar -- výmìna událostí z~kalendáøe a úkolù
+      
+\item \code{vcf} -- vCard -- výmìna kontakù
+      
+\item \code{ldif} -- výmìna kontaktù
+
+\item \code{lmb} -- formát pou¾ívající aplikace firmy Nokia
+
 \end{itemize}
 
 Do tìchto souborù je mo¾né ukládat i z~nich naèítat údaje a ty pak nahrát do
 telefonu.
+
+Vlastní formát \name{Gammu} je navr¾en pøímo pro úèely zálohování, umo¾òuje
+tedy ulo¾it ve¹kerá data z~telefonu do jediného souboru. Struktura souboru
+odpovídá bì¾nému konfiguraènímu souboru, a tudí¾ s~ním lze snadno pracovat i
+z~pøípadných dal¹ích aplikací. Proto¾e by pøípadné unicode znaky mohly
+pùsobit problémy, existují dvì mo¾nosti jak tyto soubory ukládat -- buïto jsou
+textové polo¾ky obsa¾eny dvakrát, jednou pøevedené do aktuální znakové sady
+podle \code{locales} a podruhé ve formì ¹estnáctkového výpisu unicode, nebo je
+kompletnì celý soubor ulo¾en v~unicode.
 
 \subsection{O¹etøování chyb}
 
