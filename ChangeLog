@@ -2,6 +2,20 @@
 # arch-tag: automatic-ChangeLog--michal@cihar.com--2003-main/diplomka--main--1.0
 #
 
+2004-01-19 23:22:28 GMT	Michal Cihar <michal@cihar.com>	patch-55
+
+    Summary:
+      live cd mentioned
+    Revision:
+      diplomka--main--1.0--patch-55
+
+    live cd mentioned
+    
+
+    modified files:
+     ChangeLog text/10-intro.tex
+
+
 2004-01-17 16:47:23 GMT	Michal Cihar <michal@cihar.com>	patch-54
 
     Summary:
