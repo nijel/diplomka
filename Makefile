@@ -10,7 +10,7 @@ SHELL=sh
 
 TEXFILES    = $(shell find . -name \*.tex | grep -v '^\./tmp')
 EPSFILES    = images/cvut.eps images/gammu-struktura.eps
-PNGFILES    = images/kalcatel.png images/wammu.png
+PNGFILES    = images/kalcatel.png images/wammu.png images/wammu-edit.png images/wammu-sms.png
 PNGEPSFILES = $(subst .png,.eps,$(PNGFILES))
 EPSPDFFILES = $(subst .eps,.pdf,$(EPSFILES))
 
@@ -102,7 +102,7 @@ diplomka2.ps: diplomka.ps
 	@$(EPSPDF) $<
 
 %.eps: %.png
-	@echo "Converting to png $<"
+	@echo "Converting to eps $<"
 	@convert $< -colorspace GRAY $@
 
 clean:

@@ -2,6 +2,20 @@
 # arch-tag: automatic-ChangeLog--michal@cihar.com--2003-main/diplomka--main--1.0
 #
 
+2004-01-09 00:31:58 GMT	Michal Cihar <michal@cihar.com>	patch-17
+
+    Summary:
+      more info about wammu GUI
+    Revision:
+      diplomka--main--1.0--patch-17
+
+    more info about wammu GUI
+    
+
+    modified files:
+     ChangeLog Makefile text/01-title.tex text/44-wammu.tex
+
+
 2004-01-08 14:51:45 GMT	Michal Cihar <michal@cihar.com>	patch-16
 
     Summary:

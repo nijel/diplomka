@@ -9,24 +9,32 @@ která zaji¹»uje pøenostitelnost na mnoho platforem.
 
 Aktuální verze \name{Wammu} vèetnì zdrojových kódù a balíèkù pro vybrané
 operaèní systémy je v¾dy dostupná na \urllink{\wammuurl}. Program byl
-uveøejnìm pod licencí \abbrev{GNU} \abbrev{GPL}.
+uveøejnìn pod licencí \abbrev{GNU} \abbrev{GPL}.
 
 \subsection{Vzhled}
 
-Vzhled aplikace je z~velké èásti pøevzat z~projektu KAlcatel, který je vlastnì
-pøedchùdcem Wammu. Jak KAlcatel vypadá, je vidìt na obrázku
+Vzhled aplikace je z~velké èásti inspirovám projektem KAlcatel, který je
+vlastnì pøedchùdcem Wammu. Jak KAlcatel vypadá, je vidìt na obrázku
 \ref{kalcatelshot}.  Tento vzhled byl velmi kladnì pøijat u¾ivateli a proto
 jsem se rozhodl pou¾ít velmi podobný i pro Wammu.
 
 Základní struktura je velmi jednoduchá - vlevo je zobrazena stromová struktura
 dostupných typù objektù, vpravo nahoøe jejich výpis a vpravo dole detailní
-zobrazení aktuálnì vybraného objektu.
+zobrazení aktuálnì vybraného objektu, výsledek je vidìt na obrázku
+\ref{wammushot}.
 
 \begin{figure}[h]
 % Obrázek na ¹íøku stránky
 \includegraphics[width=\textwidth]{images/kalcatel}
 \caption{KAlcatel}
 \label{kalcatelshot}
+\end{figure}
+
+\begin{figure}[h]
+% Obrázek na ¹íøku stránky
+\includegraphics[width=\textwidth]{images/wammu}
+\caption{Wammu}
+\label{wammushot}
 \end{figure}
 
 \subsection{Implementace}
@@ -55,16 +63,36 @@ kopírování bylo je¹tì komplikovanìj¹í.
 
 \subsubsection{Editace kontaktù, úkolù a událostí kalendáøe}
 
+\begin{figure}[h]
+\begin{center}
+\includegraphics[width=10cm]{images/wammu-edit}
+\end{center}
+\caption{Editace kontaktu ve Wammu}
+\label{wammu-edit}
+\end{figure}
+
 Proto¾e v¹echny tyto objekty jsou reprezentovány podobnými strukturami, tak¾e
-i jejich editace je postavena na jediné tøídì.
+i jejich editace je postavena na jediné tøídì. Ka¾dý z~tìchto objektù mù¾e mít
+promìnlivá poèet hodnot rùzného typu, co¾ musí editaèní tøída o¹etøít. Toto
+jsem vyøe¹il seznamem editaèních komponent, která ka¾dá obstarává jednu
+hodnotu. Jak editor ve výsledku vypadá je vidìt na obrázku \ref{wammu-edit}.
 
 \subsubsection{Editace zpráv}
 
-
-
 \begin{figure}[h]
-% Obrázek na ¹íøku stránky
-\includegraphics[width=\textwidth]{images/wammu}
-\caption{Wammu}
-\label{wammushot}
+\begin{center}
+\includegraphics[width=13cm]{images/wammu-sms}
+\end{center}
+\caption{Editace zprávy ve Wammu}
+\label{wammu-sms}
 \end{figure}
+
+Editor zpráv, musí umo¾òovat skládání zpráv z~rùzných èástí, tak aby výsledkem
+mohly být napøíklad EMS zprávy. Kromì základních ovládacích prvkù obsahuje
+okno editoru tøi èásti - nalevo seznam aktuálních èástí zprávy, napravo seznam
+v¹ech dostupných èástí (respektive tìch, pro které je implementována editace)
+a dole vlastní editace vybrané aktuální èásti. Toto uspoøádání umo¾òuje snadno
+skládat zprávy z~mnoha èástí jako obrázky, melodie a podobnì. Na obrázku
+\ref{wammu-sms} je vidìt, jak mù¾e editace zprávy vypadat.
+
+
