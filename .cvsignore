@@ -1,0 +1,16 @@
+*~
+*.dvi
+*.bak
+*.aux
+*.bbl
+*.blg
+*.log
+*.toc
+*.lof
+*.lot
+*.idx
+*.ps
+*.ilg
+*.pdf
+*.out
+index.tex

@@ -16,7 +16,7 @@
 \fi
 
 \ifpdf
-    \def \urllink #1 {\pdfstartlink attr{ /Border [0 0 0]} user{/Subtype /Link /A << /Type /Action /S /URI /URI (#2) >>}\Blue#1\Black\pdfendlink}
+    \def \urllink #1 {\pdfstartlink attr{ /Border [0 0 0]} user{/Subtype /Link /A << /Type /Action /S /URI /URI (#1) >>}\Blue#1\Black\pdfendlink}
 \else
     \def \urllink #1 {{\tt #1}}
 \fi
