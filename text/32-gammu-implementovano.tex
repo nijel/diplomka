@@ -10,7 +10,7 @@ funkcí) a podílel jsem se na vylep¹ení vnitøní struktury projektu, aby bylo
 sna¾¹í pøidávat podporu pro dal¹í telefony a aby bylo rozhraní pokud mo¾no
 podobné pro podobné typy akcí. Nebudu zde popisovat v¹echny zmìny, podrobnìj¹í
 informace mohou být získány z~changelogu projektu na
-\urllink{http://www.cihar.com/gammu/zips/gammu/changelog}.
+\urllink{\changelogurl}.
 
 \subsection{Modul pro telefony Alcatel}
 
@@ -24,10 +24,13 @@ zpráv zaji¹»ujících komunikaci, bylo nutné zajistit dùkladné oddìlení tìchto
 
 Do protokolu umo¾òujícím práci s~daty v telefonu je mo¾né se pøepnout pomocí
 AT pøíkazu \atcmd{AT+CPROT}. Poté ji¾ probíhá komunikace pomocí paketù, které
-jsou v¾dy po pøijetí potvrzovány. Pakety jsou èíslovány modulo $61$ ($0x3d$) a
-jsou zabezpeèeny kontrolním souètem (XOR v¹ech bytù paketu). Ka¾dý paket
-zaèíná bytem $126$ ($0x7e$). Pro zaèátek a konec pøenosu jsou vyhrazeny
-speciální pakety.
+jsou v¾dy po pøijetí potvrzovány. 
+
+Pakety jsou èíslovány modulo $61$ ($0x3d$) a jsou zabezpeèeny kontrolním
+souètem (XOR v¹ech bytù paketu). Ka¾dý paket zaèíná bytem $126$ ($0x7e$). Po
+odeslání paketu jak telefon tak poèítaè èeká na potrvzení a teprve potom
+komunikace pokraèuje. Potvrzení je zvlá¹tní typ paketu, stejnì tak jsou
+speciální typy pro signalizaci zaèátku a konce pøenosu.
 
 \subsubsection{Funkce protokolu}
 
@@ -42,3 +45,27 @@ Vlastní komunikace ji¾ pak spoèívá jen v~sestavení dat a následné dekódování.
 Proto¾e tyto telefony umo¾òují jak komunikaci pomocí AT pøíkazù i pomocí
 vlastního protokolu, je nutné automaticky øe¹it pøepínání tìchto re¾imù a
 pøípadnì pou¾ít funkce AT modulu, pokud je to mo¾né.
+
+Telefon v~binárním re¾imu zpøístupòuje kontakty, kalendáø a úkoly. Práce se
+v¹emi tìmito daty je identická, li¹í se jen v~mapování údajù do interních
+polí. Komunikace se mù¾e nacházet v~nìkolika stavech:
+
+\begin{itemize}
+\item attached (pøipojeno) -- je navázáno spojení, ale je¹tì nebyl vybrán typ
+      dat, se kterými chceme pracovat
+\item session (sezení) -- ji¾ je vybrán typ dat (kontakty/kalendáø/úkoly), se
+      kterými chceme pracovat
+\item edit (upravování) -- je upravován nìjaký záznam. po editaci je potøeba
+      zaznamenat (commit) data do telefonu, jinak nejsou ulo¾ena
+\end{itemize}
+
+\subsection{Modul pro AT pøíkazy}
+
+Kromì mnoha drobných oprav nutných pro funkci jednotlivých telefonù, jsem
+napsal i nìkolik vìt¹ích zmìn v~tomto modulu:
+
+\begin{itemize}
+\item zpracovávání roz¹íøených chybových hlá¹ek od telefonu (CMS a CME chyby)
+\item podpora pro pøidávání nových kontaktù
+\item práce s~rùznými pamì»mi pro textové zprávy
+\end{itemize}

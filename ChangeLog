@@ -2,6 +2,21 @@
 # arch-tag: automatic-ChangeLog--michal@cihar.com--2003-main/diplomka--main--1.0
 #
 
+2004-01-07 22:04:20 GMT	Michal Cihar <michal@cihar.com>	patch-9
+
+    Summary:
+      more description of alcatel communication
+    Revision:
+      diplomka--main--1.0--patch-9
+
+    more description of alcatel communication
+    
+
+    modified files:
+     ChangeLog settings/02-info.tex text/10-intro.tex
+     text/31-gammu-struktura.tex text/32-gammu-implementovano.tex
+
+
 2004-01-07 21:38:43 GMT	Michal Cihar <michal@cihar.com>	patch-8
 
     Summary:
