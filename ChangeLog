@@ -2,6 +2,20 @@
 # arch-tag: automatic-ChangeLog--michal@cihar.com--2003-main/diplomka--main--1.0
 #
 
+2004-01-04 13:22:30 GMT	Michal Cihar <michal@cihar.com>	patch-6
+
+    Summary:
+      python-gammu description updated
+    Revision:
+      diplomka--main--1.0--patch-6
+
+    python-gammu description updated
+    
+
+    modified files:
+     ChangeLog diplomka.tex text/43-python-gammu.tex
+
+
 2004-01-04 13:15:52 GMT	Michal Cihar <michal@cihar.com>	patch-5
 
     Summary:
