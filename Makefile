@@ -62,21 +62,21 @@ tmp/diplomka.pdf.aux tmp/diplomka.pdf.idx: $(TEXFILES) $(EPSPDFFILES)
 	@mv -f tmp/diplomka.aux tmp/diplomka.pdf.aux
 	@mv -f tmp/diplomka.idx tmp/diplomka.pdf.idx
 
-tmp/diplomka.pdf.bbl: tmp/diplomka.pdf.aux literatura.bib
+tmp/diplomka.pdf.bbl: tmp/diplomka.pdf.aux literatura.bib literatura.bst
 	@echo "Running bibtex (pdf)"
-	@$(BIBTEX) tmp/diplomka.pdf.aux > /dev/null 2>&1 < /dev/null || ( cat tmp/diplomka.blg; exit 2)
+	@$(BIBTEX) tmp/diplomka.pdf.aux > /dev/null 2>&1 < /dev/null || ( cat tmp/diplomka.pdf.blg; exit 2)
 
-tmp/diplomka.dvi.bbl: tmp/diplomka.dvi.aux literatura.bib
+tmp/diplomka.dvi.bbl: tmp/diplomka.dvi.aux literatura.bib literatura.bst
 	@echo "Running bibtex (dvi)"
-	@$(BIBTEX) tmp/diplomka.dvi.aux > /dev/null 2>&1 < /dev/null || ( cat tmp/diplomka.blg; exit 2)
+	@$(BIBTEX) tmp/diplomka.dvi.aux > /dev/null 2>&1 < /dev/null || ( cat tmp/diplomka.dvi.blg; exit 2)
 
-tmp/index.pdf.tex: tmp/diplomka.pdf.idx
+tmp/index.pdf.tex: tmp/diplomka.pdf.idx misc/index.sty
 	@echo "Running makeindex (pdf)"
-	@$(MAKEINDEX) -s misc/index.sty tmp/diplomka.pdf.idx -o tmp/index.pdf.tex > /dev/null 2>&1 < /dev/null || ( cat tmp/diplomka.ilg; exit 3)
+	@$(MAKEINDEX) -s misc/index.sty tmp/diplomka.pdf.idx -o tmp/index.pdf.tex > /dev/null 2>&1 < /dev/null || ( cat tmp/diplomka.pdf.ilg; exit 3)
 
-tmp/index.dvi.tex: tmp/diplomka.dvi.idx
+tmp/index.dvi.tex: tmp/diplomka.dvi.idx misc/index.sty
 	@echo "Running makeindex (dvi)"
-	@$(MAKEINDEX) -s misc/index.sty tmp/diplomka.dvi.idx -o tmp/index.dvi.tex > /dev/null 2>&1 < /dev/null || ( cat tmp/diplomka.ilg; exit 3)
+	@$(MAKEINDEX) -s misc/index.sty tmp/diplomka.dvi.idx -o tmp/index.dvi.tex > /dev/null 2>&1 < /dev/null || ( cat tmp/diplomka.dvi.ilg; exit 3)
 
 diplomka.dvi: tmp/diplomka.dvi
 	@cp tmp/diplomka.dvi diplomka.dvi
