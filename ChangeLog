@@ -2,6 +2,20 @@
 # arch-tag: automatic-ChangeLog--michal@cihar.com--2003-main/diplomka--main--1.0
 #
 
+2004-01-11 16:12:01 GMT	Michal Cihar <michal@cihar.com>	patch-33
+
+    Summary:
+      why no synchro
+    Revision:
+      diplomka--main--1.0--patch-33
+
+    why no synchro
+    
+
+    modified files:
+     ChangeLog text/50-syncho.tex
+
+
 2004-01-11 13:31:10 GMT	Michal Cihar <michal@cihar.com>	patch-32
 
     Summary:
