@@ -21,8 +21,9 @@ naznaèeny na obrázku \ref{gammustruct}.
 Jednotlivým èástem se je¹tì budu vìnovat podrobnìji dále. Kromì toho je¹tì do
 komunikace mohou zasahovat u¾ivatelem (respektive aplikací) definované funkce,
 které umo¾òují jednak reagovat na asynchronní události zpùsebené napøíklad
-pøijetím zprávy, hovorem a podobì, ale také pøípadnì v~aplikaèní vrstvì pøímo
-komunikovat s~telefonem, napøíklad prostøednictvím \name{AT} pøíkazù.
+pøijetím zprávy, hovorem a podobì, ale také pøípadnì umo¾òuje v~aplikaèní
+vrstvì pøímo komunikovat s~telefonem, napøíklad prostøednictvím \name{AT}
+pøíkazù.
 
 Dal¹í èástí \name{Gammu} je èást nazvaná slu¾by. Jedná se o~funkce, které
 zaji¹»ují práci s~rùznými typy dat (napø. dekódování \abbrev{SMS} zpráv,
@@ -47,11 +48,11 @@ Tento modul má na starosti pøijímání a odesílání zpráv. Odesílání se obvykle
 sestává z~doplnìní hlavièek a kontrolních souètù, pøijímání pak v~kontrole
 tìchto dodateèných dat a jejich odstranìní pro vy¹¹í vrstvu.
 
-Implementované jsou tyto protokoly: 
+Implementovány jsou tyto protokoly: 
 
 \begin{description}
 \item [AT] {je standardní komunikace s~telefony a modemy definovaná
-      \abbrev{ETSI} a \abbrev{ITU}}
+      normami \abbrev{ETSI} a \abbrev{ITU}}
 \item [OBEX] {je standardizovaný protokol pro pøenos souborù, pou¾ívá se
       pøedev¹ím ve spojení s~\abbrev{IrDA} nebo \name{Bluetooth}, ale nìkteøí
       výrobci jeho modifikaci pou¾ívají i na sériovém pøipojení}
@@ -80,7 +81,7 @@ jednotlivých modulù je uveden dále.
 \subsubsection{Alcatel}
 \index{Gammu!modul telefonu!Alcatel}
 
-Tento modul implementuje komunikaci s~novìj¹ími telfony \name{Alcatel}
+Tento modul implementuje komunikaci s~novìj¹ími telefony \name{Alcatel}
 (konkrétnì se jedná o~modely BE5, BF5 a BH4). Tyto telefony komunikují pomocí
 \name{AT} pøíkazù a speciálním \name{AT} pøíkazem se dají pøepnout do jiného
 komunikaèního re¾imu, ve kterém je mo¾né pøistupovat k~datùm (telefonní
@@ -116,7 +117,7 @@ slo¾kami v~telefonu.
 \subsubsection{Symbian}
 \index{Gammu!modul telefonu!Symbian}
 
-Tento modul v~souèasné dobì neobdahuje je¹tì ¾ádnou funkcionalitu, ale
+Tento modul v~souèasné dobì neobsahuje je¹tì ¾ádnou funkcionalitu, ale
 v~budoucnosti by mìl podporovat zaøízení postavená na operaèním systému
 \name{Symbian}.
 

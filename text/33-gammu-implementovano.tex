@@ -15,10 +15,10 @@ informace mohou být získány z~changelogu projektu na
 \subsection{Modul pro telefony Alcatel}
 
 Tento modul vychází z~mého pøedchozího projektu pro komunikaci s~telefony --
-KAlcatel (viz. \urllink{\kalcatelurl}), respektive knihovna alcasync (dostupná
-na stejné adrese). Z~dùvodu mo¾nosti oddìlení vrstvy protokolu od vlastních
-zpráv zaji¹»ujících komunikaci, bylo nutné zajistit dùkladné oddìlení tìchto
-èástí, èím¾ se zdrojový kód také znaènì zpøehlednil.
+\name{KAlcatel} (viz. \urllink{\kalcatelurl}), respektive knihovna
+\name{alcasync} (dostupná na stejné adrese). Z~dùvodu mo¾nosti oddìlení vrstvy
+protokolu od vlastních zpráv zaji¹»ujících komunikaci, bylo nutné zajistit
+dùkladné oddìlení tìchto èástí, èím¾ se zdrojový kód také znaènì zpøehlednil.
 
 \subsubsection{Protokol}
 
@@ -94,6 +94,6 @@ pøi komunikaci pomocí AT pøíkazù mohou nastat rùzné: jednak nespecifikovaná
 chyba -- \code{ERROR} a dále pak \code{CME ERROR} a \code{CMS ERROR}. Obì tyto
 chyby popisují i co je její pøíèinou a to buïto v~numerické nebo textové
 podobì, v~závislosti na nastavení telefonu a jeho vlastnostech. Jak textové
-tak numerické chyby jsou správnì rozpoznány a nahlá¹eny u¾ivateli. \code{CMS}
+tak i numerické chyby jsou správnì rozpoznány a nahlá¹eny u¾ivateli. \code{CMS}
 chyby se týkají práce z~textovými zprávami, \code{CME} obecnì telefonu nebo
 komunikace se sítí.

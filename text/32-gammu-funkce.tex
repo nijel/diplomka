@@ -5,7 +5,7 @@
 
 Základní funkce komunikující s~telefonem se dají rozdìlit do nìkolika èástí,
 dùle¾itìj¹í funkce jsou uvedeny v~následujících kapitolách. Kompletní pøehled,
-vèetnì popisu parametù, je v~dokumentaci projeku.
+vèetnì popisu parametù, je v~dokumentaci projektu.
 
 \subsection{Informace o~telefonu}
 
@@ -16,7 +16,7 @@ které je pøihlá¹en.
 \item   [GetManufacturer]       {Výrobce telefonu}
 \item   [GetModel]              {Model telefonu}
 \item   [GetFirmware]           {Firware telefonu}
-\item   [GetIMEI]               {IMEI pøípadnì sériové èislo telefonu}
+\item   [GetIMEI]               {IMEI pøípadnì sériové èíslo telefonu}
 \item   [GetOriginalIMEI]       {Pùvodní IMEI telefonu}
 \item   [GetNetworkInfo]        {Informace o~síti}
 \item   [GetManufactureMonth]   {Mìsíc výroby}
@@ -25,7 +25,7 @@ které je pøihlá¹en.
 \item   [GetPPM]                {Informace o~Post Programmable Memory (dostupné u~telefonù \name{Nokia}. Tato pamì» obsahuje napøíklad informace o~nainstalovaných jazycích)}
 \item   [GetSecurityStatus]     {Zjistí jestli telefon oèekává zadání PIN/PUK/\dots kódu}
 \item   [GetDisplayStatus]      {Stav displeje}
-\item   [GetSIMIMSI]            {IMSI SIM karty}
+\item   [GetSIMIMSI]            {IMSI (\eng{International Mobile Subscriber Identify}) SIM karty}
 \item   [GetBatteryCharge]      {Nabití baterie a informace o~zdroje napájení}
 \item   [GetSignalQuality]      {Kvalita signálu}
 \end{description}
@@ -176,7 +176,7 @@ dal¹ího obsahu, který mù¾e být ve zprávách posílán -- napøíklad \abbrev{EMS} a
 \item   [Reset]                 {Reset telefonu}
 \end{description}
 
-\subsection{Notifikace o~událostech}
+\subsection{Notifikace událostí}
 
 \begin{description}
 \item   [SetIncomingSMS]        {Nastaví notifikaci pøíchozích zpráv}
@@ -188,15 +188,16 @@ dal¹ího obsahu, který mù¾e být ve zprávách posílán -- napøíklad \abbrev{EMS} a
 \subsection{Dal¹í poskytované funkce}
 
 Kromì vlastní komunikace s~telefony Gammu je¹tì nabízí dal¹í funkce pro práci
-s~daty pøeètenými z~telefonu. Nejvýraznéj¹í je práce s~textovými zprávami a
-zálohování, které budou posány samostatnì. Kromì nich je zde je¹tì:
+s~daty pøeètenými z~telefonu. Nejvýraznìj¹í je práce s~textovými zprávami a
+zálohování, které budou posány samostatnì. Kromì toho je je¹tì obsa¾ena
+podpora pro:
 
 \begin{itemize}
-\item podpora pro konfiguraèní soubory
-\item úpravy a konverze obrýzkù (napøíklad loga)
-\item úpravy a koncerze melodií 
+\item konfiguraèní soubory
+\item úpravu a konverzi obrázkù (napøíklad loga)
+\item úpravu a koncerzi melodií 
 \item zji¹tìní názvu sítì a zemì ve které se nachází
-\item konverze iterních dat pro jednotlivé polo¾ky (kontakty, kalendáø a
+\item konverzi interních dat pro jednotlivé polo¾ky (kontakty, kalendáø a
       úkoly) na standardní formáty pou¾ívané napøíklad v~PIM aplikacích -
       vCard, vCalendar a vTodo
 \end{itemize}
@@ -217,7 +218,7 @@ dryhù zpráv:
 \item ¹ablony zpráv pro telefony \name{Alcatel}
 \end{itemize}
 
-Podporováno je jak dekódování tìchto zpráv tak jejich vytváøení.
+Podporováno je jak dekódování tìchto zpráv, tak jejich vytváøení.
 
 \subsubsection{Melodie}
 
