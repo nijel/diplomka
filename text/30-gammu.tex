@@ -1,5 +1,6 @@
 % Gammu
 % $Id$
+% vim: tw=78:
 
 \chapter{Popis Gammu}
 \index{GNU All Phone Management Utilities (Gammu)}
@@ -34,6 +35,9 @@ zaøízení, napøíklad pøi pøíchozím hovoru. Kromì zde uvedených èástí je¹tì
 projekt obsahuje èást zvanou slu¾by, která obsahuje struktury a funkce pro
 práci s~vlastními daty (kontakty, SMS zprávy, kalendáø, \dots).
 
+Informace o~implementovaných modulech mohou být zastaralé, proto¾e program se
+    stále vyvíjí, popisována je verze \gammuchecked.
+
 \subsection{Modul zaøízení}
 \index{Gammu!modul zaøízení}
 
@@ -58,6 +62,35 @@ Na této úrovni jsou ji¾ nadefinovány funkce zajímavé pro u¾ivatele, tedy
 vlastní práce s~telefonem. Ka¾dý modul implementuje pouze tu èást funkcí,
 které daný telefon podporuje. Telefonù je podporováno mnoho: vìt¹ina telefonù
 Nokia, nìkteré typy Alcetelù a telefony podporující AT pøíkazy nebo pøenos
-pomocí protokolu OBEX.
+pomocí protokolu OBEX. Popis jednotlivých modulù je uveden dále.
 
-\subsection{}
+\subsubsection{Alcatel}
+\index{Gammu!modul telefonu!Alcatel}
+
+Tento modul implementuje komunikaci s~novìj¹ími telfony Alcatel (konkrétnì se
+jedná o~modely BE5 a BF5). Tyto telefony komunikují pomocí AT pøíkazù a
+speciálním AT pøíkazem se dají pøepnout do jiného komunikaèního re¾imu, ve
+kterém je mo¾né pøistupovat k~datùm (telefonní seznam, kalendáø a úkoly)
+ulo¾eným v~telefonu. Modul proto pro mnoho funkcí pou¾ívá funkce definované
+pro AT telefony (modul je popsán dále).
+
+\subsubsection{AT}
+\index{Gammu!modul telefonu!AT}
+\label{ATmodul}
+
+Komunikaci pomocí standardních AT pøíkazù zaji¹»uje tento modul. Kromì pøíkazù
+definovaných v~normách ETSI, podporuje i roz¹íøení nìkterých výrobcù,
+pøedev¹ím Siemens.
+
+\subsubsection{Nokia}
+\index{Gammu!modul telefonu!Nokia}
+
+Toto je nejstar¹í modul a také obsahuje nevíce funkcí. Podporována je celá
+øada telefonù (seznam je uveden v~souboru \filename{readme.txt}).
+
+\subsubsection{OBEX}
+\index{Gammu!modul telefonu!OBEX}
+
+Umo¾òuje pracovat s~telefony, které obsah pamìti zpøístupòují pomocí protokolu
+OBEX. Pomocí tohoto modulu je tedy mo¾né jen pracovat se soubory a slo¾kami
+v~telefonu.
