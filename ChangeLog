@@ -2,6 +2,20 @@
 # arch-tag: automatic-ChangeLog--michal@cihar.com--2003-main/diplomka--main--1.0
 #
 
+2004-01-17 16:47:23 GMT	Michal Cihar <michal@cihar.com>	patch-54
+
+    Summary:
+      changed kandy url
+    Revision:
+      diplomka--main--1.0--patch-54
+
+    changed kandy url
+    
+
+    modified files:
+     ChangeLog text/20-existing.tex
+
+
 2004-01-17 16:40:33 GMT	Michal Cihar <michal@cihar.com>	patch-53
 
     Summary:
