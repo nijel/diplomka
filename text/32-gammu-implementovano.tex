@@ -6,3 +6,24 @@
 
 \section{Implementované funkce}
 
+V~tomto projektu jsem v~rámci diplomové práce implementoval pøedev¹ím modul
+pro telefony Alcatel, vylep¹il modul pro AT telefony a podílel jsem se na
+vylep¹ení vnitøní struktury projektu, aby bylo sna¾¹í pøidávat podporu pro
+dal¹í telefony.
+
+\subsection{Modul pro telefony Alcatel}
+
+Tento modul vychází z~mého pøedchozího projektu pro komunikaci s~telefony --
+KAlcatel (viz. \urllink{\kalcatelurl}), respektive knihovna alcasync (dostupná
+na stejné adrese). Z~dùvodu mo¾nosti oddìlení vrstvy protokolu od vlastních
+zpráv zaji¹»ujících komunikaci, bylo nutné zajistit dùkladné oddìlení tìchto
+èástí, èím¾ se zdrojový kód také znaènì zpøehlednil.
+
+\subsubsection{Protokol}
+
+Do protokolu umo¾òujícím práci s~daty v telefonu je mo¾né se pøepnout pomocí
+AT pøíkazu \atcmd{AT+CPROT}. Poté ji¾ probíhá komunikace pomocí paketù, které
+jsou v¾dy po pøijetí potvrzovány. Pakety jsou èíslovány modulo $61$ ($0x3d$) a
+jsou zabezpeèeny kontrolním souètem (XOR v¹ech bytù paketu). Ka¾dý paket
+zaèíná bytem $126$ ($0x7e$). Pro zaèátek a konec pøenosu jsou vyhrazeny
+speciální pakety.
