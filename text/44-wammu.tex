@@ -92,3 +92,21 @@ v¹ech dostupných èástí (respektive tìch, pro které je implementována editace)
 a dole vlastní editace vybrané aktuální èásti. Toto uspoøádání umo¾òuje snadno
 skládat zprávy z~mnoha èástí jako obrázky, melodie a podobnì. Na obrázku
 \ref{wammu-sms} je vidìt, jak mù¾e editace zprávy vypadat.
+
+V~souèasné dobì je mo¾né upravovat textové zprávy vèetnì formátování a
+pøeddefinované animace a melodie. Polo¾ky, které nemohou být upravovány, v¹ak
+lze bez problémù nezmìnìné pøeposlat.
+
+\subsubsection{Zobrazení zpráv}
+
+Velký dùraz jsem kladl na práci se zprávami, proto¾e to je jedna z~nejvíce
+pou¾ívaných slu¾eb na mobilních telefonech. Kromì ji¾ popsaného modulárního
+editoru je dùle¾ité i jejich zobrazení. Díky pou¾ité komponentì \code{wxHTML}
+se velmi snadno mìní formátování textu. Kromì toho je mo¾né zobrazit i obrázky
+a animace (jak je vidìt na obrázku \ref{wammushot}) a na po¾ádání pøehrát
+melodie.
+
+Pøehrávání melodií je øe¹eno konverzí do \code{midi} a poté spu¹tením
+externího pøehrávaèe. V~souèasné dobì je pou¾ito \code{timidity}, co¾ je
+program pro konverzi \code{midi} na \code{wav} a pøehrávaè (viz
+\urllink{http://www.goice.co.jp/member/mo/timidity/}).
