@@ -3,8 +3,21 @@
 
 \section{Programovací jazyk}
 
-Vybraná knihovna wxWindows umo¾òuje programování v~C++ nebo Pythonu. Já jsem
-zvolil Python, proto¾e mi vývoj aplikací v~nìm pøipadá sna¾¹í (napøíklad
-odpadá mnohdy zdlouhavá kompilace). To ale znamenalo vytvoøit rozhraní mezí
-Gammu a Pythonem. Toto rozhraní jsem nazval \name{python-gammu} a je popsané
-v~následující kapitole.
+Vybraná knihovna wxWindows umo¾òuje programování v~C++, Pythonu nebo Perl.
+Proto¾e nemám témìø ¾ádné zku¹enosti s~Perlem, tak jsem jeho pou¾ití ani
+neuva¾oval. Výhodou C++ je o~trochu rychlej¹í bìh aplikací a odpadá nutnost
+instalovat interpret pythona. Vývoj v~Pythonu je naopak rychlej¹í, proto¾e
+jednak odpadá mnohdy zdlouhavá kompilace a díky garbage collectoru se èlovìk
+nemusí starat o~uvolòování objektù, ty jsou automaticky uvolnìny, jakmile
+nejsou nikde pou¾ívány.
+
+Já jsem zvolil Python, proto¾e výhody které to pøiná¹í, pøevý¹í nevýhody.
+Instalace interpretu na systém Linux není obvykle nutná, proto¾e naprostá
+vìt¹ina souèasných distribucí Python obsahuje v~základní instalaci, na
+Microsoft Windows je potøeba Python instalovat, ale to lze obejít slouèením
+v¹ech potøebných modulù, kódy a interpreteru do jednoho spustitelného souboru,
+tak¾e u¾ivatel instaluje jen jeden program.
+
+Aby bylo mo¾né komunikovat s~\name{Gammu} z~\name{Pythonu}, bylo nutné
+vytvoøit mezi nimi rozhraní. Toto rozhraní jsem nazval \name{python-gammu} a
+je popsané v~následující kapitole.

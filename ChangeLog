@@ -2,6 +2,20 @@
 # arch-tag: automatic-ChangeLog--michal@cihar.com--2003-main/diplomka--main--1.0
 #
 
+2004-01-08 13:20:32 GMT	Michal Cihar <michal@cihar.com>	patch-12
+
+    Summary:
+      improved wxWindows description, more about language choice
+    Revision:
+      diplomka--main--1.0--patch-12
+
+    improved wxWindows description, more about language choice
+    
+
+    modified files:
+     ChangeLog text/41-toolkit.tex text/42-jazyk.tex
+
+
 2004-01-08 13:01:58 GMT	Michal Cihar <michal@cihar.com>	patch-11
 
     Summary:
