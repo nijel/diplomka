@@ -1,0 +1,258 @@
+% Gammu - funkce
+% vim: tw=78:
+
+\section{Funkce Gammu}
+
+Základní funkce komunikující s~telefonem se dají rozdìlit do nìkolika èástí,
+dùle¾itìj¹í funkce jsou uvedeny v~následujících kapitolách. Kompletní pøehled,
+vèetnì popisu parametù, je v~dokumentaci projeku.
+
+\subsection{Informace o~telefonu}
+
+Umo¾òují získat informace o~telefonu, jeho stavu a o síti, do
+které je pøihlá¹en.
+
+\begin{description}
+\item   [GetManufacturer]       {Výrobce telefonu}
+\item   [GetModel]              {Model telefonu}
+\item   [GetFirmware]           {Firware telefonu}
+\item   [GetIMEI]               {IMEI pøípadnì sériové èislo telefonu}
+\item   [GetOriginalIMEI]       {Pùvodní IMEI telefonu}
+\item   [GetNetworkInfo]        {Informace o~síti}
+\item   [GetManufactureMonth]   {Mìsíc výroby}
+\item   [GetProductCode]        {Kód produktu}
+\item   [GetHardware]           {Informace o~hardware}
+\item   [GetPPM]                {Informace o~Post Programmable Memory (dostupné u~telefonù \name{Nokia}. Tato pamì» obsahuje napøíklad informace o~nainstalovaných jazycích)}
+\item   [GetSecurityStatus]     {Zjistí jestli telefon oèekává zadání PIN/PUK/\dots kódu}
+\item   [GetDisplayStatus]      {Stav displeje}
+\item   [GetSIMIMSI]            {IMSI SIM karty}
+\item   [GetBatteryCharge]      {Nabití baterie a informace o~zdroje napájení}
+\item   [GetSignalQuality]      {Kvalita signálu}
+\end{description}
+
+\subsection{Nastavení telefonu}
+
+\begin{description}
+\item   [GetDateTime]           {Pøeète hodiny}
+\item   [SetDateTime]           {Nastaví hodiny}
+\item   [GetAlarm]              {Pøeète budík}
+\item   [SetAlarm]              {Nastaví budík}
+\item   [GetSMSC]               {Pøeète støedisko SMS zpráv}
+\item   [GetSMSC]               {Nastaví støedisko SMS zpráv}
+\item   [GetWAPSettings]        {Pøeète Nastavení WAPu}
+\item   [SetWAPSettings]        {Zmìní nastavení WAPu}
+\item   [GetProfile]            {Pøeète profil voleb}
+\item   [SetProfile]            {Nastaví profil voleb}
+\item   [GetSpeedDial]          {Pøeète rychlé vytáèení}
+\item   [SetSpeedDial]          {Nastaví rychlé vytáèení}
+\item   [ResetPhoneSettings]    {Obnoví pùvodní nastavení telefonu}
+\item   [SetAutoNetworkLogin]   {Zapne automatické pøihla¹ování do sítì}
+\item   [GetMMSSettings]        {Pøeète nastavení MMS}
+\item   [SetMMSSettings]        {Zmìní nastavení MMS}
+\item   [GetCallDivert]         {Pøeète pøesmìrování hovorù}
+\item   [SetCallDivert]         {Nastaví pøesmìrování hovorù}
+\item   [CancelAllDiverts]      {Zru¹í v¹echna pøesmìrování}
+\item   [GetGPRSAccessPoint]    {Zjistí pøístupový bod GPRS}
+\item   [SetGPRSAccessPoint]    {Nastaví pøístupový bod GPRS}
+\item   [GetLocale]             {Pøeète nastavení jazyku}
+\item   [SetLocale]             {Zmìní nastavení jazyku}
+\item   [GetCalendarSettings]   {Pøeète nastavení kalendáøe}
+\item   [SetCalendarSettings]   {Zmìní nastavení kalendáøe}
+\end{description}
+
+\subsection{Kontakty a hovory}
+
+Proto¾e kontakty a hovory jsou z~pohledu telefonu øe¹eny stejnì, tak k~nim
+i~\name{Gammu} pøistupuje stejnì a souhrnì jsou nazývány \code{Memory}.
+Proto¾e èeský pøeklad mi nepøipadá ekvivaletní, mluvím dále o~kontaktech, ale
+myslím tím oba dva druhy polo¾ek.
+
+\begin{description}
+\item   [AddMemory]             {Pøidání kontaktu}
+\item   [SetMemory]             {Zmìna kontaktu}
+\item   [DeleteMemory]          {Vymazání kontaktu}
+\item   [DeleteAllMemory]       {Vymazání v¹ech kontaktù z~dané pamìti}
+\item   [GetMemory]             {Pøeètení jednoho kontaktu}
+\item   [GetNextMemory]         {Pøeètení dal¹ího kontaktu, tako funkce je optimalizována pro ètení celého seznamu}
+\item   [GetMemoryStatus]       {Informace o~stavu pamìti -- poèet ulo¾ených kontaktù}
+\item   [AddCategory]           {Pøidání kategorie kontaktù}
+\item   [GetCategory]           {Pøeètení názvu kategorie kontaktù}
+\item   [GetCategoryStatus]     {Zji¹tìní poètu kategorií kontaktù}
+\end{description}
+
+\subsection{Zprávy}
+
+Úmyslnì zde není pou¾it název textové zprávy, proto¾e podporováno je i mnoho
+dal¹ího obsahu, který mù¾e být ve zprávách posílán -- napøíklad \abbrev{EMS} a
+\name{Smart Messaging}.
+
+\begin{description}
+\item   [AddSMS]                {Pøidání zprávy}
+\item   [SetSMS]                {Zmìna zprávy}
+\item   [DeleteSMS]             {Vymazání zprávy}
+\item   [DeleteAllSMS]          {Vymazání v¹ech zpráv z~dané slo¾ky}
+\item   [GetSMS]                {Pøeètení jedné zprávy}
+\item   [GetNextSMS]            {Pøeètení dal¹í zprávy, tako funkce je optimalizována pro ètení v¹ech zpráv}
+\item   [GetSMSStatus]          {Informace o~poètu zpráv}
+\item   [AddSMSFolder]          {Pøidáni slo¾ky na zprávy}
+\item   [GetSMSFolders]         {Pøeètení slo¾ek na zprávy}
+\item   [DeleteSMSFolder]       {Vymazání slo¾ky na zprávy}
+\end{description}
+
+\subsection{Úkoly}
+
+\begin{description}
+\item   [AddToDo]               {Pøidání úkolu}
+\item   [SetToDo]               {Zmìna úkolu}
+\item   [DeleteToDo]            {Vymazání úkolu}
+\item   [DeleteAllToDo]         {Vymazání v¹ech úkolù}
+\item   [GetToDo]               {Pøeètení jednoho úkolu}
+\item   [GetNextToDo]           {Pøeètení dal¹ího úkolu, tako funkce je optimalizována pro ètení v¹ech úkolù}
+\item   [GetToDoStatus]         {Informace o~poètu úkolù}
+
+\item   [AddCategory]           {Pøidání kategorie úkolù}
+\item   [GetCategory]           {Pøeètení názvu kategorie úkolù}
+\item   [GetCategoryStatus]     {Zji¹tìní poètu kategorií úkolù}
+\end{description}
+
+\subsection{Kalendáø}
+
+\begin{description}
+\item   [AddCalendar]           {Pøidání události}
+\item   [SetCalendar]           {Zmìna události}
+\item   [DeleteCalendar]        {Vymazání události}
+\item   [DeleteAllCalendar]     {Vymazání v¹ech událostí}
+\item   [GetCalendar]           {Pøeètení jednudálosti}
+\item   [GetNextCalendar]       {Pøeètení dal¹ího události, tako funkce je optimalizována pro ètení celého kalendáøe}
+\item   [GetCalendarStatus]     {Informace o~poètu událostí}
+\end{description}
+
+\subsection{Dal¹í data v~telefonu}
+
+\begin{description}
+
+\item   [GetRingtonesInfo]      {Informace o~vyzvánìních}
+\item   [DeleteUserRingtones]   {Vymazání u¾ivatelem definovaných vyzvánìní}
+\item   [GetRingtone]           {Naètení vyzvánení}
+
+\item   [GetWAPBookmark]        {Naètení zálo¾ky pro WAP}
+\item   [SetWAPBookmark]        {Nastavení zálo¾ky pro WAP}
+
+\item   [GetBitmap]             {Naètení obrázku}
+\item   [SetBitmap]             {Nastavení obrázku}
+
+\item   [GetFMStation]          {Pøeètení pøedvolby FM rádia}
+\item   [SetFMStation]          {Nastavení pøedvolby FM rádia}
+\item   [ClearFMStations]       {Vymazání pøedvoleb FM rádia}
+\end{description}
+
+\subsection{Soubory v~telefonu}
+
+\begin{description}
+\item   [GetFileSystemStatus]   {Stav souborového systému}
+\item   [GetNextFileFolder]     {Výpis slo¾ky}
+\item   [GetFilePart]           {Získání (èásti) souboru}
+\item   [AddFilePart]           {Zapsání (èásti) souboru}
+\item   [DeleteFile]            {Smazání souboru}
+\item   [AddFolder]             {Vytvoøení slo¾ky}
+\end{description}
+
+\subsection{Funkce telefonu}
+
+\begin{description}
+\item   [DialVoice]             {Vytoèí èíslo a zahájí hlasový hovor}
+\item   [AnswerCall]            {Zvedne pøíchozí hovor}
+\item   [CancelCall]            {Zru¹í pøíchozí hovor}
+\item   [PressKey]              {Simuluje stisk klávesy}
+\item   [PlayTone]              {Zahraje tón}
+\item   [EnterSecurityCode]     {Zadání bezpeènostního kódu PIN/PUK/\dots}
+\item   [SendDTMF]              {Tónová volba}
+\item   [HoldCall]              {Pøidr¾ení hovoru}
+\item   [UnholdCall]            {Zvednutí pøidr¾eného hovoru}
+\item   [ConferenceCall]        {Konferenèní hovor}
+\item   [SplitCall]             {Rozdìlení hovoru}
+\item   [TransferCall]          {Pøenésení hovoru}
+\item   [SwitchCall]            {Pøepnutí jiného aktivního hovoru}
+\item   [Reset]                 {Reset telefonu}
+\end{description}
+
+\subsection{Notifikace o~událostech}
+
+\begin{description}
+\item   [SetIncomingSMS]        {Nastaví notifikaci pøíchozích zpráv}
+\item   [SetIncomingCB]         {Nastaví notifikaci cell broadcast informací}
+\item   [SetIncomingCall]       {Nastaví notifikaci pøíchozích hovorù}
+\item   [SetIncomingUSSD]       {Nastaví notifikaci dal¹ích pøíchozích slu¾bách}
+\end{description}
+
+\subsection{Dal¹í poskytované funkce}
+
+Kromì vlastní komunikace s~telefony Gammu je¹tì nabízí dal¹í funkce pro práci
+s~daty pøeètenými z~telefonu. Nejvýraznéj¹í je práce s~textovými zprávami a
+zálohování, které budou posány samostatnì. Kromì nich je zde je¹tì:
+
+\begin{itemize}
+\item podpora pro konfiguraèní soubory
+\item úpravy a konverze obrýzkù (napøíklad loga)
+\item úpravy a koncerze melodií 
+\item zji¹tìní názvu sítì a zemì ve které se nachází
+\item konverze iterních dat pro jednotlivé polo¾ky (kontakty, kalendáø a
+      úkoly) na standardní formáty pou¾ívané napøíklad v~PIM aplikacích -
+      vCard, vCalendar a vTodo
+\end{itemize}
+
+\subsubsection{Zprávy}
+
+Zprávy jsou èástí, která si zaslou¾í nejvíce pozornosti. Umo¾òuje toti¾
+pracovat s~mnoha typy zpráv i na telefonech, které s~nimi samy pracovat neumí.
+To je umo¾nìno jednak podporou spojování dlouhých zpráv a také podporou mnoha
+dryhù zpráv:
+
+\begin{itemize}
+\item \abbrev{EMS} -- zprávy mohou obsahovat obrázky, melodie a formátování textu
+\item \name{Smart Messaging} (roz¹íøení telefonù \name{Nokia}) -- profily, obrázky a melodie
+\item nastavení \abbrev{MMS} a \abbrev{WAP} (pro telefony \name{Sony Ericsson} a \name{Nokia})
+\item vCard a vCalendar -- standard pro posílání událostí a kontaktù
+\item \abbrev{MMS} indikátor -- obsahuje \abbrev{URL} odkud má telefon stáhnout \abbrev{MMS} zprávu
+\item ¹ablony zpráv pro telefony \name{Alcatel}
+\end{itemize}
+
+Podporováno je jak dekódování tìchto zpráv tak jejich vytváøení.
+
+\subsubsection{Melodie}
+
+Melodie je mo¾né pøevádìt mezi mnoha formáty podporovanými rùznými telefony,
+ale i exportovat je do souborù pou¾itelných v~poèítaèi - \code{wav} a
+\code{midi}. Dále je mo¾né melodii pøehrát na telefonu, pokud to podporuje.
+
+\subsubsection{Loga}
+
+Loga lze naèíst i ulo¾it do mnoha formátù obrázkù, mimo jiné i do be¾nì
+pou¾ívaného formátu \code{bmp}.
+
+\subsubsection{Zálohování}
+
+Dal¹í dùle¾itou èástí je zálohování. Zálohovat lze jednak do vlastního formátu
+Gammu (stejná struktura jako ini soubory), nebo do nìkolika formátù
+pou¾ívaných v~jiných aplikacích:
+
+\begin{itemize}
+\item vcs -- vCalendar -- formát pou¾ívající mnoho PIM (personal information
+      manager -- zpráva osobních údajù) aplikací pro import/export událostí
+      z~kalendáøe
+\item vcf -- vCard -- formát pou¾ívající mnoho PIM (personal information
+      manager -- zpráva osobních údajù) aplikací pro import/export kontaktù
+\item lmb -- formát pou¾ívající aplikace firmy Nokia
+\item ldif -- formát pou¾ívaný pro kontakty
+\end{itemize}
+
+Do tìchto souborù je mo¾né ukládat i z~nich naèítat údaje a ty pak nahrát do
+telefonu.
+
+\subsection{O¹etøování chyb}
+
+V¹echny funkce komunikující s~telefonem vrací hodnotu \code{GSM\_Error}, která
+urèuje jestli operace probìhla v~poøádku, nebo skonèila s~nìjakou chybou.
+Chyby jsou èlenìny velmi podrobnì (v~souèasné dobì kolem 45 rùzných chyb),
+tak¾e je z~chyby vìt¹inou na první pohled zøejmé, kde nastal problém.
+
