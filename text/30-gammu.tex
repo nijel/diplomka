@@ -1,0 +1,63 @@
+% Gammu
+% $Id$
+
+\chapter{Popis Gammu}
+\index{GNU All Phone Management Utilities (Gammu)}
+\label{gammu}
+
+\draft{$Id$}
+
+V~této èásti popí¹i strukturu Gammu. Na tomto projektu se podílím pouze
+èásteènì, hlavní vývoj obstárává Marcin Wiacek. Já se vìnuji pøedev¹ím modulùm
+telefonù \name{Alcatel}, podpoøe pro operaèní systém \name{Linux} a modulu pro
+komunikaci AT pøíkazy.
+
+\section{Struktura projektu}
+\index{Gammu!struktura}
+
+Hlaví èást projektu tvoøí automat, který definuje rozhraní pro ostatní moduly.
+Tyto moduly se dají rozdìlit do ètyø èástí -- funkce zaøízení, protokolu,
+telefonu a u¾ivatelské funkce. Jak ji¾ bylo uvedeno, komunikace probíhá pøes
+definované rozhraní, tak¾e vy¹¹í vrstvy se nemusejí zajímat o~ni¾¹í, pokud to
+není vynuceno jejich provázaností ve skuteènosti.
+
+\begin{figure}[h]
+Tady bude obrázek...
+%TODO
+%\includegraphics{images/gammu-layers}
+\caption{Struktura Gammu}
+\end{figure}
+
+Tìmto èástem se je¹tì budu vìnovat podrobnìji, kromì u¾ivatelských funkncí,
+které definují u¾ivatelské akce provádìné pøi událostech pøicházejících od
+zaøízení, napøíklad pøi pøíchozím hovoru. Kromì zde uvedených èástí je¹tì
+projekt obsahuje èást zvanou slu¾by, která obsahuje struktury a funkce pro
+práci s~vlastními daty (kontakty, SMS zprávy, kalendáø, \dots).
+
+\subsection{Modul zaøízení}
+\index{Gammu!modul zaøízení}
+
+Modul zaøízení umo¾òuje nízkourovòovou komunikaci prostøednictvím nìjakého
+zaøízení. Umí jen zapsat a pøeèíst posloupnost znakù a nastavit parametry
+zaøízení. V~souèasné dobì jsou implementovány moduly pro sériový port, IrDA a
+Bluetooh.
+
+
+\subsection{Modul protokolu}
+\index{Gammu!modul protokolu}
+
+Tento modul má na starosti pøijímání a odesílání zpráv. Odesílání se obvykle
+sestává z~doplnìní hlavièek a kontrolních souètù, pøijímání pak v~kontrole
+tìchto dodateèných dat a jejich odstranìní. Implementované jsou tyto
+protokoly: AT, OBEX, FBUS2 (Nokia), MBUS2 (Nokia), Phonet (Nokia) a Alcatel.
+
+\subsection{Modul telefonu}
+\index{Gammu!modul telefonu}
+
+Na této úrovni jsou ji¾ nadefinovány funkce zajímavé pro u¾ivatele, tedy
+vlastní práce s~telefonem. Ka¾dý modul implementuje pouze tu èást funkcí,
+které daný telefon podporuje. Telefonù je podporováno mnoho: vìt¹ina telefonù
+Nokia, nìkteré typy Alcetelù a telefony podporující AT pøíkazy nebo pøenos
+pomocí protokolu OBEX.
+
+\subsection{}
