@@ -2,6 +2,20 @@
 # arch-tag: automatic-ChangeLog--michal@cihar.com--2003-main/diplomka--main--1.0
 #
 
+2004-01-10 23:10:42 GMT	Michal Cihar <michal@cihar.com>	patch-28
+
+    Summary:
+      updated API part, added info about ringtones and bitmaps
+    Revision:
+      diplomka--main--1.0--patch-28
+
+    updated API part, added info about ringtones and bitmaps
+    
+
+    modified files:
+     ChangeLog text/10-intro.tex text/31-gammu-struktura.tex
+
+
 2004-01-10 22:30:38 GMT	Michal Cihar <michal@cihar.com>	patch-27
 
     Summary:
