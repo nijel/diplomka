@@ -7,14 +7,64 @@
 \name{python-gammu}. Je napsané za pou¾ítí grafické knihovny \name{wxPython},
 která zaji¹»uje pøenostitelnost na mnoho platforem.
 
-Aktuální verze projektu \name{Wammu} je v¾dy dostupná na internetové
-stránce \urllink{\wammuurl}.
+Aktuální verze \name{Wammu} vèetnì zdrojových kódù a balíèkù pro vybrané
+operaèní systémy je v¾dy dostupná na \urllink{\wammuurl}. Program byl
+uveøejnìm pod licencí \abbrev{GNU} \abbrev{GPL}.
 
 \subsection{Vzhled}
+
+Vzhled aplikace je z~velké èásti pøevzat z~projektu KAlcatel, který je vlastnì
+pøedchùdcem Wammu. Jak KAlcatel vypadá, je vidìt na obrázku
+\ref{kalcatelshot}.  Tento vzhled byl velmi kladnì pøijat u¾ivateli a proto
+jsem se rozhodl pou¾ít velmi podobný i pro Wammu.
+
+Základní struktura je velmi jednoduchá - vlevo je zobrazena stromová struktura
+dostupných typù objektù, vpravo nahoøe jejich výpis a vpravo dole detailní
+zobrazení aktuálnì vybraného objektu.
 
 \begin{figure}[h]
 % Obrázek na ¹íøku stránky
 \includegraphics[width=\textwidth]{images/kalcatel}
 \caption{KAlcatel}
-%\label{gammustruct}
+\label{kalcatelshot}
+\end{figure}
+
+\subsection{Implementace}
+
+Vìt¹ina èástí základního rozhraní má celkem jednoznaènì urèeno jak bude
+implementována (napøíklad strom objektù), u~jiných je naopak mnoho mo¾ností
+jak dosáhnout podobné funkcionality (napøíklad zobrazení a editace objektù).
+Této druhé èásti, tedy \uv{problematiètìj¹í}, rozhraní se zde budu vìnovat
+podrobnìji.
+
+\subsubsection{Zobrazení objektù}
+
+Pro zobrazení objektù je jednak mo¾né pou¾ít kombinaci rùzných statických
+prvkù, které \name{wxPython} nabízí (text, obrázek,...), nebo objekty pøevést
+do nìjakého strukturovaného jazyka, který potom zobrazit ve specializovaném
+prvku. \name{wxPython} pøimo pro tyto úèely nabízí \code{wxHTML}, co¾ je
+jakýsi zjednodu¹ený prohlí¾eè \abbrev{HTML}, do kterého je ale mo¾né pomocí
+speciálních tagù vkládat i dal¹í prvky, napøíklad tlaèítka a podobné.
+
+Mo¾nost pou¾ít \code{wxHTML} mi pøipadala optimální, proto¾e u¾ivatel pak bude
+mít mo¾nost snadno text zkopírovat a pou¾ít ho i v~jiné aplikaci. Bohu¾el text
+z~\code{wxHTML} v~souèasné stabilní verzi \name{wxWindows} (2.4.2.4) kopírovat
+nelze, to bude umo¾òovat a¾ novìj¹í øada (2.5). I pøes tuto drobnou nevýhodu
+jsem \code{wxHTML} pou¾il, proto¾e v~pøípadì pou¾ití samostatných prvkù by
+kopírování bylo je¹tì komplikovanìj¹í.
+
+\subsubsection{Editace kontaktù, úkolù a událostí kalendáøe}
+
+Proto¾e v¹echny tyto objekty jsou reprezentovány podobnými strukturami, tak¾e
+i jejich editace je postavena na jediné tøídì.
+
+\subsubsection{Editace zpráv}
+
+
+
+\begin{figure}[h]
+% Obrázek na ¹íøku stránky
+\includegraphics[width=\textwidth]{images/wammu}
+\caption{Wammu}
+\label{wammushot}
 \end{figure}

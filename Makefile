@@ -9,7 +9,9 @@ EPSPDF=epstopdf
 SHELL=sh
 
 TEXFILES    = $(shell find . -name \*.tex | grep -v '^\./tmp')
-EPSFILES    = $(shell find images -name \*.eps)
+EPSFILES    = images/cvut.eps images/gammu-struktura.eps
+PNGFILES    = images/kalcatel.png images/wammu.png
+PNGEPSFILES = $(subst .png,.eps,$(PNGFILES))
 EPSPDFFILES = $(subst .eps,.pdf,$(EPSFILES))
 
 
@@ -70,7 +72,7 @@ tmp/index.dvi.tex: tmp/diplomka.dvi.idx misc/index.sty
 diplomka.dvi: tmp/diplomka.dvi
 	@cp tmp/diplomka.dvi diplomka.dvi
 
-tmp/diplomka.dvi: $(TEXFILES) $(EPSFILES) tmp/index.dvi.tex tmp/diplomka.dvi.bbl
+tmp/diplomka.dvi: $(TEXFILES) $(EPSFILES) $(PNGEPSFILES) tmp/index.dvi.tex tmp/diplomka.dvi.bbl
 	@cp -f tmp/diplomka.dvi.bbl tmp/diplomka.bbl
 	@echo "Running LaTeX step 1"
 	@$(LATEX) --jobname=tmp/diplomka diplomka.tex > /dev/null 2>&1 < /dev/null || ( cat tmp/diplomka.log; exit 10)
@@ -80,7 +82,7 @@ tmp/diplomka.dvi: $(TEXFILES) $(EPSFILES) tmp/index.dvi.tex tmp/diplomka.dvi.bbl
 diplomka.pdf: tmp/diplomka.pdf
 	@cp tmp/diplomka.pdf diplomka.pdf
 
-tmp/diplomka.pdf: $(TEXFILES) $(EPSPDFFILES) tmp/index.pdf.tex tmp/diplomka.pdf.bbl
+tmp/diplomka.pdf: $(TEXFILES) $(EPSPDFFILES) $(PNGFILES) tmp/index.pdf.tex tmp/diplomka.pdf.bbl
 	@cp -f tmp/diplomka.pdf.bbl tmp/diplomka.bbl
 	@echo "Running pdfLaTeX step 1"
 	@$(PDFLATEX) --jobname=tmp/diplomka diplomka.tex > /dev/null 2>&1 < /dev/null || ( cat tmp/diplomka.log; exit 20)
@@ -99,6 +101,9 @@ diplomka2.ps: diplomka.ps
 	@echo "Running epdtopdf $<"
 	@$(EPSPDF) $<
 
+%.eps: %.png
+	@echo "Converting to png $<"
+	@convert $< -colorspace GRAY $@
 
 clean:
 	@echo "Cleaning..."

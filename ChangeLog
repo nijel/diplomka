@@ -2,6 +2,76 @@
 # arch-tag: automatic-ChangeLog--michal@cihar.com--2003-main/diplomka--main--1.0
 #
 
+2004-01-08 14:51:45 GMT	Michal Cihar <michal@cihar.com>	patch-16
+
+    Summary:
+      wammu GUI implementation
+    Revision:
+      diplomka--main--1.0--patch-16
+
+    wammu GUI implementation
+    
+
+    modified files:
+     ChangeLog text/43-python-gammu.tex text/44-wammu.tex
+     text/60-zhodnoceni.tex
+
+
+2004-01-08 14:21:39 GMT	Michal Cihar <michal@cihar.com>	patch-15
+
+    Summary:
+      added conclusion, info about GPL
+    Revision:
+      diplomka--main--1.0--patch-15
+
+    added conclusion, info about GPL
+    
+
+    new files:
+     text/.arch-ids/60-zhodnoceni.tex.id text/60-zhodnoceni.tex
+
+    modified files:
+     ChangeLog diplomka.tex text/43-python-gammu.tex
+     text/44-wammu.tex
+
+
+2004-01-08 14:07:32 GMT	Michal Cihar <michal@cihar.com>	patch-14
+
+    Summary:
+      more about Wammu, added screenshot
+    Revision:
+      diplomka--main--1.0--patch-14
+
+    more about Wammu, added screenshot
+    
+
+    new files:
+     images/.arch-ids/wammu.png.id images/wammu.png
+
+    modified files:
+     ChangeLog Makefile diplomka.tex text/43-python-gammu.tex
+     text/44-wammu.tex {arch}/=tagging-method
+
+
+2004-01-08 13:52:23 GMT	Michal Cihar <michal@cihar.com>	patch-13
+
+    Summary:
+      started text about Wammu
+    Revision:
+      diplomka--main--1.0--patch-13
+
+    started text about Wammu
+    
+
+    new files:
+     images/.arch-ids/kalcatel.png.id images/kalcatel.png
+     text/.arch-ids/44-wammu.tex.id text/44-wammu.tex
+
+    modified files:
+     ChangeLog Makefile diplomka.tex text/43-python-gammu.tex
+     {arch}/=tagging-method
+
+
 2004-01-08 13:20:32 GMT	Michal Cihar <michal@cihar.com>	patch-12
 
     Summary:
