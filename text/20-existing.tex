@@ -14,24 +14,6 @@ pøidáním podpory pro telefony znaèky \name{Alcatel} a dále vytvoøením dal¹ích
 navazujících aplikací. Dále popí¹i projekty, které pøicházely v~úvahu a jejich
 výhody èi nevýhody.
 
-\section{Gsmlib}
-
-\index{Gsmlib}
-\name{Gsmlib} (\urllink{http://www.pxh.de/fs/gsmlib/}) je knihovna umo¾nující
-komunikovat se telefony pomocí \name{AT} pøíkazù. Je implementována podle ETSI
-specifikací a umo¾òuje vytváøet roz¹íøení pro dal¹í telefony, bohu¾el je
-poèítáno jen s~pøidáváním dal¹ích \name{AT} pøíkazù a nikoliv s~pøidáváním
-jiného zpùsobu komunikace.
-
-\section{Gnokii}
-
-\index{Gnokii}
-\name{Gnokii} (\urllink{http://gnokii.org}) je knihovna a program pro
-komunikaci s~telefony \name{Nokia} a nìkterými dal¹ími telefony pomocí
-\name{AT} pøíkazù. Jedná se bezpochyby o~nejznámìj¹í projekt v~této oblasti,
-ale svým znaèným zamìøením na telefony \name{Nokia}, znesnadòuje roz¹íøení
-o~jiné znaèky.
-
 \section{Gammu}
 
 \index{GNU All Phone Management Utilities (Gammu)}
@@ -45,22 +27,67 @@ Poslední uvedená vìc byla jedna z~rozhodujících, proè jsem se nakonec rozhodl
 roz¹íøit mo¾nosti tohoto projektu. Podrobnosti o~tomto projektu jsou uvedeny
 v~kapitole \ref{gammu} na stranì \pageref{gammu}.
 
+\section{Gnokii}
+
+\index{Gnokii}
+\name{Gnokii} (\urllink{http://gnokii.org}) je knihovna a program pro
+komunikaci s~telefony \name{Nokia} a nìkterými dal¹ími telefony pomocí
+\name{AT} pøíkazù. Jedná se bezpochyby o~nejznámìj¹í projekt v~této oblasti,
+ale svým znaèným zamìøením na telefony \name{Nokia}, znesnadòuje roz¹íøení
+o~jiné telefony.
+
+Oproti \name{Gammu} má \name{Gnokii} ponìkud jinak navr¾en automat, do kterého
+jsou jednotlivé moduly zasazeny -- \name{Gammu} pou¾ívá strukturu, ve které
+jsou pøímo ukazatele na dané funkce, kde¾to \name{Gnokii} má oprerace
+definované jako výètový typ a poté ka¾dý modul definuje seznam podporovaných
+operací. Pro vìt¹í mno¾ství nenadefinovaných funkcí je výhodnìj¹í toto øe¹ení,
+v~opaèném pøípadì øe¹ení pou¾ité v~\name{Gammu}. A¾ na toto a rozdíly zmínìné
+u~popisu \name{Gammu}, jsou oba projekty velmi podobné.
+
+\section{Gsmlib}
+
+\index{Gsmlib}
+\name{Gsmlib} (\urllink{http://www.pxh.de/fs/gsmlib/}) je knihovna umo¾nující
+komunikovat se telefony pomocí \name{AT} pøíkazù. Je implementována podle ETSI
+specifikací a umo¾òuje vytváøet roz¹íøení pro dal¹í telefony, bohu¾el je
+poèítáno jen s~pøidáváním dal¹ích \name{AT} pøíkazù a nikoliv s~pøidáváním
+jiného zpùsobu komunikace.
+
+Velkou výhodou tohoto projektu je znaèné vyu¾ívání C++, napøíklad ¹ablony a
+výjimky.
+
 \section{Dal¹í}
 
 \index{KSiemens}\index{Kandy}\index{KAlcatel}
 Dále existuje nìkolik projektù zamìøených na jen konkrétní telefony, bez
 jakékoliv snahy o modulárnost:
 
-KSiemens (\urllink{http://sourceforge.net/projects/ksiemens})
+\name{KSiemens} (\urllink{http://sourceforge.net/projects/ksiemens})
  -- zamìøeno ne telefony Siemens, vývoj zastaven ve velmi ranné fázi.
  
-KAlcatel (\urllink{\kalcatelurl}) -- program pouze pro jeden
+\name{KAlcatel} (\urllink{\kalcatelurl}) -- program pouze pro jeden
 konkrétní model telefonu. Jedná se o~mùj vlastní projekt.
+
+\name{Kandy} (\urllink{http://devel-home.kde.org/~kandy}) -- jednoduchý
+program umo¾òující zadávat AT pøíkazy, je souèástí KDE.
 
 \section{Software pro Windows}
 
 Proto¾e vytvoøený software má být funkèní mimo jiné i na platformì Windows,
 zajímal jsem se také o~software dostupný pro tuto platformu. ... 
+
+\subsection{Software dodávaný výrobcem}
+
+Vìt¹ina výrobcù telefonù dodává rùznì kvalitní software ji¾ pøímo k~telefonu.
+Nevýhoda tìchto programù je obvykle jejich omezená funkènost a pak také to, ¾e
+pokud se u¾ivatel v~budoucnu rozhodne zmìnit telefon, je nucen pou¾ívat a
+zvykat si i na nový software.
+
+\subsection{APDS}
+
+\name{All Phone Data Suite} je èeský produkt, podporující znaèné mno¾ství
+telefonù, buhu¾el v¹ak umo¾òuje pracovat pouze s~textovými zprávami a
+kontakty.
 
 %FIXME
 APDS, software výrobcù, Phone Manager,...

@@ -2,6 +2,20 @@
 # arch-tag: automatic-ChangeLog--michal@cihar.com--2003-main/diplomka--main--1.0
 #
 
+2004-01-10 21:58:49 GMT	Michal Cihar <michal@cihar.com>	patch-26
+
+    Summary:
+      more existing projects
+    Revision:
+      diplomka--main--1.0--patch-26
+
+    more existing projects
+    
+
+    modified files:
+     ChangeLog includes/03-macros.tex text/20-existing.tex
+
+
 2004-01-10 21:40:07 GMT	Michal Cihar <michal@cihar.com>	patch-25
 
     Summary:
