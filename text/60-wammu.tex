@@ -16,19 +16,19 @@ uveøejnìn pod licencí \abbrev{GNU} \abbrev{GPL}.
 \begin{figure}[h]
 % Obrázek na ¹íøku stránky
 \includegraphics[width=\textwidth]{images/kalcatel}
-\caption{KAlcatel}
+\caption{Vzhled programu KAlcatel}
 \label{kalcatelshot}
 \end{figure}
 
-Vzhled aplikace je z~velké èásti inspirovám projektem KAlcatel, který je
-vlastnì pøedchùdcem Wammu. Jak KAlcatel vypadá, je vidìt na obrázku
-\ref{kalcatelshot}.  Tento vzhled byl velmi kladnì pøijat u¾ivateli a proto
-jsem se rozhodl pou¾ít velmi podobný i pro Wammu.
+Vzhled aplikace je z~velké èásti inspirovám projektem \name{KAlcatel}, který
+je vlastnì pøedchùdcem \name{Wammu}. Jak \name{KAlcatel} vypadá, je vidìt na
+obrázku \ref{kalcatelshot}. Tento vzhled byl velmi kladnì pøijat u¾ivateli a
+proto jsem se rozhodl pou¾ít velmi podobný i pro \name{Wammu}.
 
 \begin{figure}[h]
 % Obrázek na ¹íøku stránky
 \includegraphics[width=\textwidth]{images/wammu}
-\caption{Wammu}
+\caption{Vzhled programu Wammu}
 \label{wammushot}
 \end{figure}
 
@@ -65,7 +65,7 @@ kopírování bylo je¹tì komplikovanìj¹í.
 \begin{center}
 \includegraphics[width=10cm]{images/wammu-edit}
 \end{center}
-\caption{Editace kontaktu ve Wammu}
+\caption{Editace kontaktu}
 \label{wammu-edit}
 \end{figure}
 
@@ -81,17 +81,18 @@ hodnotu. Jak editor ve výsledku vypadá je vidìt na obrázku \ref{wammu-edit}.
 \begin{center}
 \includegraphics[width=13cm]{images/wammu-sms}
 \end{center}
-\caption{Editace zprávy ve Wammu}
+\caption{Editace zprávy}
 \label{wammu-sms}
 \end{figure}
 
 Editor zpráv, musí umo¾òovat skládání zpráv z~rùzných èástí, tak aby výsledkem
-mohly být napøíklad EMS zprávy. Kromì základních ovládacích prvkù obsahuje
-okno editoru tøi èásti - nalevo seznam aktuálních èástí zprávy, napravo seznam
-v¹ech dostupných èástí (respektive tìch, pro které je implementována editace)
-a dole vlastní editace vybrané aktuální èásti. Toto uspoøádání umo¾òuje snadno
-skládat zprávy z~mnoha èástí jako obrázky, melodie a podobnì. Na obrázku
-\ref{wammu-sms} je vidìt, jak mù¾e editace zprávy vypadat.
+mohly být napøíklad \abbrev{EMS} zprávy. Kromì základních ovládacích prvkù
+obsahuje okno editoru tøi èásti - nalevo seznam aktuálních èástí zprávy,
+napravo seznam v¹ech dostupných èástí (respektive tìch, pro které je
+implementována editace) a dole vlastní editace vybrané aktuální èásti. Toto
+uspoøádání umo¾òuje snadno skládat zprávy z~mnoha èástí jako obrázky, melodie
+a podobnì. Na obrázku \ref{wammu-sms} je vidìt, jak mù¾e editace zprávy
+vypadat.
 
 V~souèasné dobì je mo¾né upravovat textové zprávy vèetnì formátování a
 pøeddefinované animace a melodie. Polo¾ky, které nemohou být upravovány, v¹ak
@@ -103,13 +104,19 @@ Velký dùraz jsem kladl na práci se zprávami, proto¾e to je jedna z~nejvíce
 pou¾ívaných slu¾eb na mobilních telefonech. Kromì ji¾ popsaného modulárního
 editoru je dùle¾ité i~jejich zobrazení. Díky pou¾ité komponentì \code{wxHTML}
 se velmi snadno mìní formátování textu. Kromì toho je mo¾né zobrazit i~obrázky
-a animace (jak je vidìt na obrázku \ref{wammushot}) a na po¾ádání pøehrát
-melodie.
+a animace (jak je vidìt na obrázku \ref{wammushot}) a po kliknutí umo¾òuje
+pøehrát melodie.
 
-Pøehrávání melodií je øe¹eno konverzí do \code{midi} a poté spu¹tením
-externího pøehrávaèe. V~souèasné dobì je pou¾ito \name{timidity}, co¾ je
-program pro konverzi \code{midi} na \code{wav} a pøehrávaè (viz
-\urllink{http://www.goice.co.jp/member/mo/timidity/}).
+Pro pøehrávání melodií jsem pomìrnì dlouho vybíral vhodný zpùsob. V~úvahu
+pøicházela pøímá konverze na audio data a ty pøehrát, co¾ je pøi po¾adavky
+kvalitního zvuku pomìrnì nároèný úkol, nebo vytvoøení nìjakého formátu, který
+bude schopný pøehrát jiný program. Nakonec zvítìzila konverze do formátu
+\code{midi} (ji¾ implementovaná v~\name{Gammu}) a poté jeho pøehrání pomocí
+externího pøehrávaèe, proto¾e tato metoda poskytuje nejlep¹í výsledný zvuk.
+Pro vlastní pøehrávání jsem zvolil program \name{timidity}, který pomocí
+vlastní sady vzorkù vytváøí zvuk a pøehrávání tudí¾ není závislé na pou¾ité
+zvukové kartì. Dal¹í informace o~progamu je mo¾né získat napøíklad z~jeho
+stránek -- \urllink{http://www.goice.co.jp/member/mo/timidity/}.
 
 \section{Komunikace s~telefonem}
 
@@ -122,17 +129,26 @@ bude trvat velmi dlouho.
 
 \section{Vyhledávání telefonu}
 
+\begin{figure}[h]
+\begin{center}
+\includegraphics[width=12cm]{images/wammu-search}
+\end{center}
+\caption{Výsledek vyhledávání telefonu}
+\label{wammu-search}
+\end{figure}
+
 Proto¾e pro mnoho u¾ivatelù mù¾e být problém úvodní nastavení aplikace. Pro
 tyto úèely byla vytvoøena funkce pro vyhledávání telefonu. Ta vytvoøí mnoho
 vláken a v~ka¾dém z~nich zkou¹í rùzná pøipojení na jedno zaøízení. Tímto
 zpùsobem lze pomìrnì rychle projít bì¾nì pou¾ívané sériové a IrDA porty a
 u¾ivatel pak ji¾ jen zvolí nìkterý z~nalezených telefonù a nemusí se zajímat
-o~pojmenování portu a zpùsob pøipojení.
+o~pojmenování portu a zpùsob pøipojení. Výsledek vyhledávání je vidìt na
+obrázku \ref{wammu-search}.
 
 \section{Softwarové po¾adavky}
 
 \name{Wammu} pro svùj bìh potøebuje \name{python-gammu}, které zaji¹»uje
 komunikaci s~telefonem, \name{wxPython} (minimálnì verze 2.4.1.2) pou¾itý pro
-rozhraní a v~pøípadì, ¾e chce u¾ivatel pøehrávat melodie, tak je¹tì
+rozhraní a v~pøípadì, ¾e chce u¾ivatel pøehrávat melodie, tak je¹tì program
 \name{timidity}.
 

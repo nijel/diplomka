@@ -10,7 +10,7 @@ SHELL=sh
 
 TEXFILES    = $(shell find . -name \*.tex | grep -v '^\./tmp')
 EPSFILES    = images/cvut.eps images/gammu-struktura.eps
-PNGFILES    = images/kalcatel.png images/wammu.png images/wammu-edit.png images/wammu-sms.png
+PNGFILES    = images/kalcatel.png images/wammu.png images/wammu-edit.png images/wammu-sms.png images/wammu-search.png
 PNGEPSFILES = $(subst .png,.eps,$(PNGFILES))
 EPSPDFFILES = $(subst .eps,.pdf,$(EPSFILES))
 

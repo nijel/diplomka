@@ -2,6 +2,21 @@
 # arch-tag: automatic-ChangeLog--michal@cihar.com--2003-main/diplomka--main--1.0
 #
 
+2004-01-12 21:12:27 GMT	Michal Cihar <michal@cihar.com>	patch-42
+
+    Summary:
+      wammu section update and fixes
+    Revision:
+      diplomka--main--1.0--patch-42
+
+    wammu section update and fixes
+    
+
+    modified files:
+     ChangeLog Makefile misc/see.tex text/10-intro.tex
+     text/50-python-gammu.tex text/60-wammu.tex
+
+
 2004-01-12 20:43:15 GMT	Michal Cihar <michal@cihar.com>	patch-41
 
     Summary:
