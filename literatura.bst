@@ -14,7 +14,7 @@
 % $Id$
 
 % Moje zmeny:
-%  - edition je pro ETSI zobrazeno jako verze
+%  - edition je pro manualy zobrazeno jako verze
 %  - prida literaturu do obsahu
 
 ENTRY
@@ -377,20 +377,24 @@ FUNCTION {format.number.series}
   if$
 }
 
-FUNCTION {format.edition}
+FUNCTION {format.editionman}
 { edition empty$
     { "" }
-    { key "ETSI" =
     { output.state mid.sentence =
     { "verze~" edition * }
     { "Verze~" edition * }
       if$
     }
+    
+  if$
+}
+
+FUNCTION {format.edition}
+{ edition empty$
+    { "" }
     { output.state mid.sentence =
     { edition "l" change.case$ "~ed." * }
     { edition "t" change.case$ "~ed." * }
-      if$
-    }
       if$
     }
     
@@ -786,7 +790,7 @@ FUNCTION {manual}
   if$
   new.block
   format.btitle "title" output.check
-  format.edition output
+  format.editionman output
   author empty$
     { address new.block.checka }
     { organization address new.block.checkb
