@@ -2,6 +2,21 @@
 # arch-tag: automatic-ChangeLog--michal@cihar.com--2003-main/diplomka--main--1.0
 #
 
+2004-01-11 18:05:28 GMT	Michal Cihar <michal@cihar.com>	patch-35
+
+    Summary:
+      added annotation
+    Revision:
+      diplomka--main--1.0--patch-35
+
+    added annotation
+    
+
+    modified files:
+     ChangeLog text/02-begin.tex text/44-wammu.tex
+     text/60-zhodnoceni.tex
+
+
 2004-01-11 17:54:29 GMT	Michal Cihar <michal@cihar.com>	patch-34
 
     Summary:
