@@ -2,6 +2,22 @@
 # arch-tag: automatic-ChangeLog--michal@cihar.com--2003-main/diplomka--main--1.0
 #
 
+2004-01-10 21:22:02 GMT	Michal Cihar <michal@cihar.com>	patch-24
+
+    Summary:
+      moved images, error handling description
+    Revision:
+      diplomka--main--1.0--patch-24
+
+    moved images, error handling description
+    
+
+    modified files:
+     ChangeLog text/31-gammu-struktura.tex
+     text/32-gammu-implementovano.tex text/43-python-gammu.tex
+     text/44-wammu.tex
+
+
 2004-01-10 21:03:46 GMT	Michal Cihar <michal@cihar.com>	patch-23
 
     Summary:

@@ -23,7 +23,9 @@ hodnotami.
 Ve¹keré hodnoty (jak vstupní tak i výstupní) tedy jsou ukládány do slovníkù,
 pøípadnì jejich seznamù. Pro klíèe slovníku jsou pou¾ity stejné názvy jako
 pou¾ívá Gammu ve strukturách. Hodnoty rùzných výètových typù jsou pøevádìny na
-text, jen jejich pøedpona je odstranìna.
+text, jen jejich pøípadná pøedpona je odstranìna - napøíklad místo
+\code{SMS\_FORMAT\_Text} se pou¾ije jen \code{Text}, proto¾e z~kontextu je
+zøejmé, èeho se hodnota týká.
 
 \subsection{Struktura modulu}
 
@@ -35,7 +37,16 @@ inicializaèní a ukoèovací funkce, které jsou v~Gammu samostatné.
 Dále modul obsahuje nìkteré funkce. Jedná se pøedev¹ím podporu pro kódování a
 dekódování zpráv, získání informací o~pou¾ívané knihovnì a nastavení
 globálních parametrù Gammu.
-    
+
+\subsection{Výjimky}
+
+Jednou z~nejvìt¹ích zmìn oproti \name{Gammu} v~C je pou¾ití výjimek, èím¾ se
+zjednodu¹í obsluha chybových stavù. Základní tøídou pro v¹echny výjimky
+související s~komunikací s~telefonem je obecná chyba \code{gammu.GSMError}.
+Potomci této tøídy ji¾ pak pøímo reprezentují chyby \name{Gammu} a to i se
+stejnými názvy, jako jsou pou¾ity v~\name{Gammu}, tak¾e není potøeba toto dále
+rozebírat.
+
 \subsection{Funkce Gammu}
 
 V~python-gammu zatím nejsou pøístupné v¹echny funkce Gammu. Implementovány
@@ -68,4 +79,5 @@ pøímo z~modulu \code{gammu}, jsou to následující druhy funkcí:
 \item dekódování textových zpráv do èitelného formátu
 \item kódování textových zpráv do PDU dat
 \item nastavování globálních ladicích informací
+\item ukládání melodií
 \end{itemize}

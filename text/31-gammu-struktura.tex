@@ -113,9 +113,9 @@ Tento modul v~souèasné dobì neobdahuje je¹tì ¾ádnou funkcionalitu, ale
 v~budoucnosti by mìl podporovat zaøízení postavená na operaèním systému
 Symbian.
 
-\subsection{Podporované funkce}
+    \subsection{Podporované funkce telefonu}
 
-Základní funkce se dají rozdìlit do nìkolika èástí:
+Základní funkce komunikující s~telefonem se dají rozdìlit do nìkolika èástí:
 
 %FIXME: aktualizovat na souèasné API a doplnit popisky
 
@@ -300,3 +300,10 @@ pou¾ívaných v~jiných aplikacích:
 
 Do tìchto souborù je mo¾né ukládat i z~nich naèítat údaje a ty pak nahrát do
 telefonu.
+
+\subsection{O¹etøování chyb}
+
+V¹echny funkce komunikující s~telefonem vrací hodnotu \code{GSM\_Error}, která
+urèuje jestli operace probìhla v~poøádku, nebo skonèila s~nìjakou chybou.
+Chyby jsou èlenìny velmi podrobnì (v~souèasné dobì kolem 45 rùzných chyb),
+tak¾e je z~chyby vìt¹inou na první pohled zøejmé, kde nastal problém.
