@@ -2,6 +2,20 @@
 # arch-tag: automatic-ChangeLog--michal@cihar.com--2003-main/diplomka--main--1.0
 #
 
+2004-01-14 17:42:24 GMT	Michal Cihar <michal@cihar.com>	patch-48
+
+    Summary:
+      new screenshot of editor
+    Revision:
+      diplomka--main--1.0--patch-48
+
+    new screenshot of editor
+    
+
+    modified files:
+     ChangeLog images/wammu-edit.png
+
+
 2004-01-14 16:56:26 GMT	Michal Cihar <michal@cihar.com>	patch-47
 
     Summary:
